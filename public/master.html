@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-  <link rel="manifest" href="/manifest-master.json" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#090d16" />
-  <title>Майстер СТО — СТО Авіцина</title>
+  <link rel="manifest" href="/manifest-master.json" />
+  <title>СТО Авіцина — Новорічний сервісний комплекс</title>
   <script src="https://cdn.tailwindcss.com/3.4.17"></script>
   <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -125,7 +125,7 @@
           </div>
 
           <div class="bg-slate-900/85 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-4">
-            <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs flex items-center justify-center">3</span><h2 class="text-base font-bold text-white">Дата та вільний час</h2></div>
+            <div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs flex items-center justify-center">3</span><h2 class="text-base font-bold text-white">Дата та вільний час</h2></div><span id="client-duration-hint" class="text-[11px] font-bold text-amber-400">Запис до 16:00</span></div>
             <div class="flex gap-2 overflow-x-auto pb-1" id="date-picker-row"></div>
             <div class="grid grid-cols-3 sm:grid-cols-4 gap-2" id="time-slots-grid"></div>
           </div>
@@ -427,7 +427,7 @@
 
       <div id="admintab-settings" class="hidden space-y-5 max-w-3xl">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
-          <h2 class="text-base font-bold text-slate-900">Персонал та % зарплати</h2>
+          <div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-base font-bold text-slate-900">Персонал та % зарплати</h2><span id="admin-posts-summary" class="text-[11px] font-bold bg-sky-50 text-sky-900 border border-sky-200 px-2.5 py-1 rounded-lg"></span></div>
           <form id="form-add-staff" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
             <select id="new-staff-role" class="sm:col-span-3 px-2.5 py-2 text-xs font-semibold border border-slate-200 rounded-xl bg-white"><option value="sto">Майстер СТО</option><option value="tire">Шиномонтажник</option><option value="wash">Мийник</option></select>
             <input id="new-staff-name" type="text" required placeholder="Ім'я" class="sm:col-span-3 px-3 py-2 text-sm border border-slate-200 rounded-xl" />
@@ -549,7 +549,7 @@
         <div class="grid grid-cols-3 gap-2"><select id="off-cat" class="px-2.5 py-2 border border-slate-200 rounded-xl bg-white"><option value="sto">СТО</option><option value="tire">Шиномонтаж</option><option value="wash">Мийка</option></select><select id="off-date" class="px-2.5 py-2 border border-slate-200 rounded-xl bg-white"></select><select id="off-time" class="px-2.5 py-2 border border-slate-200 rounded-xl bg-white"></select></div>
         <div class="grid grid-cols-2 gap-2.5"><input id="off-name" type="text" required placeholder="Ім'я клієнта *" class="px-3 py-2 border border-slate-200 rounded-xl" /><input id="off-phone" type="tel" required placeholder="Телефон *" class="px-3 py-2 border border-slate-200 rounded-xl" /></div>
         <div class="grid grid-cols-2 gap-2.5"><input id="off-car" type="text" required placeholder="Авто *" class="px-3 py-2 border border-slate-200 rounded-xl" /><input id="off-plate" type="text" required placeholder="Держномер *" class="px-3 py-2 border border-slate-200 rounded-xl uppercase" /></div>
-        <div class="grid grid-cols-3 gap-2.5"><input id="off-work" type="text" required placeholder="Послуга / робота *" class="col-span-2 px-3 py-2 border border-slate-200 rounded-xl" /><input id="off-price" type="number" min="0" required placeholder="Сума" class="px-3 py-2 border border-slate-200 rounded-xl" /></div>
+        <div class="grid grid-cols-12 gap-2"><input id="off-work" type="text" required placeholder="Послуга / робота *" class="col-span-6 px-3 py-2 border border-slate-200 rounded-xl" /><input id="off-price" type="number" min="0" required placeholder="Сума" class="col-span-3 px-3 py-2 border border-slate-200 rounded-xl" /><input id="off-hours" type="number" step="0.5" min="0.5" value="1" required title="Годин на виконання" placeholder="Год" class="col-span-3 px-3 py-2 border border-slate-200 rounded-xl" /></div>
         <select id="off-worker" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white"><option value="">Призначити працівника...</option></select>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold">Зберегти запис</button>
       </form>
@@ -606,7 +606,7 @@
   <div id="modal-new-service" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-4">
     <div class="bg-white text-slate-900 rounded-2xl shadow-xl w-full max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between"><h3 class="font-bold text-base">Нова послуга</h3><button id="close-new-srv" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
-      <form id="form-new-service" class="space-y-3"><select id="ns-cat" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"><option value="tire">Шиномонтаж</option><option value="wash">Мийка</option><option value="sto">СТО</option></select><input id="ns-group" type="text" placeholder="Підгрупа" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><input id="ns-name" type="text" required placeholder="Назва послуги *" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><div class="grid grid-cols-2 gap-3"><input id="ns-price" type="number" min="0" required placeholder="Ціна (грн) *" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><input id="ns-duration" type="number" min="5" value="30" placeholder="Час (хв)" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div><button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Зберегти</button></form>
+      <form id="form-new-service" class="space-y-3"><select id="ns-cat" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"><option value="tire">Шиномонтаж</option><option value="wash">Мийка</option><option value="sto">СТО</option></select><input id="ns-group" type="text" placeholder="Підгрупа" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><input id="ns-name" type="text" required placeholder="Назва послуги *" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><div class="grid grid-cols-2 gap-3"><input id="ns-price" type="number" min="0" required placeholder="Ціна (грн) *" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><input id="ns-duration" type="number" step="0.5" min="0.5" value="1" required placeholder="Годин (напр. 1.5)" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div><button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Зберегти</button></form>
     </div>
   </div>
 
@@ -621,7 +621,7 @@
 
   <script>
     const STORAGE_KEY = 'sto_avitsyna_v10';
-    const TIME_SLOTS = ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
+    const TIME_SLOTS = ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00'];
     const STATUS_META = {
       new: { label: 'Новий', cls: 'bg-rose-100 text-rose-700 border-rose-200' },
       confirmed: { label: 'Підтверджено', cls: 'bg-sky-100 text-sky-700 border-sky-200' },
@@ -677,7 +677,8 @@
           { id: 'st1', role: 'sto', name: 'Ігор', pin: '1234', percent: 40 },
           { id: 'st2', role: 'sto', name: 'Сергій', pin: '1234', percent: 40 },
           { id: 'st3', role: 'tire', name: 'Максим', pin: '1234', percent: 35 },
-          { id: 'st4', role: 'wash', name: 'Олександр', pin: '1234', percent: 30 }
+          { id: 'st4', role: 'wash', name: 'Олександр', pin: '1234', percent: 30 },
+          { id: 'st5', role: 'wash', name: 'Дмитро', pin: '1234', percent: 30 }
         ],
         news: [
           { id: 'nw1', type: 'promo', title: '🎄 Новорічна акція: -15% на комплексну мийку!', body: 'Записуйтесь онлайн — два пости працюють одночасно!', date: dates[0].iso },
@@ -685,7 +686,7 @@
         ],
         settings: {
           name: 'СТО Авіцина', subtitle: 'Шиномонтаж · Мийка (2 пости) · СТО · Магазин',
-          phone: '+380 67 000 00 00', hours: 'Пн–Нд: 08:00 – 20:00',
+          phone: '+380 67 000 00 00', hours: 'Пн–Нд: 08:00 – 16:00',
           address: 'м. Нікополь, вул. Електрометалургів, 15', mapUrl: 'https://maps.google.com', social: '@sto_avitsyna',
           tgToken: '', tgChatId: '', tgBotName: 'Avitsyna_sto_bot'
         },
@@ -825,10 +826,42 @@
       lucide.createIcons();
     }
 
+    function getCategoryCapacity(catId) {
+      const cnt = (state.staff || []).filter(m => m.role === catId).length;
+      return Math.max(1, cnt);
+    }
+    function formatHours(mins) {
+      const h = Number(((Number(mins) || 60) / 60).toFixed(1));
+      return `${h} год`;
+    }
+    function getBookingDurationSlots(b) {
+      if (b.durationSlots && Number(b.durationSlots) > 0) return Math.ceil(Number(b.durationSlots));
+      const mins = (b.services || []).reduce((s, x) => s + (Number(x.duration) || 60), 0);
+      return Math.max(1, Math.ceil(mins / 60));
+    }
     function countSlotUsed(catId, dateIso, time) {
-      const online = state.bookings.filter(b => b.category === catId && b.date === dateIso && b.time === time && b.status !== 'cancelled').length;
+      const tIdx = TIME_SLOTS.indexOf(time);
+      if (tIdx === -1) return 0;
+      const online = state.bookings.filter(b => {
+        if (b.category !== catId || b.date !== dateIso || b.status === 'cancelled') return false;
+        const bIdx = TIME_SLOTS.indexOf(b.time);
+        if (bIdx === -1) return false;
+        const bSlots = getBookingDurationSlots(b);
+        return tIdx >= bIdx && tIdx < bIdx + bSlots;
+      }).length;
       const blocked = (state.blockedSlots || []).filter(s => s.category === catId && s.date === dateIso && s.time === time).length;
       return online + blocked;
+    }
+    function getFreePostsForWindow(catId, dateIso, startTime, slotsNeeded) {
+      const startIdx = TIME_SLOTS.indexOf(startTime);
+      if (startIdx === -1 || startIdx + slotsNeeded > TIME_SLOTS.length) return 0;
+      const cap = getCategoryCapacity(catId);
+      let minFree = cap;
+      for (let i = 0; i < slotsNeeded; i++) {
+        const free = Math.max(0, cap - countSlotUsed(catId, dateIso, TIME_SLOTS[startIdx + i]));
+        if (free < minFree) minFree = free;
+      }
+      return minFree;
     }
 
     // ---- CLIENT ----
@@ -851,7 +884,7 @@
         const act = selectedCategory === cat.id;
         return `<button type="button" data-cat="${cat.id}" class="cat-card p-3 rounded-xl border text-center sm:text-left ${act ? 'bg-amber-500/15 border-amber-500' : 'bg-slate-950/60 border-white/10'}">
           <div class="w-8 h-8 rounded-lg mx-auto sm:mx-0 mb-1.5 flex items-center justify-center ${act ? 'bg-amber-500 text-slate-950' : 'bg-white/10 text-amber-400'}"><i data-lucide="${cat.icon}" class="w-4 h-4"></i></div>
-          <div class="font-bold text-xs sm:text-sm text-white">${cat.name}</div><div class="text-[10px] text-slate-400 hidden sm:block">${cat.capacity > 1 ? '2 пости' : '1 пост'}</div>
+          <div class="font-bold text-xs sm:text-sm text-white">${cat.name}</div><div class="text-[10px] text-slate-400 hidden sm:block">${(() => { const c = getCategoryCapacity(cat.id); return c + (c===1?" пост":c<5?" пости":" постів"); })()}</div>
         </button>`;
       }).join('');
 
@@ -866,7 +899,7 @@
       document.getElementById('client-services-grid').innerHTML = list.map(srv => {
         const chk = selectedServiceIds.includes(srv.id);
         return `<button type="button" data-srv="${srv.id}" class="srv-card text-left p-3 rounded-xl border flex items-start justify-between gap-2 ${chk ? 'bg-amber-500/10 border-amber-500' : 'bg-slate-950/60 border-white/10'}">
-          <div><div class="text-xs sm:text-sm font-semibold text-white">${srv.name}</div><div class="text-[11px] text-slate-400 mt-0.5">~${srv.duration} хв · <span class="font-bold text-amber-400">${srv.price} грн</span></div></div>
+          <div><div class="text-xs sm:text-sm font-semibold text-white">${srv.name}</div><div class="text-[11px] text-slate-400 mt-0.5">${formatHours(srv.duration)} · <span class="font-bold text-amber-400">${srv.price} грн</span></div></div>
           <div class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${chk ? 'bg-amber-500 border-amber-500 text-slate-950' : 'border-white/25'}">${chk ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}</div>
         </button>`;
       }).join('');
@@ -875,10 +908,16 @@
         `<button type="button" data-date="${d.iso}" class="date-btn shrink-0 px-3.5 py-2 rounded-xl border text-center ${selectedDate===d.iso?'bg-amber-500 border-amber-500 text-slate-950 font-bold':'bg-slate-950/60 border-white/10 text-slate-300'}"><div class="text-[10px]">${d.label}</div><div class="text-xs font-bold">${d.shortDate}</div></button>`
       ).join('');
 
-      const cap = cat.capacity || 1;
-      if (selectedTime && countSlotUsed(selectedCategory, selectedDate, selectedTime) >= cap) selectedTime = '';
+      const cap = getCategoryCapacity(selectedCategory);
+      const chosen = cat.services.filter(s => selectedServiceIds.includes(s.id));
+      const totalMins = chosen.reduce((s, x) => s + (Number(x.duration) || 60), 0);
+      const slotsNeeded = Math.max(1, Math.ceil(totalMins / 60));
+      document.getElementById('client-duration-hint').textContent = chosen.length
+        ? `Запис до 16:00 · Час робіт: ${formatHours(totalMins)} (${slotsNeeded} год)`
+        : 'Запис до 16:00';
+      if (selectedTime && getFreePostsForWindow(selectedCategory, selectedDate, selectedTime, slotsNeeded) === 0) selectedTime = '';
       document.getElementById('time-slots-grid').innerHTML = TIME_SLOTS.map(t => {
-        const free = Math.max(0, cap - countSlotUsed(selectedCategory, selectedDate, t)), busy = free === 0, act = selectedTime === t;
+        const free = getFreePostsForWindow(selectedCategory, selectedDate, t, slotsNeeded), busy = free === 0, act = selectedTime === t;
         if (busy) return `<button type="button" disabled class="py-2 rounded-xl border border-white/5 bg-slate-950/40 text-slate-600 text-xs line-through flex flex-col items-center"><span>${t}</span></button>`;
         return `<button type="button" data-time="${t}" class="time-btn py-2 rounded-xl border text-xs font-bold flex flex-col items-center ${act?'bg-amber-500 border-amber-500 text-slate-950':'bg-slate-950/60 border-white/10 text-slate-200'}"><span>${t}</span>${cap>1?`<span class="text-[10px] ${act?'text-slate-900':'text-sky-400'}">${free} місц.</span>`:''}</button>`;
       }).join('');
@@ -888,11 +927,12 @@
     function updateClientSummary() {
       const cat = state.categories[selectedCategory], chosen = cat.services.filter(s => selectedServiceIds.includes(s.id));
       const rawTotal = chosen.reduce((s, x) => s + Number(x.price||0), 0);
+      const totalMins = chosen.reduce((s, x) => s + (Number(x.duration)||60), 0);
       const disc = getClientDiscountByPhone(document.getElementById('bk-phone').value);
       const finalTotal = disc > 0 ? Math.round(rawTotal * (1 - disc / 100)) : rawTotal;
       const hint = document.getElementById('bk-discount-hint');
       if (disc > 0) { hint.textContent = `Ваша персональна знижка: -${disc}%!`; hint.classList.remove('hidden'); } else { hint.classList.add('hidden'); }
-      document.getElementById('summary-meta').textContent = `${cat.name} · ${selectedTime || 'Оберіть час'} · ${chosen.length} поз.${disc>0?` (-${disc}%)`:''}`;
+      document.getElementById('summary-meta').textContent = `${cat.name} · ${selectedTime || 'Оберіть час'} · ${formatHours(totalMins)} · ${chosen.length} поз.${disc>0?` (-${disc}%)`:''}`;
       document.getElementById('summary-total').textContent = `${finalTotal.toLocaleString('uk-UA')} грн`;
     }
 
@@ -1135,11 +1175,11 @@
     function renderAdminSlotsTab() {
       const dateSel = document.getElementById('block-date-sel');
       if (!dateSel.options.length) dateSel.innerHTML = upcomingDates.map(d => `<option value="${d.iso}">${d.label} (${d.shortDate})</option>`).join('');
-      const catId = document.getElementById('block-cat-sel').value, dateIso = dateSel.value, cap = (state.categories[catId] && state.categories[catId].capacity) || 1;
+      const catId = document.getElementById('block-cat-sel').value, dateIso = dateSel.value, cap = getCategoryCapacity(catId);
       document.getElementById('admin-block-slots-grid').innerHTML = TIME_SLOTS.map(t => {
         const blockedCount = (state.blockedSlots || []).filter(s => s.category === catId && s.date === dateIso && s.time === t).length;
-        const onlineCount = state.bookings.filter(b => b.category === catId && b.date === dateIso && b.time === t && b.status !== 'cancelled').length;
-        const free = Math.max(0, cap - onlineCount - blockedCount);
+        const usedTotal = countSlotUsed(catId, dateIso, t);
+        const free = Math.max(0, cap - usedTotal);
         return `<button type="button" data-toggle-block="${catId}|${dateIso}|${t}" class="p-3 rounded-xl border text-left ${free===0 ? 'bg-rose-50 border-rose-300 text-rose-900' : 'bg-emerald-50 border-emerald-200 text-emerald-900'}"><div class="font-extrabold text-sm">${t}</div><div class="text-[11px] mt-0.5">Вільно: <strong>${free}</strong> з ${cap}</div><div class="text-[10px] font-bold mt-1">${blockedCount>0 ? `Закрито (${blockedCount}) · Відкрити` : 'Закрити 1 пост'}</div></button>`;
       }).join('');
     }
@@ -1157,7 +1197,7 @@
     }
 
     function renderAdminPricesTab() {
-      document.getElementById('admin-prices-container').innerHTML = Object.values(state.categories).map(cat => `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2"><h3 class="font-extrabold text-sm text-slate-900 border-b border-slate-100 pb-2">${cat.name}</h3>${cat.services.map(srv => `<div class="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-50 last:border-0"><input type="text" value="${srv.name.replace(/"/g,'&quot;')}" data-edit-srvname="${cat.id}:${srv.id}" class="srvname-inp flex-1 px-2.5 py-1.5 text-xs font-semibold border border-slate-200 rounded-lg" /><div class="flex items-center gap-2 shrink-0"><input type="number" min="0" value="${srv.price}" data-edit-price="${cat.id}:${srv.id}" class="price-input w-24 px-2.5 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-xs text-slate-500">грн</span><button data-del-price="${cat.id}:${srv.id}" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>`).join('')}</div>`).join('');
+      document.getElementById('admin-prices-container').innerHTML = Object.values(state.categories).map(cat => `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2"><h3 class="font-extrabold text-sm text-slate-900 border-b border-slate-100 pb-2">${cat.name}</h3>${cat.services.map(srv => `<div class="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-50 last:border-0"><input type="text" value="${srv.name.replace(/"/g,'&quot;')}" data-edit-srvname="${cat.id}:${srv.id}" class="srvname-inp flex-1 px-2.5 py-1.5 text-xs font-semibold border border-slate-200 rounded-lg" /><div class="flex items-center gap-2 shrink-0"><input type="number" step="0.5" min="0.5" value="${Number(((srv.duration||60)/60).toFixed(1))}" data-edit-dur="${cat.id}:${srv.id}" class="dur-input w-16 px-2 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-xs text-slate-500">год</span><input type="number" min="0" value="${srv.price}" data-edit-price="${cat.id}:${srv.id}" class="price-input w-20 px-2 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-xs text-slate-500">грн</span><button data-del-price="${cat.id}:${srv.id}" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>`).join('')}</div>`).join('');
     }
 
     function renderAdminNewsTab() {
@@ -1165,6 +1205,8 @@
     }
 
     function renderAdminSettingsTab() {
+      const psEl = document.getElementById('admin-posts-summary');
+      if (psEl) psEl.textContent = `Пости (за майстрами): СТО — ${getCategoryCapacity('sto')} · Шини — ${getCategoryCapacity('tire')} · Мийка — ${getCategoryCapacity('wash')}`;
       document.getElementById('admin-staff-list').innerHTML = (state.staff || []).map(m => {
         const rm = STAFF_ROLE_META[m.role] || STAFF_ROLE_META.sto;
         return `<div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"><div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded-full font-bold bg-slate-100 text-slate-700">${rm.label}</span><input type="text" value="${m.name.replace(/"/g,'&quot;')}" data-edit-staff-name="${m.id}" class="staff-name-inp px-2 py-1 border border-slate-200 rounded-lg font-bold w-28" /><input type="text" value="${m.pin.replace(/"/g,'&quot;')}" data-edit-staff-pin="${m.id}" class="staff-pin-inp px-2 py-1 border border-slate-200 rounded-lg font-mono w-20" /><input type="number" min="0" max="100" value="${m.percent || 0}" data-edit-staff-pct="${m.id}" class="staff-pct-inp px-2 py-1 border border-slate-200 rounded-lg w-16 text-right" /><span>%</span></div><button data-del-staff="${m.id}" class="p-1.5 text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`;
@@ -1280,8 +1322,13 @@
       const cat = state.categories[selectedCategory], chosen = cat.services.filter(s => selectedServiceIds.includes(s.id));
       if (!chosen.length) { err.textContent='Оберіть хоча б одну роботу.'; err.classList.remove('hidden'); return; }
       if (!selectedTime) { err.textContent='Оберіть вільний час.'; err.classList.remove('hidden'); return; }
+      const totalMins = chosen.reduce((s, x) => s + (Number(x.duration)||60), 0);
+      const slotsNeeded = Math.max(1, Math.ceil(totalMins / 60));
+      if (getFreePostsForWindow(selectedCategory, selectedDate, selectedTime, slotsNeeded) === 0) {
+        err.textContent='Обраний час зайнятий або роботи не встигають завершитись до 16:00.'; err.classList.remove('hidden'); return;
+      }
       const phoneVal = document.getElementById('bk-phone').value.trim(), disc = getClientDiscountByPhone(phoneVal), pk = normPhone(phoneVal);
-      const booking = { id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: selectedCategory, date: selectedDate, time: selectedTime, clientName: document.getElementById('bk-name').value.trim(), clientPhone: phoneVal, carModel: document.getElementById('bk-car').value.trim(), carPlate: document.getElementById('bk-plate').value.trim().toUpperCase(), notes: document.getElementById('bk-notes').value.trim(), discountApplied: disc, status: 'new', services: chosen.map(s => ({ name: s.name, price: s.price })) };
+      const booking = { id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: selectedCategory, date: selectedDate, time: selectedTime, durationSlots: slotsNeeded, durationMinutes: totalMins, clientName: document.getElementById('bk-name').value.trim(), clientPhone: phoneVal, carModel: document.getElementById('bk-car').value.trim(), carPlate: document.getElementById('bk-plate').value.trim().toUpperCase(), notes: document.getElementById('bk-notes').value.trim(), discountApplied: disc, status: 'new', services: chosen.map(s => ({ name: s.name, price: s.price, duration: s.duration || 60 })) };
       state.bookings.unshift(booking);
       if (pk && !state.clientBooks[pk]) state.clientBooks[pk] = { name: booking.clientName, phone: phoneVal, car: booking.carModel, plate: booking.carPlate, discount: 0, tgChatId: '', extraWorks: [] };
       state.notifications.unshift({ id: 'n_' + Date.now(), text: `Новий запис ${booking.ticket}: ${booking.clientName} (${cat.name}) ${booking.date} ${booking.time}`, read: false });
@@ -1389,16 +1436,26 @@
     });
 
     // Offline Booking
+    function refreshOfflineTimes() {
+      const cat = document.getElementById('off-cat').value, dt = document.getElementById('off-date').value;
+      const hrs = Number(document.getElementById('off-hours').value) || 1, slots = Math.max(1, Math.ceil(hrs));
+      document.getElementById('off-time').innerHTML = TIME_SLOTS.map(t => {
+        const free = getFreePostsForWindow(cat, dt, t, slots);
+        return `<option value="${t}" ${free===0?'disabled':''}>${t} ${free>0?`(вільно: ${free})`:'(зайнято)'}</option>`;
+      }).join('');
+    }
+    ['off-cat','off-date','off-hours'].forEach(id => document.getElementById(id).addEventListener('change', refreshOfflineTimes));
     document.getElementById('btn-admin-add-offline').addEventListener('click', () => {
       document.getElementById('off-date').innerHTML = upcomingDates.map(d => `<option value="${d.iso}">${d.label} (${d.shortDate})</option>`).join('');
-      document.getElementById('off-time').innerHTML = TIME_SLOTS.map(t => `<option value="${t}">${t}</option>`).join('');
+      refreshOfflineTimes();
       document.getElementById('off-worker').innerHTML = '<option value="">Працівник...</option>' + (state.staff || []).map(m => `<option value="${m.name}">${m.name} (${STAFF_ROLE_META[m.role]?.label || m.role})</option>`).join('');
       document.getElementById('modal-offline-booking').classList.remove('hidden');
     });
     document.getElementById('close-off-modal').addEventListener('click', () => document.getElementById('modal-offline-booking').classList.add('hidden'));
     document.getElementById('form-offline-booking').addEventListener('submit', e => {
       e.preventDefault(); const phone = document.getElementById('off-phone').value.trim(), pk = normPhone(phone);
-      const booking = { id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: document.getElementById('off-cat').value, date: document.getElementById('off-date').value, time: document.getElementById('off-time').value, clientName: document.getElementById('off-name').value.trim(), clientPhone: phone, carModel: document.getElementById('off-car').value.trim(), carPlate: document.getElementById('off-plate').value.trim().toUpperCase(), notes: 'Офлайн / телефон', status: 'confirmed', assignedMaster: document.getElementById('off-worker').value, services: [{ name: document.getElementById('off-work').value.trim(), price: Number(document.getElementById('off-price').value)||0 }] };
+      const hrs = Number(document.getElementById('off-hours').value) || 1, slots = Math.max(1, Math.ceil(hrs)), mins = Math.round(hrs * 60);
+      const booking = { id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: document.getElementById('off-cat').value, date: document.getElementById('off-date').value, time: document.getElementById('off-time').value, durationSlots: slots, durationMinutes: mins, clientName: document.getElementById('off-name').value.trim(), clientPhone: phone, carModel: document.getElementById('off-car').value.trim(), carPlate: document.getElementById('off-plate').value.trim().toUpperCase(), notes: 'Офлайн / телефон', status: 'confirmed', assignedMaster: document.getElementById('off-worker').value, services: [{ name: document.getElementById('off-work').value.trim(), price: Number(document.getElementById('off-price').value)||0, duration: mins }] };
       state.bookings.unshift(booking);
       if (pk && !state.clientBooks[pk]) state.clientBooks[pk] = { name: booking.clientName, phone, car: booking.carModel, plate: booking.carPlate, discount: 0, tgChatId: '', extraWorks: [] };
       saveState(); e.target.reset(); document.getElementById('modal-offline-booking').classList.add('hidden'); renderAdmin(); showToastMsg(`Додано офлайн-запис ${booking.ticket}`);
@@ -1493,7 +1550,7 @@
     document.getElementById('admin-block-slots-grid').addEventListener('click', e => {
       const btn = e.target.closest('[data-toggle-block]'); if (!btn) return;
       const [category, date, time] = btn.dataset.toggleBlock.split('|'); state.blockedSlots = state.blockedSlots || [];
-      const cap = (state.categories[category] && state.categories[category].capacity) || 1;
+      const cap = getCategoryCapacity(category);
       const existing = state.blockedSlots.filter(s => s.category===category && s.date===date && s.time===time);
       if (existing.length >= cap) state.blockedSlots = state.blockedSlots.filter(s => !(s.category===category && s.date===date && s.time===time));
       else state.blockedSlots.push({ category, date, time });
@@ -1546,11 +1603,11 @@
     document.getElementById('form-client-book').addEventListener('submit', e => { e.preventDefault(); const key = document.getElementById('cb-phone-key').value; state.clientBooks[key] = { ...(state.clientBooks[key]||{}), discount:Math.min(90,Math.max(0,Number(document.getElementById('cb-discount').value)||0)), tgChatId:document.getElementById('cb-tg-id').value.trim(), oil:document.getElementById('cb-oil').value.trim(), oilDate:document.getElementById('cb-oil-date').value, mileage:Number(document.getElementById('cb-mileage').value)||0, nextTo:document.getElementById('cb-next-to').value.trim() }; saveState(); document.getElementById('modal-client-book').classList.add('hidden'); renderAdminClientsTab(); showToastMsg('Збережено!'); });
     document.getElementById('close-cb-modal').addEventListener('click', () => document.getElementById('modal-client-book').classList.add('hidden'));
 
-    document.getElementById('admin-prices-container').addEventListener('change', e => { const p = e.target.closest('.price-input'), n = e.target.closest('.srvname-inp'); if (p) { const [c,s] = p.dataset.editPrice.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.price=Math.max(0,Number(p.value)||0); saveState(); } } if (n) { const [c,s] = n.dataset.editSrvname.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.name=n.value.trim(); saveState(); } } });
+    document.getElementById('admin-prices-container').addEventListener('change', e => { const p = e.target.closest('.price-input'), n = e.target.closest('.srvname-inp'), d = e.target.closest('.dur-input'); if (p) { const [c,s] = p.dataset.editPrice.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.price=Math.max(0,Number(p.value)||0); saveState(); } } if (n) { const [c,s] = n.dataset.editSrvname.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.name=n.value.trim(); saveState(); } } if (d) { const [c,s] = d.dataset.editDur.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.duration=Math.max(30, Math.round((Number(d.value)||1)*60)); saveState(); showToastMsg('Тривалість оновлено'); } } });
     document.getElementById('admin-prices-container').addEventListener('click', e => { const d = e.target.closest('[data-del-price]'); if (!d) return; const [c,s] = d.dataset.delPrice.split(':'); state.categories[c].services = state.categories[c].services.filter(x=>x.id!==s); saveState(); renderAdmin(); });
     document.getElementById('btn-add-price-item').addEventListener('click', () => { document.getElementById('form-new-service').reset(); document.getElementById('modal-new-service').classList.remove('hidden'); });
     document.getElementById('close-new-srv').addEventListener('click', () => document.getElementById('modal-new-service').classList.add('hidden'));
-    document.getElementById('form-new-service').addEventListener('submit', e => { e.preventDefault(); const c = document.getElementById('ns-cat').value; state.categories[c].services.push({ id:'srv_'+Date.now(), group:document.getElementById('ns-group').value.trim()||state.categories[c].name, name:document.getElementById('ns-name').value.trim(), price:Number(document.getElementById('ns-price').value)||0, duration:Number(document.getElementById('ns-duration').value)||30 }); saveState(); document.getElementById('modal-new-service').classList.add('hidden'); renderAdmin(); });
+    document.getElementById('form-new-service').addEventListener('submit', e => { e.preventDefault(); const c = document.getElementById('ns-cat').value; state.categories[c].services.push({ id:'srv_'+Date.now(), group:document.getElementById('ns-group').value.trim()||state.categories[c].name, name:document.getElementById('ns-name').value.trim(), price:Number(document.getElementById('ns-price').value)||0, duration:Math.max(30, Math.round((Number(document.getElementById('ns-duration').value)||1)*60)) }); saveState(); document.getElementById('modal-new-service').classList.add('hidden'); renderAdmin(); });
     document.getElementById('form-add-news').addEventListener('submit', e => { e.preventDefault(); state.news = state.news || []; const title = document.getElementById('news-title').value.trim(), body = document.getElementById('news-body').value.trim(), sendTg = document.getElementById('news-send-tg').checked; state.news.unshift({ id:'nw_'+Date.now(), type:document.getElementById('news-type').value, title, body, date:upcomingDates[0].iso }); saveState(); if (sendTg) { const chatIds = Object.values(state.clientBooks || {}).map(c => c.tgChatId).filter(Boolean); if (chatIds.length && window.sendTgBroadcast) window.sendTgBroadcast(chatIds, `🔥 ${title}\n${body}`); } e.target.reset(); renderAdminNewsTab(); showToastMsg('Опубліковано!'); });
     document.getElementById('admin-news-list').addEventListener('click', e => { const d = e.target.closest('[data-del-news]'); if (!d) return; state.news = state.news.filter(x=>x.id!==d.dataset.delNews); saveState(); renderAdminNewsTab(); });
 
@@ -1568,10 +1625,9 @@
     document.getElementById('confirm-cancel').addEventListener('click', () => { deleteTargetId=null; document.getElementById('modal-confirm').classList.add('hidden'); });
     document.getElementById('confirm-ok').addEventListener('click', () => { if (deleteTargetId) { state.bookings = state.bookings.filter(x=>x.id!==deleteTargetId); saveState(); renderAdmin(); } deleteTargetId=null; document.getElementById('modal-confirm').classList.add('hidden'); });
 
-    switchRole('sto'); document.getElementById('preview-role-bar').style.display='none';
+    switchRole('sto');
     updateUnreadBadge();
   </script>
-
 <script>
 (function(){
   window.sendTgBroadcast = function(chatIds, text) {
@@ -1670,5 +1726,6 @@
   });
 })();
 </script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 </body>
 </html>
