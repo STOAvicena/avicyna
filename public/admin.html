@@ -70,6 +70,7 @@
           <button data-ctab="book" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i><span>Запис</span></button>
           <button data-ctab="shop" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i><span>Магазин</span></button>
           <button data-ctab="cabinet" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="user-check" class="w-3.5 h-3.5"></i><span>Кабінет</span></button>
+          <button data-ctab="reviews" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="star" class="w-3.5 h-3.5"></i><span>Відгуки</span></button>
           <button data-ctab="contacts" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span>Контакти</span></button>
         </nav>
       </div>
@@ -95,6 +96,10 @@
               <i data-lucide="smartphone" class="w-4 h-4"></i>
               <span>Завантажити додаток (Android)</span>
             </a>
+            <button type="button" id="btn-hero-reviews" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs sm:text-sm backdrop-blur-md transition">
+              <i data-lucide="star" class="w-4 h-4 text-amber-400"></i>
+              <span>Книга відгуків</span>
+            </button>
           </div>
         </div>
       </div>
@@ -213,6 +218,36 @@
       <div id="cabinet-content" class="space-y-4"></div>
     </section>
 
+    <!-- CLIENT TAB: REVIEWS (КНИГА ВІДГУКІВ) -->
+    <section id="ctab-reviews" class="hidden flex-1 max-w-3xl w-full mx-auto px-3 sm:px-5 py-6 pb-24 space-y-5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-extrabold text-white">Книга відгуків</h1>
+          <p class="text-xs text-slate-400">Враження наших клієнтів про СТО, шиномонтаж, мийку та магазин</p>
+        </div>
+        <div id="client-reviews-summary" class="px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-extrabold"></div>
+      </div>
+
+      <form id="form-add-review" class="bg-slate-900 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-3">
+        <div class="text-sm font-bold text-white">Залишити відгук</div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <input id="rev-name" type="text" required placeholder="Ваше ім'я *" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs sm:text-sm text-white" />
+          <input id="rev-car" type="text" placeholder="Авто (напр. VW Golf)" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs sm:text-sm text-white" />
+          <select id="rev-rating" class="px-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs sm:text-sm text-amber-400 font-bold">
+            <option value="5">★★★★★ (5/5 — Відмінно)</option>
+            <option value="4">★★★★☆ (4/5 — Добре)</option>
+            <option value="3">★★★☆☆ (3/5 — Нормально)</option>
+            <option value="2">★★☆☆☆ (2/5 — Погано)</option>
+            <option value="1">★☆☆☆☆ (1/5 — Дуже погано)</option>
+          </select>
+        </div>
+        <textarea id="rev-text" rows="2" required placeholder="Напишіть ваш відгук..." class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-xs sm:text-sm text-white"></textarea>
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm">Опублікувати відгук</button>
+      </form>
+
+      <div id="client-reviews-list" class="space-y-3"></div>
+    </section>
+
     <!-- CLIENT TAB 4: CONTACTS -->
     <section id="ctab-contacts" class="hidden flex-1 max-w-3xl w-full mx-auto px-3 sm:px-5 py-6 pb-24 space-y-5">
       <div id="contacts-card" class="bg-slate-900 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6"></div>
@@ -310,6 +345,7 @@
           <button data-admintab="clients" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="users" class="w-4 h-4"></i> Клієнти / ТО</button>
           <button data-admintab="prices" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="tags" class="w-4 h-4"></i> Послуги й ціни</button>
           <button data-admintab="news" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="megaphone" class="w-4 h-4"></i> Акції</button>
+        <button data-admintab="reviews" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="star" class="w-4 h-4"></i> Відгуки</button>
           <button data-admintab="settings" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="settings" class="w-4 h-4"></i> Персонал / Контакти</button>
         </div>
       </div>
@@ -436,6 +472,14 @@
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Опублікувати</button>
         </form>
         <div id="admin-news-list" class="space-y-2.5 max-w-2xl"></div>
+      </div>
+
+      <div id="admintab-reviews" class="hidden space-y-4 max-w-3xl">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+          <h2 class="text-base font-bold text-slate-900">Книга відгуків — редагування та видалення</h2>
+          <p class="text-xs text-slate-500">Ви можете відредагувати ім'я, оцінку, текст відгуку, додати відповідь СТО або видалити пост.</p>
+          <div id="admin-reviews-list" class="space-y-3"></div>
+        </div>
       </div>
 
       <div id="admintab-settings" class="hidden space-y-5 max-w-3xl">
@@ -693,6 +737,10 @@
           { id: 'st4', role: 'wash', name: 'Олександр', pin: '1234', percent: 30 },
           { id: 'st5', role: 'wash', name: 'Дмитро', pin: '1234', percent: 30 }
         ],
+        reviews: [
+          { id: 'rev1', name: 'Олег Сидоренко', car: 'Volkswagen Tiguan', rating: 5, text: 'Швидко замінили оливу та перевірили ходову. Зручно, що олива є на розлив!', date: dates[0].iso, adminReply: 'Дякуємо за відгук! Раді допомогти.' },
+          { id: 'rev2', name: 'Марина К.', car: 'Hyundai Tucson', rating: 5, text: 'Мийка на 2 пости — заїхала без черги, помили ідеально.', date: dates[0].iso, adminReply: '' }
+        ],
         news: [
           { id: 'nw1', type: 'promo', title: '🎄 Новорічна акція: -15% на комплексну мийку!', body: 'Записуйтесь онлайн — два пости працюють одночасно!', date: dates[0].iso },
           { id: 'nw2', type: 'news', title: 'Зимова олива на розлив в наявності', body: 'Castrol та Motul на розлив від 0.5 літра без переплати за каністру.', date: dates[0].iso }
@@ -829,12 +877,13 @@
 
     function switchClientTab(tab) {
       clientTab = tab;
-      ['book','shop','cabinet','contacts'].forEach(t => document.getElementById('ctab-' + t).classList.toggle('hidden', t !== tab));
+      ['book','shop','cabinet','reviews','contacts'].forEach(t => document.getElementById('ctab-' + t).classList.toggle('hidden', t !== tab));
       document.querySelectorAll('.ctab-btn').forEach(b => {
         const act = b.dataset.ctab === tab;
         b.className = `ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1 ${act ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:text-white'}`;
       });
       if (tab === 'shop') renderClientShop();
+      if (tab === 'reviews') renderClientReviews();
       if (tab === 'contacts') renderContactsPage();
       lucide.createIcons();
     }
@@ -1092,7 +1141,7 @@
         const act = b.dataset.admintab === adminTab;
         b.className = `admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 ${act ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'}`;
       });
-      ['bookings','shop','chat','slots','clients','prices','news','settings'].forEach(t => document.getElementById('admintab-' + t).classList.toggle('hidden', adminTab !== t));
+      ['bookings','shop','chat','slots','clients','prices','news','reviews','settings'].forEach(t => document.getElementById('admintab-' + t).classList.toggle('hidden', adminTab !== t));
       document.getElementById('sound-label').textContent = state.soundEnabled ? 'Звук: Увімк.' : 'Звук: Вимк.';
 
       if (adminTab === 'bookings') renderAdminBookingsTab();
@@ -1102,6 +1151,7 @@
       if (adminTab === 'clients') renderAdminClientsTab();
       if (adminTab === 'prices') renderAdminPricesTab();
       if (adminTab === 'news') renderAdminNewsTab();
+      if (adminTab === 'reviews') renderAdminReviewsTab();
       if (adminTab === 'settings') renderAdminSettingsTab();
       renderNotificationsList();
       lucide.createIcons();
@@ -1225,8 +1275,72 @@
       document.getElementById('admin-prices-container').innerHTML = Object.values(state.categories).map(cat => `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2"><h3 class="font-extrabold text-sm text-slate-900 border-b border-slate-100 pb-2">${cat.name}</h3>${cat.services.map(srv => `<div class="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-50 last:border-0"><input type="text" value="${srv.name.replace(/"/g,'&quot;')}" data-edit-srvname="${cat.id}:${srv.id}" class="srvname-inp flex-1 px-2.5 py-1.5 text-xs font-semibold border border-slate-200 rounded-lg" /><div class="flex items-center gap-2 shrink-0"><input type="number" step="0.5" min="0.5" value="${Number(((srv.duration||60)/60).toFixed(1))}" data-edit-dur="${cat.id}:${srv.id}" class="dur-input w-16 px-2 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-xs text-slate-500">год</span><input type="number" min="0" value="${srv.price}" data-edit-price="${cat.id}:${srv.id}" class="price-input w-20 px-2 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-xs text-slate-500">грн</span><button data-del-price="${cat.id}:${srv.id}" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>`).join('')}</div>`).join('');
     }
 
+    function renderClientReviews() {
+      const revs = state.reviews || [];
+      const avg = revs.length ? (revs.reduce((s, r) => s + (Number(r.rating) || 5), 0) / revs.length).toFixed(1) : '5.0';
+      document.getElementById('client-reviews-summary').textContent = `★ ${avg} · ${revs.length} відг.`;
+      document.getElementById('client-reviews-list').innerHTML = revs.length ? revs.map(r => {
+        const stars = '★'.repeat(Number(r.rating) || 5) + '☆'.repeat(Math.max(0, 5 - (Number(r.rating) || 5)));
+        return `<div class="bg-slate-900 border border-white/10 rounded-2xl p-4 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2"><span class="font-bold text-sm text-white">${r.name}</span>${r.car ? `<span class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-slate-300">${r.car}</span>` : ''}</div>
+            <div class="flex items-center gap-2"><span class="text-amber-400 text-xs font-bold tracking-wider">${stars}</span><span class="text-[10px] text-slate-500">${r.date || ''}</span></div>
+          </div>
+          <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">${r.text}</p>
+          ${r.adminReply ? `<div class="bg-amber-500/10 border border-amber-500/25 rounded-xl p-2.5 text-xs text-amber-200"><strong>Відповідь СТО:</strong> ${r.adminReply}</div>` : ''}
+        </div>`;
+      }).join('') : '<div class="bg-slate-900 border border-white/10 rounded-2xl p-6 text-center text-xs text-slate-400">Відгуків поки немає. Будьте першим!</div>';
+    }
+
+    function renderAdminReviewsTab() {
+      const revs = state.reviews || [];
+      document.getElementById('admin-reviews-list').innerHTML = revs.length ? revs.map(r => `
+        <div class="border border-slate-200 rounded-xl p-3 space-y-2 text-xs bg-slate-50">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 flex-1">
+              <input type="text" value="${(r.name||'').replace(/"/g,'&quot;')}" data-edit-revname="${r.id}" placeholder="Ім'я" class="rev-name-inp px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg font-bold w-36" />
+              <input type="text" value="${(r.car||'').replace(/"/g,'&quot;')}" data-edit-revcar="${r.id}" placeholder="Авто" class="rev-car-inp px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg w-32" />
+              <select data-edit-revrate="${r.id}" class="rev-rate-sel px-2 py-1.5 bg-white border border-slate-200 rounded-lg font-bold text-amber-600">${[5,4,3,2,1].map(n=>`<option value="${n}" ${Number(r.rating)===n?'selected':''}>${'★'.repeat(n)}</option>`).join('')}</select>
+              <span class="text-[10px] text-slate-400">${r.date || ''}</span>
+            </div>
+            <button data-del-rev="${r.id}" class="px-2.5 py-1.5 rounded-lg bg-rose-100 text-rose-700 font-bold flex items-center gap-1"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Видалити</button>
+          </div>
+          <textarea rows="2" data-edit-revtext="${r.id}" class="rev-text-inp w-full px-2.5 py-1.5 bg-white border border-slate-200 rounded-lg text-slate-800">${r.text || ''}</textarea>
+          <input type="text" value="${(r.adminReply||'').replace(/"/g,'&quot;')}" data-edit-revreply="${r.id}" placeholder="Відповідь адміністратора (не обов'язково)..." class="rev-reply-inp w-full px-2.5 py-1.5 bg-amber-50 border border-amber-200 rounded-lg text-slate-800" />
+        </div>`).join('') : '<div class="text-xs text-slate-400 py-4 text-center">Відгуків поки немає.</div>';
+    }
+
     function renderAdminNewsTab() {
-      document.getElementById('admin-news-list').innerHTML = (state.news || []).map(n => `<div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-start justify-between gap-3"><div class="space-y-1 text-xs"><span class="px-2 py-0.5 rounded-full font-bold ${n.type==='promo'?'bg-amber-100 text-amber-800':'bg-sky-100 text-sky-800'}">${n.type==='promo'?'Акція':'Новина'}</span><div class="text-sm font-bold text-slate-900">${n.title}</div><div class="text-slate-600">${n.body}</div></div><button data-del-news="${n.id}" class="p-2 text-rose-600 hover:bg-rose-50 rounded-xl"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('');
+      document.getElementById('btn-hero-reviews')?.addEventListener('click', () => switchClientTab('reviews'));
+    document.getElementById('form-add-review').addEventListener('submit', e => {
+      e.preventDefault();
+      state.reviews = state.reviews || [];
+      state.reviews.unshift({
+        id: 'rev_' + Date.now(),
+        name: document.getElementById('rev-name').value.trim(),
+        car: document.getElementById('rev-car').value.trim(),
+        rating: Number(document.getElementById('rev-rating').value) || 5,
+        text: document.getElementById('rev-text').value.trim(),
+        date: upcomingDates[0].iso,
+        adminReply: ''
+      });
+      saveState(); e.target.reset(); renderClientReviews(); showToastMsg('Дякуємо! Ваш відгук опубліковано!');
+    });
+    document.getElementById('admin-reviews-list').addEventListener('change', e => {
+      const nm = e.target.closest('.rev-name-inp'), cr = e.target.closest('.rev-car-inp'), rt = e.target.closest('.rev-rate-sel'), tx = e.target.closest('.rev-text-inp'), rp = e.target.closest('.rev-reply-inp');
+      if (nm) { const r = state.reviews.find(x=>x.id===nm.dataset.editRevname); if(r){ r.name=nm.value.trim(); saveState(); showToastMsg('Відгук оновлено'); } }
+      if (cr) { const r = state.reviews.find(x=>x.id===cr.dataset.editRevcar); if(r){ r.car=cr.value.trim(); saveState(); showToastMsg('Відгук оновлено'); } }
+      if (rt) { const r = state.reviews.find(x=>x.id===rt.dataset.editRevrate); if(r){ r.rating=Number(rt.value)||5; saveState(); showToastMsg('Оцінку оновлено'); } }
+      if (tx) { const r = state.reviews.find(x=>x.id===tx.dataset.editRevtext); if(r){ r.text=tx.value.trim(); saveState(); showToastMsg('Текст відгуку оновлено'); } }
+      if (rp) { const r = state.reviews.find(x=>x.id===rp.dataset.editRevreply); if(r){ r.adminReply=rp.value.trim(); saveState(); showToastMsg('Відповідь збережено'); } }
+    });
+    document.getElementById('admin-reviews-list').addEventListener('click', e => {
+      const d = e.target.closest('[data-del-rev]'); if (!d) return;
+      state.reviews = (state.reviews || []).filter(x => x.id !== d.dataset.delRev);
+      saveState(); renderAdminReviewsTab(); lucide.createIcons(); showToastMsg('Відгук видалено');
+    });
+
+    document.getElementById('admin-news-list').innerHTML = (state.news || []).map(n => `<div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-start justify-between gap-3"><div class="space-y-1 text-xs"><span class="px-2 py-0.5 rounded-full font-bold ${n.type==='promo'?'bg-amber-100 text-amber-800':'bg-sky-100 text-sky-800'}">${n.type==='promo'?'Акція':'Новина'}</span><div class="text-sm font-bold text-slate-900">${n.title}</div><div class="text-slate-600">${n.body}</div></div><button data-del-news="${n.id}" class="p-2 text-rose-600 hover:bg-rose-50 rounded-xl"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('');
     }
 
     function renderAdminSettingsTab() {
@@ -1288,7 +1402,17 @@
       }).join('');
 
       document.getElementById('director-reports-list').innerHTML = (state.directorReports || []).length
-        ? state.directorReports.map(r => `<div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-4 space-y-2 text-xs"><div class="flex justify-between font-bold"><span class="text-emerald-400">Звіт від ${r.createdAt}</span><span class="text-base text-white">${Number(r.totalRevenue).toLocaleString('uk-UA')} грн</span></div><div class="text-slate-300">Замовлень: <strong>${r.ordersCount}</strong> · Виконано: <strong>${r.doneCount}</strong></div>${r.comment ? `<div class="bg-slate-950 p-2.5 rounded-xl text-amber-300">Коментар: ${r.comment}</div>` : ''}</div>`).join('')
+        ? state.directorReports.map(r => `
+          <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-4 space-y-2.5 text-xs">
+            <div class="flex justify-between font-bold"><span class="text-emerald-400">Звіт від ${r.createdAt}</span><span class="text-base text-white">${Number(r.totalRevenue).toLocaleString('uk-UA')} грн</span></div>
+            <div class="text-slate-300">Замовлень: <strong>${r.ordersCount}</strong> · Виконано: <strong>${r.doneCount}</strong>${r.cashRevenue ? ` · Каса магазину: <strong>${Number(r.cashRevenue).toLocaleString('uk-UA')} грн</strong>` : ''}</div>
+            ${(r.workerStats && r.workerStats.length) ? `<div class="space-y-2 pt-1 border-t border-white/10">${r.workerStats.map(w => `
+              <div class="bg-slate-950/80 border border-white/10 rounded-xl p-2.5 space-y-1">
+                <div class="flex flex-wrap justify-between gap-1 font-bold text-amber-300"><span>${w.name} (${w.role})</span><span>${w.count} зам. · ${w.hours} год · ${Number(w.revenue).toLocaleString('uk-UA')} грн${w.salary?` · ЗП: ${w.salary} грн`:''}</span></div>
+                <div class="text-[11px] text-slate-300 space-y-0.5">${(w.works||[]).map(x => `<div>• <span class="font-mono text-slate-400">${x.ticket}</span> ${x.car}: ${x.services} — <strong>${x.hours} год</strong> (${x.total} грн)</div>`).join('')}</div>
+              </div>`).join('')}</div>` : ''}
+            ${r.comment ? `<div class="bg-slate-950 p-2.5 rounded-xl text-amber-300">Коментар: ${r.comment}</div>` : ''}
+          </div>`).join('')
         : '<div class="bg-slate-900 border border-white/10 rounded-2xl p-5 text-center text-xs text-slate-400">Звітів поки немає.</div>';
 
       const wFilter = document.getElementById('dir-worker-filter'), prevVal = wFilter.value;
@@ -1584,17 +1708,48 @@
       saveState(); renderAdminSlotsTab();
     });
 
+    function buildDirectorReportData() {
+      const valid = state.bookings.filter(b => b.status !== 'cancelled');
+      const cash = (state.shopSales || []).reduce((s, x) => s + Number(x.total || 0), 0);
+      const serviceRev = valid.reduce((s, b) => s + bookingTotal(b), 0);
+      const workerStats = (state.staff || []).map(m => {
+        const orders = valid.filter(b => (b.masterName || b.assignedMaster || '') === m.name);
+        const hours = Number(orders.reduce((s, b) => s + (Number(b.masterHours) || (Number(b.durationMinutes) || 60) / 60), 0).toFixed(1));
+        const revenue = orders.reduce((s, b) => s + bookingTotal(b), 0);
+        const salary = Math.round(revenue * (Number(m.percent || 0) / 100));
+        const works = orders.map(b => ({
+          ticket: b.ticket,
+          date: b.date,
+          car: `${b.carModel} (${b.carPlate})`,
+          services: (b.services || []).map(x => `${x.name} (${x.price} грн)`).join(', '),
+          hours: Number(b.masterHours) || Number(((Number(b.durationMinutes) || 60) / 60).toFixed(1)),
+          total: bookingTotal(b)
+        }));
+        return { name: m.name, role: STAFF_ROLE_META[m.role]?.label || m.role, count: orders.length, hours, revenue, salary, works };
+      }).filter(w => w.count > 0);
+      const unassigned = valid.filter(b => !(b.masterName || b.assignedMaster));
+      if (unassigned.length) {
+        workerStats.push({
+          name: 'Не призначено', role: '—', count: unassigned.length,
+          hours: Number(unassigned.reduce((s, b) => s + ((Number(b.durationMinutes) || 60) / 60), 0).toFixed(1)),
+          revenue: unassigned.reduce((s, b) => s + bookingTotal(b), 0), salary: 0,
+          works: unassigned.map(b => ({ ticket: b.ticket, date: b.date, car: `${b.carModel} (${b.carPlate})`, services: (b.services || []).map(x => `${x.name} (${x.price} грн)`).join(', '), hours: Number(((Number(b.durationMinutes) || 60) / 60).toFixed(1)), total: bookingTotal(b) }))
+        });
+      }
+      return { ordersCount: valid.length, doneCount: valid.filter(b => b.status === 'done').length, totalRevenue: serviceRev + cash, cashRevenue: cash, workerStats };
+    }
     document.getElementById('btn-send-director-report').addEventListener('click', () => {
-      const valid = state.bookings.filter(b => b.status !== 'cancelled'), rev = valid.reduce((s,b)=>s+bookingTotal(b), 0), cash = (state.shopSales||[]).reduce((s,x)=>s+Number(x.total||0), 0);
-      document.getElementById('dir-rep-preview').innerHTML = `<div>Замовлень: <strong>${valid.length}</strong></div><div>Виконано: <strong>${valid.filter(b=>b.status==='done').length}</strong></div><div>Виручка (Сервіс + Каса): <strong class="text-emerald-700">${(rev+cash).toLocaleString('uk-UA')} грн</strong></div>`;
+      const d = buildDirectorReportData();
+      const wHtml = d.workerStats.map(w => `<div class="border-t border-slate-200 pt-1.5 mt-1.5"><div class="font-bold text-slate-900">${w.name} (${w.role}): ${w.count} зам. · ${w.hours} год · ${w.revenue.toLocaleString('uk-UA')} грн${w.salary?` (ЗП: ${w.salary} грн)`:''}</div><div class="text-[11px] text-slate-600">${w.works.map(x=>`${x.ticket} ${x.car}: ${x.services} — ${x.hours} год`).join('<br>')}</div></div>`).join('');
+      document.getElementById('dir-rep-preview').innerHTML = `<div>Замовлень: <strong>${d.ordersCount}</strong> · Виконано: <strong>${d.doneCount}</strong></div><div>Каса магазину: <strong>${d.cashRevenue.toLocaleString('uk-UA')} грн</strong> · Усього виручка: <strong class="text-emerald-700">${d.totalRevenue.toLocaleString('uk-UA')} грн</strong></div>${wHtml}`;
       document.getElementById('modal-director-report').classList.remove('hidden');
     });
     document.getElementById('close-dir-rep').addEventListener('click', () => document.getElementById('modal-director-report').classList.add('hidden'));
     document.getElementById('btn-confirm-send-report').addEventListener('click', () => {
-      const valid = state.bookings.filter(b => b.status !== 'cancelled'), cash = (state.shopSales||[]).reduce((s,x)=>s+Number(x.total||0), 0);
+      const d = buildDirectorReportData();
       state.directorReports = state.directorReports || [];
-      state.directorReports.unshift({ id:'rep_'+Date.now(), createdAt:new Date().toLocaleString('uk-UA'), ordersCount:valid.length, doneCount:valid.filter(b=>b.status==='done').length, totalRevenue:valid.reduce((s,b)=>s+bookingTotal(b),0)+cash, comment:document.getElementById('dir-rep-comment').value.trim() });
-      document.getElementById('dir-rep-comment').value = ''; saveState(); document.getElementById('modal-director-report').classList.add('hidden'); showToastMsg('Звіт відправлено директору!');
+      state.directorReports.unshift({ id:'rep_'+Date.now(), createdAt:new Date().toLocaleString('uk-UA'), ...d, comment:document.getElementById('dir-rep-comment').value.trim() });
+      document.getElementById('dir-rep-comment').value = ''; saveState(); document.getElementById('modal-director-report').classList.add('hidden'); showToastMsg('Детальний звіт відправлено директору!');
     });
 
     document.getElementById('btn-rec-add').addEventListener('click', () => { const b = state.bookings.find(x => x.id === activeReceiptOrderId), nm = document.getElementById('rec-add-name').value.trim(), pr = Number(document.getElementById('rec-add-price').value)||0; if (b && nm) { b.services.push({name:nm, price:pr}); document.getElementById('rec-add-name').value=''; document.getElementById('rec-add-price').value=''; saveState(); renderReceiptModal(); renderAdmin(); } });
@@ -1678,6 +1833,7 @@
         clientBooks: state.clientBooks,
         staff: state.staff,
         news: state.news,
+        reviews: state.reviews,
         blockedSlots: state.blockedSlots,
         directorReports: state.directorReports,
         shopSubcats: state.shopSubcats,
@@ -1696,6 +1852,7 @@
     if (db.clientBooks) state.clientBooks = db.clientBooks;
     if (Array.isArray(db.staff)) state.staff = db.staff;
     if (Array.isArray(db.news)) state.news = db.news;
+    if (Array.isArray(db.reviews)) state.reviews = db.reviews;
     if (Array.isArray(db.blockedSlots)) state.blockedSlots = db.blockedSlots;
     if (Array.isArray(db.directorReports)) state.directorReports = db.directorReports;
     if (Array.isArray(db.shopSubcats)) state.shopSubcats = db.shopSubcats;
@@ -1754,6 +1911,7 @@
   });
 })();
 </script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
