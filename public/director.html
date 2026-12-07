@@ -90,6 +90,12 @@
             <span id="hero-sto-name">СТО Авіцина</span> — турбота про авто <span class="text-amber-400">в будь-яку погоду</span>
           </h1>
           <p class="text-slate-200 text-xs sm:text-sm max-w-xl">Шиномонтаж, мийка (2 пости), СТО та магазин олив (на розлив і в каністрах) й запчастин.</p>
+          <div class="pt-1 flex flex-wrap gap-2.5">
+            <a id="btn-download-apk" href="/STO_Avicina.apk" download="STO_Avicina.apk" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition">
+              <i data-lucide="smartphone" class="w-4 h-4"></i>
+              <span>Завантажити додаток (Android)</span>
+            </a>
+          </div>
         </div>
       </div>
 
@@ -1625,6 +1631,7 @@
     document.getElementById('confirm-cancel').addEventListener('click', () => { deleteTargetId=null; document.getElementById('modal-confirm').classList.add('hidden'); });
     document.getElementById('confirm-ok').addEventListener('click', () => { if (deleteTargetId) { state.bookings = state.bookings.filter(x=>x.id!==deleteTargetId); saveState(); renderAdmin(); } deleteTargetId=null; document.getElementById('modal-confirm').classList.add('hidden'); });
 
+    document.getElementById('btn-download-apk')?.addEventListener('click', () => { if (window.location.protocol.startsWith('http') && window.location.pathname === '/') { window.location.href = '/STO_Avicina.apk'; } else { showToastMsg('Завантаження STO_Avicina.apk працює на вашому сайті Render!'); } });
     switchRole('director');
     updateUnreadBadge();
   </script>
@@ -1726,6 +1733,9 @@
   });
 })();
 </script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 </body>
 </html>

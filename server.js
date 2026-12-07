@@ -99,6 +99,18 @@ const server = http.createServer((req, res) => {
   if (req.method === 'GET' && url === '/manifest-wash.json') return serveFile(res, 'manifest-wash.json', 'application/json');
   if (req.method === 'GET' && url === '/manifest-director.json') return serveFile(res, 'manifest-director.json', 'application/json');
   if (req.method === 'GET' && url === '/sw.js') return serveFile(res, 'sw.js', 'application/javascript');
+  if (req.method === 'GET' && url.endsWith('.apk')) {
+    const safeName = path.basename(decodeURIComponent(url));
+    const inPublic = path.join(__dirname, 'public', safeName);
+    const inRoot = path.join(__dirname, safeName);
+    const target = fs.existsSync(inPublic) ? inPublic : inRoot;
+    if (!fs.existsSync(target)) { res.writeHead(404); return res.end('Not found'); }
+    res.writeHead(200, {
+      'Content-Type': 'application/vnd.android.package-archive',
+      'Content-Disposition': `attachment; filename="${safeName}"`
+    });
+    return fs.createReadStream(target).pipe(res);
+  }
   if (req.method === 'GET' && url === '/icon-client-192.png') return serveFile(res, 'icon-client-192.png', 'image/png');
   if (req.method === 'GET' && url === '/icon-client-512.png') return serveFile(res, 'icon-client-512.png', 'image/png');
   if (req.method === 'GET' && url === '/icon-admin-192.png') return serveFile(res, 'icon-admin-192.png', 'image/png');
