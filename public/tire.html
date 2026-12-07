@@ -362,6 +362,13 @@
             <input id="prod-desc" type="text" placeholder="Повний опис товару (в'язкість, допуски, авто, бренд...)" class="sm:col-span-10 px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg" />
             <button type="submit" class="sm:col-span-2 py-2 rounded-lg bg-slate-900 text-white font-bold text-xs">+ Додати товар</button>
           </form>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+              <input id="admin-shop-search" type="search" placeholder="Швидкий пошук товару (назва, опис, марка, в'язкість)..." class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl" />
+            </div>
+            <select id="admin-shop-cat-filter" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl font-semibold"><option value="Усі">Усі підкаталоги</option></select>
+          </div>
           <div id="admin-products-list" class="divide-y divide-slate-100"></div>
         </div>
 
@@ -1126,6 +1133,29 @@
       }).join('');
     }
 
+    function renderAdminProductsList() {
+      const subcats = state.shopSubcats || [];
+      const q = (document.getElementById('admin-shop-search')?.value || '').trim().toLowerCase();
+      const cf = document.getElementById('admin-shop-cat-filter')?.value || 'Усі';
+      const prods = (state.products || []).filter(p => (cf === 'Усі' || p.category === cf) && (!q || `${p.name} ${p.category} ${p.description||''}`.toLowerCase().includes(q)));
+      document.getElementById('admin-products-list').innerHTML = prods.length ? prods.map(p => `
+        <div class="py-3 space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <input type="text" value="${p.name.replace(/"/g,'&quot;')}" data-edit-pname="${p.id}" class="pname-inp flex-1 min-w-[170px] px-2.5 py-1.5 border border-slate-200 rounded-lg font-bold" />
+            <select data-edit-pcat="${p.id}" class="pcat-inp px-2 py-1.5 border border-slate-200 rounded-lg bg-white">${subcats.map(sc=>`<option value="${sc}" ${p.category===sc?'selected':''}>${sc}</option>`).join('')}</select>
+            <div class="flex items-center gap-1.5">
+              <input type="number" min="0" value="${p.price}" data-edit-pprice="${p.id}" class="pprice-inp w-20 px-2 py-1.5 border border-slate-200 rounded-lg text-right font-bold" /><span>грн</span>
+              <input type="number" step="0.5" min="0" value="${p.stockQty}" data-edit-pqty="${p.id}" class="pqty-inp w-16 px-2 py-1.5 border border-slate-200 rounded-lg text-right font-bold" />
+              <select data-edit-punit="${p.id}" class="punit-inp px-1.5 py-1.5 border border-slate-200 rounded-lg bg-white"><option value="шт" ${p.unit==='шт'?'selected':''}>шт</option><option value="л" ${p.unit==='л'?'selected':''}>л</option></select>
+              <button data-sell-prod="${p.id}" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Пробити</button>
+              <button data-del-prod="${p.id}" class="p-1.5 text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+          </div>
+          <input type="text" value="${(p.description || '').replace(/"/g,'&quot;')}" data-edit-pdesc="${p.id}" placeholder="Повний опис товару..." class="pdesc-inp w-full px-2.5 py-1.5 border border-slate-100 bg-slate-50 rounded-lg text-slate-600" />
+        </div>`).join('') : '<div class="py-6 text-center text-xs text-slate-400">Товар за вашим запитом не знайдено</div>';
+      lucide.createIcons();
+    }
+
     function renderAdminShopTab() {
       // Subcats
       const subcats = state.shopSubcats || [];
@@ -1145,21 +1175,10 @@
       const salesSum = (state.shopSales || []).reduce((s, x) => s + Number(x.total || 0), 0);
       document.getElementById('admin-shop-sales-total').textContent = `Продано через касу: ${salesSum.toLocaleString('uk-UA')} грн`;
 
-      document.getElementById('admin-products-list').innerHTML = (state.products || []).map(p => `
-        <div class="py-3 space-y-2 text-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <input type="text" value="${p.name.replace(/"/g,'&quot;')}" data-edit-pname="${p.id}" class="pname-inp flex-1 min-w-[170px] px-2.5 py-1.5 border border-slate-200 rounded-lg font-bold" />
-            <select data-edit-pcat="${p.id}" class="pcat-inp px-2 py-1.5 border border-slate-200 rounded-lg bg-white">${subcats.map(sc=>`<option value="${sc}" ${p.category===sc?'selected':''}>${sc}</option>`).join('')}</select>
-            <div class="flex items-center gap-1.5">
-              <input type="number" min="0" value="${p.price}" data-edit-pprice="${p.id}" class="pprice-inp w-20 px-2 py-1.5 border border-slate-200 rounded-lg text-right font-bold" /><span>грн</span>
-              <input type="number" step="0.5" min="0" value="${p.stockQty}" data-edit-pqty="${p.id}" class="pqty-inp w-16 px-2 py-1.5 border border-slate-200 rounded-lg text-right font-bold" />
-              <select data-edit-punit="${p.id}" class="punit-inp px-1.5 py-1.5 border border-slate-200 rounded-lg bg-white"><option value="шт" ${p.unit==='шт'?'selected':''}>шт</option><option value="л" ${p.unit==='л'?'selected':''}>л</option></select>
-              <button data-sell-prod="${p.id}" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Пробити</button>
-              <button data-del-prod="${p.id}" class="p-1.5 text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-            </div>
-          </div>
-          <input type="text" value="${(p.description || '').replace(/"/g,'&quot;')}" data-edit-pdesc="${p.id}" placeholder="Повний опис товару..." class="pdesc-inp w-full px-2.5 py-1.5 border border-slate-100 bg-slate-50 rounded-lg text-slate-600" />
-        </div>`).join('');
+      const catFilt = document.getElementById('admin-shop-cat-filter'), prevCat = catFilt.value || 'Усі';
+      catFilt.innerHTML = '<option value="Усі">Усі підкаталоги</option>' + subcats.map(sc => `<option value="${sc}">${sc}</option>`).join('');
+      if (['Усі', ...subcats].includes(prevCat)) catFilt.value = prevCat;
+      renderAdminProductsList();
 
       document.getElementById('admin-shop-sales-log').innerHTML = (state.shopSales || []).slice(0, 15).map(s =>
         `<div class="flex justify-between border-b border-slate-100 pb-1"><span>${s.time} · <strong>${s.name}</strong> (${s.qty} ${s.unit})</span><span class="font-bold text-emerald-700">+${s.total} грн</span></div>`
@@ -1430,6 +1449,8 @@
     document.getElementById('btn-notif-bell').addEventListener('click', () => document.getElementById('notif-dropdown').classList.toggle('hidden'));
     document.getElementById('btn-mark-all-read').addEventListener('click', () => { state.notifications.forEach(n=>n.read=true); saveState(); updateUnreadBadge(); renderNotificationsList(); });
     document.getElementById('admin-search').addEventListener('input', renderAdminBookingsTab);
+    document.getElementById('admin-shop-search').addEventListener('input', renderAdminProductsList);
+    document.getElementById('admin-shop-cat-filter').addEventListener('change', renderAdminProductsList);
     document.getElementById('admin-cat-filters').addEventListener('click', e => { const b = e.target.closest('.acat-btn'); if(b){ adminCatFilter=b.dataset.acat; renderAdmin(); }});
     document.getElementById('admin-bookings-list').addEventListener('change', e => {
       const sel = e.target.closest('.booking-status-sel'), msel = e.target.closest('.assign-master-sel');
@@ -1733,6 +1754,7 @@
   });
 })();
 </script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
