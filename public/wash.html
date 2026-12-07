@@ -92,7 +92,12 @@
           <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mx-auto"><i data-lucide="check-circle-2" class="w-8 h-8"></i></div>
           <h2 class="text-xl font-extrabold text-white">Запис підтверджено, <span id="succ-name"></span>!</h2>
           <div id="succ-ticket" class="bg-slate-950 border border-white/10 rounded-2xl p-4 text-left space-y-2 text-xs sm:text-sm"></div>
-          <button id="btn-book-another" class="px-6 py-3 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Записати ще авто</button>
+          <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+            <a id="succ-tg-link" href="https://t.me/Avitsyna_sto_bot" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2">
+              <i data-lucide="send" class="w-4 h-4"></i> Нагадування та акції в Telegram
+            </a>
+            <button id="btn-book-another" class="px-6 py-3 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Записати ще авто</button>
+          </div>
         </div>
 
         <div id="client-wizard-form" class="space-y-5">
@@ -152,7 +157,7 @@
       <div class="bg-slate-900 border border-white/10 rounded-2xl p-5 space-y-4">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-white">Особистий кабінет клієнта</h2>
-          <p class="text-xs text-slate-400 mt-1">Введіть номер телефону, щоб побачити знижку, масло, наступне ТО та шини на зберіганні</p>
+          <p class="text-xs text-slate-400 mt-1">Введіть номер телефону, щоб побачити вашу знижку, масло, наступне ТО та підключити нагадування в Telegram</p>
         </div>
         <form id="cabinet-login-form" class="flex flex-col sm:flex-row gap-2.5">
           <input id="cabinet-phone-input" type="tel" required placeholder="Ваш телефон (напр. 067 512 33 44)" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
@@ -222,7 +227,7 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">Адмін · <span class="sto-name-span">СТО Авіцина</span></h1>
-            <p class="text-xs text-slate-500">Записи, склад, зберігання шин, персонал і звіти</p>
+            <p class="text-xs text-slate-500">Записи, Telegram-розсилка, персонал і звіти</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
             <button id="btn-send-director-report" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="file-bar-chart" class="w-4 h-4"></i> Звіт директору</button>
@@ -235,8 +240,7 @@
         <div class="flex gap-1.5 overflow-x-auto border-t border-slate-100 pt-3">
           <button data-admintab="bookings" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="clipboard-list" class="w-4 h-4"></i> Записи</button>
           <button data-admintab="slots" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="calendar-off" class="w-4 h-4"></i> Закрити час</button>
-          <button data-admintab="clients" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="users" class="w-4 h-4"></i> Клієнти / ТО / Знижки</button>
-          <button data-admintab="warehouse" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="package" class="w-4 h-4"></i> Склад і Шини</button>
+          <button data-admintab="clients" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="users" class="w-4 h-4"></i> Клієнти / ТО / Розсилка</button>
           <button data-admintab="prices" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="tags" class="w-4 h-4"></i> Послуги й ціни</button>
           <button data-admintab="news" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="megaphone" class="w-4 h-4"></i> Новини / Акції</button>
           <button data-admintab="settings" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="settings" class="w-4 h-4"></i> Персонал / Telegram / Контакти</button>
@@ -271,43 +275,15 @@
       <div id="admintab-clients" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><h2 class="text-base font-bold text-slate-900">Клієнти, знижки, роботи та розсилка</h2></div>
+            <div><h2 class="text-base font-bold text-slate-900">Клієнти, знижки, ТО та Telegram-розсилка</h2><p class="text-xs text-slate-500">Надсилайте клієнтам нагадування про ТО, мийку та нові акції прямо в Telegram</p></div>
             <div class="flex gap-2">
               <button id="btn-select-all-clients" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">Обрати всіх</button>
-              <button id="btn-open-broadcast" class="px-3.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold flex items-center gap-1.5"><i data-lucide="send" class="w-3.5 h-3.5"></i> Розсилка (<span id="selected-clients-count">0</span>)</button>
+              <button id="btn-open-broadcast" class="px-3.5 py-1.5 rounded-xl bg-sky-500 text-slate-950 text-xs font-bold flex items-center gap-1.5"><i data-lucide="send" class="w-3.5 h-3.5"></i> Розсилка (<span id="selected-clients-count">0</span>)</button>
             </div>
           </div>
           <input id="admin-client-search" type="text" placeholder="Пошук клієнта..." class="w-full px-3.5 py-2 text-sm border border-slate-200 rounded-xl" />
         </div>
         <div id="admin-clients-list" class="space-y-3"></div>
-      </div>
-
-      <!-- ADMIN TAB: WAREHOUSE (INVENTORY + TIRE STORAGE) -->
-      <div id="admintab-warehouse" class="hidden space-y-5">
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
-          <h2 class="text-base font-bold text-slate-900">Сезонне зберігання шин</h2>
-          <form id="form-add-tire-storage" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-            <input id="ts-name" type="text" required placeholder="Клієнт" class="sm:col-span-3 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
-            <input id="ts-phone" type="tel" required placeholder="Телефон" class="sm:col-span-2 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
-            <input id="ts-size" type="text" required placeholder="Розмір (R17 225/55)" class="sm:col-span-2 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
-            <select id="ts-season" class="sm:col-span-2 px-2 py-2 text-xs border border-slate-200 rounded-xl bg-white"><option value="Зима">Зима</option><option value="Літо">Літо</option></select>
-            <input id="ts-rack" type="text" required placeholder="Стелаж (А-3)" class="sm:col-span-2 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
-            <button type="submit" class="sm:col-span-1 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">+</button>
-          </form>
-          <div id="admin-tire-storage-list" class="divide-y divide-slate-100"></div>
-        </div>
-
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
-          <h2 class="text-base font-bold text-slate-900">Склад розхідників та оливи</h2>
-          <form id="form-add-inv" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
-            <input id="inv-name" type="text" required placeholder="Назва (напр. Олива 5W-30)" class="sm:col-span-5 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
-            <input id="inv-qty" type="number" min="0" required placeholder="К-сть" class="sm:col-span-2 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
-            <input id="inv-unit" type="text" value="шт" placeholder="Од." class="sm:col-span-2 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
-            <input id="inv-min" type="number" min="0" value="3" placeholder="Мін." class="sm:col-span-2 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
-            <button type="submit" class="sm:col-span-1 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs">+</button>
-          </form>
-          <div id="admin-inv-list" class="divide-y divide-slate-100"></div>
-        </div>
       </div>
 
       <div id="admintab-prices" class="hidden space-y-4">
@@ -326,6 +302,10 @@
             <input id="news-title" type="text" required placeholder="Заголовок" class="sm:col-span-2 px-3 py-2 text-sm border border-slate-200 rounded-xl" />
           </div>
           <textarea id="news-body" rows="2" required placeholder="Текст..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl"></textarea>
+          <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
+            <input id="news-send-tg" type="checkbox" checked class="w-4 h-4 accent-sky-500" />
+            Також миттєво розіслати цю акцію/новину всім клієнтам у Telegram
+          </label>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Опублікувати</button>
         </form>
         <div id="admin-news-list" class="space-y-2.5 max-w-2xl"></div>
@@ -333,7 +313,7 @@
 
       <div id="admintab-settings" class="hidden space-y-5 max-w-3xl">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
-          <div><h2 class="text-base font-bold text-slate-900">Персонал та % зарплати</h2><p class="text-xs text-slate-500">Вказуйте роль, ім'я, пароль та % від суми робіт для підрахунку зарплати</p></div>
+          <div><h2 class="text-base font-bold text-slate-900">Персонал та % зарплати</h2></div>
           <form id="form-add-staff" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
             <select id="new-staff-role" class="sm:col-span-3 px-2.5 py-2 text-xs font-semibold border border-slate-200 rounded-xl bg-white"><option value="sto">Майстер СТО</option><option value="tire">Шиномонтажник</option><option value="wash">Мийник</option></select>
             <input id="new-staff-name" type="text" required placeholder="Ім'я" class="sm:col-span-3 px-3 py-2 text-sm border border-slate-200 rounded-xl" />
@@ -350,7 +330,7 @@
         </div>
 
         <form id="form-sto-settings" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
-          <h2 class="text-base font-bold text-slate-900">Контакти СТО та Telegram-сповіщення</h2>
+          <h2 class="text-base font-bold text-slate-900">Контакти СТО та Telegram-бот</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Назва СТО</label><input id="set-name" type="text" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Підзаголовок</label><input id="set-sub" type="text" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
@@ -362,9 +342,10 @@
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Google Maps URL</label><input id="set-map" type="url" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Instagram / Telegram</label><input id="set-social" type="text" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
           </div>
-          <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div><label class="block text-xs font-bold text-sky-900 mb-1">Telegram Bot Token (від @BotFather)</label><input id="set-tg-token" type="text" placeholder="123456:ABC-DEF..." class="w-full px-3 py-2 text-xs bg-white border border-sky-200 rounded-lg" /></div>
-            <div><label class="block text-xs font-bold text-sky-900 mb-1">Telegram Chat ID (адміна/групи)</label><input id="set-tg-chat" type="text" placeholder="-100123456789" class="w-full px-3 py-2 text-xs bg-white border border-sky-200 rounded-lg" /></div>
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <div><label class="block text-xs font-bold text-sky-900 mb-1">Telegram Bot Token</label><input id="set-tg-token" type="text" placeholder="8671910439:AAG..." class="w-full px-3 py-2 text-xs bg-white border border-sky-200 rounded-lg" /></div>
+            <div><label class="block text-xs font-bold text-sky-900 mb-1">Chat ID адміна/групи</label><input id="set-tg-chat" type="text" placeholder="512345678" class="w-full px-3 py-2 text-xs bg-white border border-sky-200 rounded-lg" /></div>
+            <div><label class="block text-xs font-bold text-sky-900 mb-1">Username бота (без @)</label><input id="set-tg-botname" type="text" placeholder="Avitsyna_sto_bot" class="w-full px-3 py-2 text-xs bg-white border border-sky-200 rounded-lg" /></div>
           </div>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Зберегти налаштування</button>
         </form>
@@ -388,10 +369,7 @@
 
     <div id="director-workspace" class="hidden max-w-5xl mx-auto px-3 sm:px-5 py-5 space-y-6">
       <header class="bg-slate-900 border border-white/10 rounded-2xl p-4 flex items-center justify-between">
-        <div class="flex items-center gap-3">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center"><i data-lucide="crown" class="w-5 h-5"></i></div>
-          <div><h1 class="text-lg font-extrabold text-white">Головний Директор · <span class="sto-name-span">СТО Авіцина</span></h1><p class="text-xs text-slate-400">Виручка, зарплати персоналу та звіти адміністратора</p></div>
-        </div>
+        <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center"><i data-lucide="crown" class="w-5 h-5"></i></div><div><h1 class="text-lg font-extrabold text-white">Головний Директор · <span class="sto-name-span">СТО Авіцина</span></h1><p class="text-xs text-slate-400">Виручка, зарплати персоналу та звіти адміністратора</p></div></div>
         <button id="btn-director-logout" class="p-2 rounded-xl border border-white/10 text-slate-400 hover:text-white"><i data-lucide="log-out" class="w-4 h-4"></i></button>
       </header>
       <div id="director-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
@@ -415,10 +393,7 @@
     <div class="bg-white text-slate-900 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[94vh] flex flex-col overflow-hidden">
       <div class="px-4 py-3 border-b flex items-center justify-between bg-slate-50 no-print">
         <h3 class="font-bold text-sm">Чек / Акт робіт</h3>
-        <div class="flex gap-2">
-          <button id="btn-print-now" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> Друк</button>
-          <button id="close-receipt-modal" class="p-1.5 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
+        <div class="flex gap-2"><button id="btn-print-now" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> Друк</button><button id="close-receipt-modal" class="p-1.5 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
       </div>
       <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
         <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-2 no-print">
@@ -439,7 +414,10 @@
       <div class="px-5 py-3.5 border-b flex items-center justify-between bg-slate-50"><h3 class="font-bold text-sm sm:text-base" id="cb-title">Картка клієнта</h3><button id="close-cb-modal" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
       <form id="form-client-book" class="p-5 overflow-y-auto space-y-3 text-sm">
         <input type="hidden" id="cb-phone-key" />
-        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between gap-3"><label class="text-xs font-bold text-emerald-900">Персональна знижка (%):</label><input id="cb-discount" type="number" min="0" max="90" value="0" class="w-24 px-3 py-1.5 text-sm font-extrabold border border-emerald-300 rounded-lg text-right bg-white" /></div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5"><label class="block text-[11px] font-bold text-emerald-900 mb-1">Знижка клієнта (%)</label><input id="cb-discount" type="number" min="0" max="90" value="0" class="w-full px-2.5 py-1.5 text-sm font-extrabold border border-emerald-300 rounded-lg bg-white" /></div>
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5"><label class="block text-[11px] font-bold text-sky-900 mb-1">Telegram Chat ID (клієнта)</label><input id="cb-tg-id" type="text" placeholder="Авто або вручну" class="w-full px-2.5 py-1.5 text-xs border border-sky-300 rounded-lg bg-white" /></div>
+        </div>
         <div class="grid grid-cols-2 gap-3">
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Яке масло залито</label><input id="cb-oil" type="text" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" /></div>
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Дата заміни</label><input id="cb-oil-date" type="date" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" /></div>
@@ -448,7 +426,7 @@
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Пробіг (км)</label><input id="cb-mileage" type="number" min="0" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" /></div>
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Наступне ТО</label><input id="cb-next-to" type="text" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" /></div>
         </div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Зберегти ТО та знижку</button>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Зберегти ТО, знижку та Telegram</button>
         <div class="pt-3 border-t border-slate-200 space-y-2">
           <div class="text-xs font-bold text-slate-800">Додати ще роботу постійному клієнту:</div>
           <div class="grid grid-cols-12 gap-2">
@@ -462,14 +440,26 @@
     </div>
   </div>
 
+  <!-- MODAL: TELEGRAM + SMS BROADCAST WITH TEMPLATES -->
   <div id="modal-broadcast" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-3">
     <div class="bg-white text-slate-900 rounded-2xl shadow-2xl w-full max-w-md p-5 space-y-4">
-      <div class="flex items-center justify-between"><h3 class="font-bold text-base">Розсилка (<span id="bc-count">0</span>)</h3><button id="close-bc-modal" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
-      <div class="text-xs text-slate-500">Номери: <span id="bc-phones" class="font-mono text-slate-700"></span></div>
-      <textarea id="bc-text" rows="3" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">Доброго дня! Нагадуємо про планове ТО та акції у СТО Авіцина. Чекаємо на вас!</textarea>
-      <div class="grid grid-cols-2 gap-2">
-        <a id="bc-sms-link" href="#" class="py-2.5 px-3 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs text-center flex items-center justify-center gap-1.5"><i data-lucide="message-square" class="w-4 h-4"></i> Відкрити SMS</a>
-        <button id="bc-copy-btn" type="button" class="py-2.5 px-3 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center gap-1.5"><i data-lucide="copy" class="w-4 h-4"></i> Копіювати</button>
+      <div class="flex items-center justify-between"><h3 class="font-bold text-base">Розсилка клієнтам (<span id="bc-count">0</span>)</h3><button id="close-bc-modal" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+      <div class="space-y-1.5">
+        <div class="text-[11px] font-bold text-slate-500 uppercase">Швидкі шаблони:</div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" data-tpl="promo" class="bc-tpl-btn px-2.5 py-1 rounded-lg bg-amber-100 text-amber-900 text-xs font-bold">🔥 Нова акція</button>
+          <button type="button" data-tpl="to" class="bc-tpl-btn px-2.5 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-bold">🔧 Час робити ТО</button>
+          <button type="button" data-tpl="wash" class="bc-tpl-btn px-2.5 py-1 rounded-lg bg-sky-100 text-sky-900 text-xs font-bold">✨ Не забудьте помитись</button>
+        </div>
+      </div>
+      <textarea id="bc-text" rows="3" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl">🔥 Нова акція у СТО Авіцина! Записуйтесь онлайн на шиномонтаж, мийку та ТО без черг!</textarea>
+      <div class="text-[11px] text-slate-500">Підключено Telegram: <strong id="bc-tg-count" class="text-sky-600">0</strong> з <span id="bc-total-sel">0</span> обраних</div>
+      <div class="grid grid-cols-3 gap-2">
+        <button id="bc-send-tg-btn" type="button" class="col-span-3 py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs flex items-center justify-center gap-1.5">
+          <i data-lucide="send" class="w-4 h-4"></i> Відправити всім у Telegram
+        </button>
+        <a id="bc-sms-link" href="#" class="col-span-2 py-2 px-3 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs text-center flex items-center justify-center gap-1.5"><i data-lucide="message-square" class="w-4 h-4"></i> SMS</a>
+        <button id="bc-copy-btn" type="button" class="py-2 px-3 rounded-xl bg-slate-900 text-white font-bold text-xs flex items-center justify-center gap-1"><i data-lucide="copy" class="w-3.5 h-3.5"></i> Номери</button>
       </div>
     </div>
   </div>
@@ -503,7 +493,7 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'sto_avitsyna_v7';
+    const STORAGE_KEY = 'sto_avitsyna_v8';
     const TIME_SLOTS = ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
     const STATUS_META = {
       new: { label: 'Новий', cls: 'bg-rose-100 text-rose-700 border-rose-200' },
@@ -516,6 +506,11 @@
       sto: { title: 'Кабінет Майстра СТО', label: 'Майстер СТО', color: 'bg-emerald-500', icon: 'wrench' },
       tire: { title: 'Кабінет Шиномонтажника', label: 'Шиномонтажник', color: 'bg-amber-500', icon: 'disc' },
       wash: { title: 'Кабінет Мийників', label: 'Мийник', color: 'bg-sky-500', icon: 'sparkles' }
+    };
+    const BROADCAST_TEMPLATES = {
+      promo: '🔥 Нова акція у СТО Авіцина! Знижки на обслуговування та комплексну мийку. Записуйтесь онлайн без черг!',
+      to: '🔧 Нагадування від СТО Авіцина: настав час зробити планове ТО та замінити моторну оливу. Чекаємо на вас!',
+      wash: '✨ Не забудьте помити авто! У СТО Авіцина працюють 2 пости мийки — записуйтесь на зручну годину онлайн!'
     };
 
     function normPhone(p) { return String(p || '').replace(/\D/g, '').slice(-9); }
@@ -538,14 +533,6 @@
         directorPassword: '7777',
         blockedSlots: [],
         directorReports: [],
-        tireStorage: [
-          { id: 'ts1', name: 'Андрій Мельник', phone: '+380 50 441 22 11', size: 'R17 215/65', season: 'Літо', rack: 'Стелаж А-3' }
-        ],
-        inventory: [
-          { id: 'inv1', name: 'Олива Castrol 5W-30', qty: 24, unit: 'л', minQty: 5 },
-          { id: 'inv2', name: 'Фільтр масляний Bosch', qty: 8, unit: 'шт', minQty: 3 },
-          { id: 'inv3', name: 'Активна піна для мийки', qty: 2, unit: 'кан.', minQty: 3 }
-        ],
         staff: [
           { id: 'st1', role: 'sto', name: 'Ігор', pin: '1234', percent: 40 },
           { id: 'st2', role: 'sto', name: 'Сергій', pin: '1234', percent: 40 },
@@ -560,7 +547,7 @@
           name: 'СТО Авіцина', subtitle: 'Шиномонтаж · Мийка (2 пости) · СТО',
           phone: '+380 67 000 00 00', hours: 'Пн–Нд: 08:00 – 20:00',
           address: 'м. Нікополь, вул. Електрометалургів, 15', mapUrl: 'https://maps.google.com', social: '@sto_avitsyna',
-          tgToken: '', tgChatId: ''
+          tgToken: '', tgChatId: '', tgBotName: 'Avitsyna_sto_bot'
         },
         categories: {
           tire: { id: 'tire', name: 'Шиномонтаж', icon: 'disc', capacity: 1, services: [
@@ -587,7 +574,7 @@
           ]}
         },
         clientBooks: {
-          '675123344': { name: 'Олег Сидоренко', phone: '+380 67 512 33 44', car: 'Volkswagen Tiguan', plate: 'AE 4512 HX', discount: 10, oil: 'Castrol Edge 5W-30', oilDate: dates[0].iso, mileage: 148500, nextTo: '158 500 км або 06.2027', extraWorks: [] }
+          '675123344': { name: 'Олег Сидоренко', phone: '+380 67 512 33 44', car: 'Volkswagen Tiguan', plate: 'AE 4512 HX', discount: 10, oil: 'Castrol Edge 5W-30', oilDate: dates[0].iso, mileage: 148500, nextTo: '158 500 км або 06.2027', tgChatId: '', extraWorks: [] }
         },
         notifications: [{ id: 'n1', text: 'Новий запис #АВ-101: Олег Сидоренко (СТО)', read: false }],
         bookings: [
@@ -596,18 +583,6 @@
             clientName: 'Олег Сидоренко', clientPhone: '+380 67 512 33 44', carModel: 'Volkswagen Tiguan', carPlate: 'AE 4512 HX',
             notes: 'Стук справа спереду', status: 'done', assignedMaster: 'Ігор', masterName: 'Ігор', masterHours: 1.5, masterReport: 'Замінено стійку стабілізатора',
             services: [{ name: 'Заміна оливи та фільтрів', price: 850 }, { name: 'Діагностика ходової частини', price: 450 }]
-          },
-          {
-            id: 'b2', ticket: '#АВ-102', category: 'tire', date: dates[0].iso, time: '12:00',
-            clientName: 'Андрій Мельник', clientPhone: '+380 50 441 22 11', carModel: 'Renault Duster', carPlate: 'AE 3311 KA',
-            notes: 'Перевзувка зима', status: 'done', assignedMaster: 'Максим', masterName: 'Максим',
-            services: [{ name: 'Перевзувка 4 коліс (R14–R17)', price: 900 }]
-          },
-          {
-            id: 'b3', ticket: '#АВ-103', category: 'wash', date: dates[0].iso, time: '14:00',
-            clientName: 'Марина Лисенко', clientPhone: '+380 63 881 20 90', carModel: 'Audi Q5', carPlate: 'AE 2234 CC',
-            notes: 'Пост 1', status: 'in_box', assignedMaster: 'Олександр', masterName: 'Олександр',
-            services: [{ name: 'Комплексна мийка (Кузов + Салон)', price: 750 }]
           }
         ]
       };
@@ -788,18 +763,19 @@
     function renderCabinet(phoneRaw) {
       const key = normPhone(phoneRaw), book = state.clientBooks[key];
       const history = state.bookings.filter(b => normPhone(b.clientPhone) === key);
-      const tires = (state.tireStorage || []).filter(t => normPhone(t.phone) === key);
       const extraWorks = (book && book.extraWorks) || [];
       const box = document.getElementById('cabinet-content');
-      if (!book && !history.length && !tires.length) { box.innerHTML = `<div class="bg-slate-900 border border-white/10 rounded-2xl p-6 text-center text-sm text-slate-400">За цим номером візитів не знайдено.</div>`; return; }
+      if (!book && !history.length) { box.innerHTML = `<div class="bg-slate-900 border border-white/10 rounded-2xl p-6 text-center text-sm text-slate-400">За цим номером візитів не знайдено.</div>`; return; }
       const disc = Number((book && book.discount) || 0);
+      const botName = (state.settings && state.settings.tgBotName) || 'Avitsyna_sto_bot';
+      const hasTg = !!(book && book.tgChatId);
       box.innerHTML = `
         <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><div class="text-xs text-amber-400 font-bold uppercase">Кабінет клієнта</div><h3 class="text-lg font-extrabold text-white">${(book && book.name) || (history[0] && history[0].clientName) || (tires[0] && tires[0].name)}</h3></div>
+            <div><div class="text-xs text-amber-400 font-bold uppercase">Кабінет клієнта</div><h3 class="text-lg font-extrabold text-white">${(book && book.name) || history[0].clientName}</h3></div>
             <div class="flex items-center gap-2">
               <span class="px-3 py-1 rounded-full text-xs font-extrabold ${disc>0?'bg-emerald-500 text-slate-950':'bg-slate-800 text-slate-300'}">Ваша знижка: ${disc}%</span>
-              <span class="font-mono text-xs bg-slate-950 border border-white/10 px-2.5 py-1 rounded-lg">${(book && book.plate) || (history[0] && history[0].carPlate) || '—'}</span>
+              <span class="font-mono text-xs bg-slate-950 border border-white/10 px-2.5 py-1 rounded-lg">${(book && book.plate) || history[0].carPlate}</span>
             </div>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
@@ -808,12 +784,17 @@
             <div class="bg-slate-950 rounded-xl p-3"><div class="text-slate-400">Пробіг при ТО</div><div class="font-bold text-white mt-0.5">${book && book.mileage ? Number(book.mileage).toLocaleString('uk-UA') + ' км' : '—'}</div></div>
             <div class="bg-slate-950 rounded-xl p-3 border border-amber-500/30"><div class="text-amber-400">Наступне ТО</div><div class="font-bold text-white mt-0.5">${(book && book.nextTo) || 'Уточнюйте на СТО'}</div></div>
           </div>
+          <div class="pt-1">
+            ${hasTg
+              ? '<div class="text-xs font-bold text-emerald-400 flex items-center gap-1.5">✅ Telegram-сповіщення підключено (акції, ТО та нагадування про мийку)</div>'
+              : `<a href="https://t.me/${botName}?start=${key}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs"><i data-lucide="send" class="w-4 h-4"></i> Підключити нагадування про акції, ТО та мийку в Telegram</a>`}
+          </div>
         </div>
-        ${tires.length ? `<div class="bg-slate-900 border border-sky-500/30 rounded-2xl p-4 space-y-2 text-xs"><div class="font-bold text-sky-400">Ваші шини на зберіганні:</div>${tires.map(t=>`<div><strong>${t.size}</strong> (${t.season}) · <strong>${t.rack}</strong></div>`).join('')}</div>` : ''}
         ${extraWorks.length ? `<div class="bg-slate-900 border border-white/10 rounded-2xl p-4 space-y-2 text-xs"><div class="font-bold text-amber-400">Додаткові роботи по авто:</div>${extraWorks.map(w=>`<div class="flex justify-between border-b border-white/5 pb-1"><span>${w.date} · ${w.name}</span><span class="font-bold">${w.price} грн</span></div>`).join('')}</div>` : ''}
         <div class="space-y-3"><h3 class="text-sm font-bold text-slate-300">Історія візитів (${history.length})</h3>
           ${history.map(b => `<div class="bg-slate-900 border border-white/10 rounded-2xl p-4 space-y-2 text-xs"><div class="flex justify-between font-bold text-white"><span>${b.ticket} · ${b.date} (${b.carModel})</span><span class="text-amber-400">${bookingTotal(b).toLocaleString('uk-UA')} грн</span></div><div class="flex flex-wrap gap-1.5">${(b.services||[]).map(s => `<span class="bg-slate-950 border border-white/10 px-2 py-0.5 rounded">${s.name} — ${s.price} грн</span>`).join('')}</div>${b.masterReport ? `<div class="text-sky-300">Виконавець (${b.masterName || 'Сервіс'}): ${b.masterReport}</div>` : ''}</div>`).join('')}
         </div>`;
+      lucide.createIcons();
     }
 
     // ---- STAFF ----
@@ -886,13 +867,12 @@
         const act = b.dataset.admintab === adminTab;
         b.className = `admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 ${act ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'}`;
       });
-      ['bookings','slots','clients','warehouse','prices','news','settings'].forEach(t => document.getElementById('admintab-' + t).classList.toggle('hidden', adminTab !== t));
+      ['bookings','slots','clients','prices','news','settings'].forEach(t => document.getElementById('admintab-' + t).classList.toggle('hidden', adminTab !== t));
       document.getElementById('sound-label').textContent = state.soundEnabled ? 'Звук: Увімк.' : 'Звук: Вимк.';
 
       if (adminTab === 'bookings') renderAdminBookingsTab();
       if (adminTab === 'slots') renderAdminSlotsTab();
       if (adminTab === 'clients') renderAdminClientsTab();
-      if (adminTab === 'warehouse') renderAdminWarehouseTab();
       if (adminTab === 'prices') renderAdminPricesTab();
       if (adminTab === 'news') renderAdminNewsTab();
       if (adminTab === 'settings') renderAdminSettingsTab();
@@ -962,7 +942,7 @@
 
     function renderAdminClientsTab() {
       const map = { ...state.clientBooks };
-      state.bookings.forEach(b => { const k = normPhone(b.clientPhone); if (k && !map[k]) map[k] = { name: b.clientName, phone: b.clientPhone, car: b.carModel, plate: b.carPlate, discount: 0, extraWorks: [] }; });
+      state.bookings.forEach(b => { const k = normPhone(b.clientPhone); if (k && !map[k]) map[k] = { name: b.clientName, phone: b.clientPhone, car: b.carModel, plate: b.carPlate, discount: 0, tgChatId: '', extraWorks: [] }; });
       const q = document.getElementById('admin-client-search').value.trim().toLowerCase();
       const entries = Object.entries(map).filter(([k, c]) => !q || `${c.name} ${c.phone} ${c.car} ${c.plate}`.toLowerCase().includes(q));
       document.getElementById('selected-clients-count').textContent = selectedClientPhones.size;
@@ -972,33 +952,12 @@
           <div class="flex items-start gap-3">
             <input type="checkbox" data-chk-client="${c.phone}" ${selectedClientPhones.has(c.phone)?'checked':''} class="client-chk mt-1 w-4 h-4 accent-amber-500" />
             <div class="space-y-1 text-xs">
-              <div class="text-sm font-extrabold text-slate-900">${c.name} · <span class="font-normal text-slate-600">${c.phone}</span> ${disc>0?`<span class="ml-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px]">Знижка ${disc}%</span>`:''}</div>
+              <div class="text-sm font-extrabold text-slate-900">${c.name} · <span class="font-normal text-slate-600">${c.phone}</span> ${disc>0?`<span class="ml-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px]">Знижка ${disc}%</span>`:''} ${c.tgChatId?'<span class="ml-1 px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 text-[10px]">Telegram ✓</span>':''}</div>
               <div class="text-slate-600">${c.car} <span class="font-mono bg-slate-100 px-1.5 py-0.5 rounded">${c.plate}</span> · Візитів: <strong>${visits.length}</strong></div>
               <div class="text-slate-500">Масло: <strong>${c.oil || '—'}</strong> · Наступне ТО: <strong class="text-amber-700">${c.nextTo || '—'}</strong></div>
             </div>
           </div>
-          <button data-open-cbook="${k}" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0">Знижка / ТО / Додати роботу</button>
-        </div>`;
-      }).join('');
-    }
-
-    function renderAdminWarehouseTab() {
-      document.getElementById('admin-tire-storage-list').innerHTML = (state.tireStorage || []).map(t => `
-        <div class="py-2.5 flex items-center justify-between text-xs">
-          <div><strong>${t.name}</strong> (${t.phone}) · <span class="font-bold text-amber-700">${t.size} (${t.season})</span> · <span class="bg-slate-100 px-2 py-0.5 rounded">${t.rack}</span></div>
-          <button data-del-ts="${t.id}" class="p-1.5 text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-        </div>`).join('') || '<div class="py-3 text-xs text-slate-400">Шин на зберіганні немає</div>';
-
-      document.getElementById('admin-inv-list').innerHTML = (state.inventory || []).map(it => {
-        const low = Number(it.qty) <= Number(it.minQty);
-        return `<div class="py-2.5 flex items-center justify-between text-xs">
-          <div><strong class="text-slate-900">${it.name}</strong> ${low?'<span class="ml-1 px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold">Мало!</span>':''}</div>
-          <div class="flex items-center gap-2">
-            <button data-inv-adj="${it.id}:-1" class="w-7 h-7 rounded-lg bg-slate-100 font-bold">-</button>
-            <span class="font-bold w-14 text-center">${it.qty} ${it.unit}</span>
-            <button data-inv-adj="${it.id}:1" class="w-7 h-7 rounded-lg bg-slate-100 font-bold">+</button>
-            <button data-del-inv="${it.id}" class="p-1.5 text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-          </div>
+          <button data-open-cbook="${k}" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0">Знижка / ТО / Telegram</button>
         </div>`;
       }).join('');
     }
@@ -1034,7 +993,7 @@
           <div class="flex flex-wrap items-center gap-2">
             <span class="px-2 py-0.5 rounded-full font-bold bg-slate-100 text-slate-700">${rm.label}</span>
             <input type="text" value="${m.name.replace(/"/g,'&quot;')}" data-edit-staff-name="${m.id}" class="staff-name-inp px-2 py-1 border border-slate-200 rounded-lg font-bold w-28" />
-            <input type="text" value="${m.pin.replace(/"/g,'&quot;')}" data-edit-staff-pin="${m.id}" class="staff-pin-inp px-2 py-1 border border-slate-200 rounded-lg font-mono w-20" placeholder="Пароль" />
+            <input type="text" value="${m.pin.replace(/"/g,'&quot;')}" data-edit-staff-pin="${m.id}" class="staff-pin-inp px-2 py-1 border border-slate-200 rounded-lg font-mono w-20" />
             <input type="number" min="0" max="100" value="${m.percent || 0}" data-edit-staff-pct="${m.id}" class="staff-pct-inp px-2 py-1 border border-slate-200 rounded-lg w-16 text-right" /><span>%</span>
           </div>
           <button data-del-staff="${m.id}" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
@@ -1047,6 +1006,7 @@
       document.getElementById('set-social').value = s.social || '';
       document.getElementById('set-tg-token').value = s.tgToken || '';
       document.getElementById('set-tg-chat').value = s.tgChatId || '';
+      document.getElementById('set-tg-botname').value = s.tgBotName || 'Avitsyna_sto_bot';
     }
 
     function renderNotificationsList() {
@@ -1084,7 +1044,6 @@
         { l: 'Звітів адміна', v: (state.directorReports || []).length, c: 'text-sky-400' }
       ].map(k => `<div class="bg-slate-900 border border-white/10 rounded-2xl p-4"><div class="text-xs text-slate-400">${k.l}</div><div class="text-xl font-extrabold ${k.c} mt-1">${k.v}</div></div>`).join('');
 
-      // Worker Salaries
       document.getElementById('director-salaries-list').innerHTML = (state.staff || []).map(m => {
         const rm = STAFF_ROLE_META[m.role] || STAFF_ROLE_META.sto;
         const workerOrders = valid.filter(b => (b.masterName === m.name || b.assignedMaster === m.name));
@@ -1140,7 +1099,7 @@
       const cat = state.categories[selectedCategory], chosen = cat.services.filter(s => selectedServiceIds.includes(s.id));
       if (!chosen.length) { err.textContent='Оберіть хоча б одну роботу.'; err.classList.remove('hidden'); return; }
       if (!selectedTime) { err.textContent='Оберіть вільний час.'; err.classList.remove('hidden'); return; }
-      const phoneVal = document.getElementById('bk-phone').value.trim(), disc = getClientDiscountByPhone(phoneVal);
+      const phoneVal = document.getElementById('bk-phone').value.trim(), disc = getClientDiscountByPhone(phoneVal), pk = normPhone(phoneVal);
       const booking = {
         id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: selectedCategory,
         date: selectedDate, time: selectedTime, clientName: document.getElementById('bk-name').value.trim(),
@@ -1150,12 +1109,13 @@
         services: chosen.map(s => ({ name: s.name, price: s.price }))
       };
       state.bookings.unshift(booking);
-      const pk = normPhone(phoneVal);
-      if (pk && !state.clientBooks[pk]) state.clientBooks[pk] = { name: booking.clientName, phone: phoneVal, car: booking.carModel, plate: booking.carPlate, discount: 0, extraWorks: [] };
+      if (pk && !state.clientBooks[pk]) state.clientBooks[pk] = { name: booking.clientName, phone: phoneVal, car: booking.carModel, plate: booking.carPlate, discount: 0, tgChatId: '', extraWorks: [] };
       state.notifications.unshift({ id: 'n_' + Date.now(), text: `Новий запис ${booking.ticket}: ${booking.clientName} (${cat.name}) ${booking.date} ${booking.time}`, read: false });
       saveState(); updateUnreadBadge(); playLoudAlert(); showToastMsg(`Запис ${booking.ticket} оформлено!`);
       document.getElementById('succ-name').textContent = booking.clientName;
       document.getElementById('succ-ticket').innerHTML = `<div>Талон: <strong class="text-amber-400">${booking.ticket}</strong></div><div>${cat.name} · ${booking.date} о ${booking.time}</div><div>Сума: <strong>${bookingTotal(booking)} грн</strong></div>`;
+      const botName = (state.settings && state.settings.tgBotName) || 'Avitsyna_sto_bot';
+      document.getElementById('succ-tg-link').href = `https://t.me/${botName}?start=${pk}`;
       document.getElementById('client-wizard-form').classList.add('hidden'); document.getElementById('client-success-screen').classList.remove('hidden');
     });
 
@@ -1210,13 +1170,11 @@
       const del = e.target.closest('[data-del-booking]'); if (del) { deleteTargetId = del.dataset.delBooking; document.getElementById('modal-confirm').classList.remove('hidden'); }
     });
 
-    // Block Slots & Warehouse
     document.getElementById('block-cat-sel').addEventListener('change', renderAdminSlotsTab);
     document.getElementById('block-date-sel').addEventListener('change', renderAdminSlotsTab);
     document.getElementById('admin-block-slots-grid').addEventListener('click', e => {
       const btn = e.target.closest('[data-toggle-block]'); if (!btn) return;
-      const [category, date, time] = btn.dataset.toggleBlock.split('|');
-      state.blockedSlots = state.blockedSlots || [];
+      const [category, date, time] = btn.dataset.toggleBlock.split('|'); state.blockedSlots = state.blockedSlots || [];
       const cap = (state.categories[category] && state.categories[category].capacity) || 1;
       const existing = state.blockedSlots.filter(s => s.category===category && s.date===date && s.time===time);
       if (existing.length >= cap) state.blockedSlots = state.blockedSlots.filter(s => !(s.category===category && s.date===date && s.time===time));
@@ -1224,27 +1182,6 @@
       saveState(); renderAdminSlotsTab();
     });
 
-    document.getElementById('form-add-tire-storage').addEventListener('submit', e => {
-      e.preventDefault(); state.tireStorage = state.tireStorage || [];
-      state.tireStorage.unshift({ id:'ts_'+Date.now(), name:document.getElementById('ts-name').value.trim(), phone:document.getElementById('ts-phone').value.trim(), size:document.getElementById('ts-size').value.trim(), season:document.getElementById('ts-season').value, rack:document.getElementById('ts-rack').value.trim() });
-      saveState(); e.target.reset(); renderAdminWarehouseTab(); showToastMsg('Шини додано на зберігання');
-    });
-    document.getElementById('admin-tire-storage-list').addEventListener('click', e => {
-      const d = e.target.closest('[data-del-ts]'); if (!d) return;
-      state.tireStorage = state.tireStorage.filter(x=>x.id!==d.dataset.delTs); saveState(); renderAdminWarehouseTab();
-    });
-    document.getElementById('form-add-inv').addEventListener('submit', e => {
-      e.preventDefault(); state.inventory = state.inventory || [];
-      state.inventory.unshift({ id:'inv_'+Date.now(), name:document.getElementById('inv-name').value.trim(), qty:Number(document.getElementById('inv-qty').value)||0, unit:document.getElementById('inv-unit').value.trim()||'шт', minQty:Number(document.getElementById('inv-min').value)||0 });
-      saveState(); e.target.reset(); renderAdminWarehouseTab(); showToastMsg('Позицію додано на склад');
-    });
-    document.getElementById('admin-inv-list').addEventListener('click', e => {
-      const adj = e.target.closest('[data-inv-adj]'), del = e.target.closest('[data-del-inv]');
-      if (adj) { const [id, delta] = adj.dataset.invAdj.split(':'), it = state.inventory.find(x=>x.id===id); if(it){ it.qty=Math.max(0, Number(it.qty)+Number(delta)); saveState(); renderAdminWarehouseTab(); } }
-      if (del) { state.inventory = state.inventory.filter(x=>x.id!==del.dataset.delInv); saveState(); renderAdminWarehouseTab(); }
-    });
-
-    // Director Report, Receipt, Clients, Prices, News, Staff
     document.getElementById('btn-send-director-report').addEventListener('click', () => {
       const valid = state.bookings.filter(b => b.status !== 'cancelled'), rev = valid.reduce((s,b)=>s+bookingTotal(b), 0);
       document.getElementById('dir-rep-preview').innerHTML = `<div>Замовлень: <strong>${valid.length}</strong></div><div>Виконано: <strong>${valid.filter(b=>b.status==='done').length}</strong></div><div>Виручка: <strong class="text-emerald-700">${rev.toLocaleString('uk-UA')} грн</strong></div>`;
@@ -1252,8 +1189,7 @@
     });
     document.getElementById('close-dir-rep').addEventListener('click', () => document.getElementById('modal-director-report').classList.add('hidden'));
     document.getElementById('btn-confirm-send-report').addEventListener('click', () => {
-      const valid = state.bookings.filter(b => b.status !== 'cancelled');
-      state.directorReports = state.directorReports || [];
+      const valid = state.bookings.filter(b => b.status !== 'cancelled'); state.directorReports = state.directorReports || [];
       state.directorReports.unshift({ id:'rep_'+Date.now(), createdAt:new Date().toLocaleString('uk-UA'), ordersCount:valid.length, doneCount:valid.filter(b=>b.status==='done').length, totalRevenue:valid.reduce((s,b)=>s+bookingTotal(b),0), comment:document.getElementById('dir-rep-comment').value.trim() });
       document.getElementById('dir-rep-comment').value = ''; saveState(); document.getElementById('modal-director-report').classList.add('hidden'); showToastMsg('Звіт відправлено директору!');
     });
@@ -1266,17 +1202,33 @@
     document.getElementById('btn-print-now').addEventListener('click', () => window.print());
     document.getElementById('close-receipt-modal').addEventListener('click', () => document.getElementById('modal-receipt').classList.add('hidden'));
 
+    // Broadcast + Telegram
     document.getElementById('admin-client-search').addEventListener('input', renderAdminClientsTab);
     document.getElementById('admin-clients-list').addEventListener('change', e => { const chk = e.target.closest('.client-chk'); if (!chk) return; if (chk.checked) selectedClientPhones.add(chk.dataset.chkClient); else selectedClientPhones.delete(chk.dataset.chkClient); document.getElementById('selected-clients-count').textContent = selectedClientPhones.size; });
     document.getElementById('btn-select-all-clients').addEventListener('click', () => { document.querySelectorAll('.client-chk').forEach(c => { c.checked = true; selectedClientPhones.add(c.dataset.chkClient); }); document.getElementById('selected-clients-count').textContent = selectedClientPhones.size; });
-    document.getElementById('btn-open-broadcast').addEventListener('click', () => {
-      const phones = Array.from(selectedClientPhones); document.getElementById('bc-count').textContent = phones.length;
-      document.getElementById('bc-phones').textContent = phones.length ? phones.join(', ') : 'Оберіть клієнтів галочкою';
+
+    function updateBroadcastCounts() {
+      const phones = Array.from(selectedClientPhones);
+      const tgReady = phones.filter(p => state.clientBooks[normPhone(p)] && state.clientBooks[normPhone(p)].tgChatId).length;
+      document.getElementById('bc-count').textContent = phones.length;
+      document.getElementById('bc-total-sel').textContent = phones.length;
+      document.getElementById('bc-tg-count').textContent = tgReady;
       document.getElementById('bc-sms-link').href = phones.length ? `sms:${phones.join(',')}?body=${encodeURIComponent(document.getElementById('bc-text').value)}` : '#';
-      document.getElementById('modal-broadcast').classList.remove('hidden');
-    });
-    document.getElementById('bc-text').addEventListener('input', () => { const phones = Array.from(selectedClientPhones); document.getElementById('bc-sms-link').href = phones.length ? `sms:${phones.join(',')}?body=${encodeURIComponent(document.getElementById('bc-text').value)}` : '#'; });
+    }
+    document.getElementById('btn-open-broadcast').addEventListener('click', () => { updateBroadcastCounts(); document.getElementById('modal-broadcast').classList.remove('hidden'); });
+    document.querySelectorAll('.bc-tpl-btn').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('bc-text').value = BROADCAST_TEMPLATES[b.dataset.tpl] || '';
+      updateBroadcastCounts();
+    }));
+    document.getElementById('bc-text').addEventListener('input', updateBroadcastCounts);
     document.getElementById('bc-copy-btn').addEventListener('click', () => { if (navigator.clipboard) navigator.clipboard.writeText(Array.from(selectedClientPhones).join(', ')).catch(()=>{}); showToastMsg('Номери скопійовано!'); });
+    document.getElementById('bc-send-tg-btn').addEventListener('click', () => {
+      const phones = Array.from(selectedClientPhones), text = document.getElementById('bc-text').value.trim();
+      if (!phones.length || !text) { showToastMsg('Оберіть клієнтів і текст!'); return; }
+      const chatIds = phones.map(p => state.clientBooks[normPhone(p)]?.tgChatId).filter(Boolean);
+      if (window.sendTgBroadcast) { window.sendTgBroadcast(chatIds, text); } else { showToastMsg(`У серверній версії буде надіслано ${chatIds.length} клієнтам у Telegram`); }
+      document.getElementById('modal-broadcast').classList.add('hidden');
+    });
     document.getElementById('close-bc-modal').addEventListener('click', () => document.getElementById('modal-broadcast').classList.add('hidden'));
 
     function refreshClientBookModal(key) {
@@ -1287,8 +1239,9 @@
       const btn = e.target.closest('[data-open-cbook]'); if (!btn) return;
       const key = btn.dataset.openCbook, book = state.clientBooks[key] || {}, visits = state.bookings.filter(b => normPhone(b.clientPhone) === key);
       document.getElementById('cb-phone-key').value = key; document.getElementById('cb-title').textContent = `Картка: ${book.name || (visits[0] && visits[0].clientName) || key}`;
-      document.getElementById('cb-discount').value = book.discount || 0; document.getElementById('cb-oil').value = book.oil || '';
-      document.getElementById('cb-oil-date').value = book.oilDate || ''; document.getElementById('cb-mileage').value = book.mileage || ''; document.getElementById('cb-next-to').value = book.nextTo || '';
+      document.getElementById('cb-discount').value = book.discount || 0; document.getElementById('cb-tg-id').value = book.tgChatId || '';
+      document.getElementById('cb-oil').value = book.oil || ''; document.getElementById('cb-oil-date').value = book.oilDate || '';
+      document.getElementById('cb-mileage').value = book.mileage || ''; document.getElementById('cb-next-to').value = book.nextTo || '';
       refreshClientBookModal(key); document.getElementById('modal-client-book').classList.remove('hidden');
     });
     document.getElementById('btn-cb-add-work').addEventListener('click', () => {
@@ -1301,7 +1254,7 @@
     });
     document.getElementById('form-client-book').addEventListener('submit', e => {
       e.preventDefault(); const key = document.getElementById('cb-phone-key').value;
-      state.clientBooks[key] = { ...(state.clientBooks[key]||{}), discount:Math.min(90,Math.max(0,Number(document.getElementById('cb-discount').value)||0)), oil:document.getElementById('cb-oil').value.trim(), oilDate:document.getElementById('cb-oil-date').value, mileage:Number(document.getElementById('cb-mileage').value)||0, nextTo:document.getElementById('cb-next-to').value.trim() };
+      state.clientBooks[key] = { ...(state.clientBooks[key]||{}), discount:Math.min(90,Math.max(0,Number(document.getElementById('cb-discount').value)||0)), tgChatId:document.getElementById('cb-tg-id').value.trim(), oil:document.getElementById('cb-oil').value.trim(), oilDate:document.getElementById('cb-oil-date').value, mileage:Number(document.getElementById('cb-mileage').value)||0, nextTo:document.getElementById('cb-next-to').value.trim() };
       saveState(); document.getElementById('modal-client-book').classList.add('hidden'); renderAdminClientsTab(); showToastMsg('Збережено!');
     });
     document.getElementById('close-cb-modal').addEventListener('click', () => document.getElementById('modal-client-book').classList.add('hidden'));
@@ -1319,10 +1272,17 @@
       state.categories[c].services.push({ id:'srv_'+Date.now(), group:document.getElementById('ns-group').value.trim()||state.categories[c].name, name:document.getElementById('ns-name').value.trim(), price:Number(document.getElementById('ns-price').value)||0, duration:Number(document.getElementById('ns-duration').value)||30 });
       saveState(); document.getElementById('modal-new-service').classList.add('hidden'); renderAdmin();
     });
+
     document.getElementById('form-add-news').addEventListener('submit', e => {
       e.preventDefault(); state.news = state.news || [];
-      state.news.unshift({ id:'nw_'+Date.now(), type:document.getElementById('news-type').value, title:document.getElementById('news-title').value.trim(), body:document.getElementById('news-body').value.trim(), date:upcomingDates[0].iso });
-      saveState(); e.target.reset(); renderAdminNewsTab(); showToastMsg('Опубліковано!');
+      const title = document.getElementById('news-title').value.trim(), body = document.getElementById('news-body').value.trim(), sendTg = document.getElementById('news-send-tg').checked;
+      state.news.unshift({ id:'nw_'+Date.now(), type:document.getElementById('news-type').value, title, body, date:upcomingDates[0].iso });
+      saveState();
+      if (sendTg) {
+        const chatIds = Object.values(state.clientBooks || {}).map(c => c.tgChatId).filter(Boolean);
+        if (chatIds.length && window.sendTgBroadcast) window.sendTgBroadcast(chatIds, `🔥 ${title}\n${body}`);
+      }
+      e.target.reset(); renderAdminNewsTab(); showToastMsg('Опубліковано!');
     });
     document.getElementById('admin-news-list').addEventListener('click', e => { const d = e.target.closest('[data-del-news]'); if (!d) return; state.news = state.news.filter(x=>x.id!==d.dataset.delNews); saveState(); renderAdminNewsTab(); });
 
@@ -1347,7 +1307,8 @@
         phone:document.getElementById('set-phone').value.trim(), hours:document.getElementById('set-hours').value.trim(),
         address:document.getElementById('set-address').value.trim(), mapUrl:document.getElementById('set-map').value.trim(),
         social:document.getElementById('set-social').value.trim(),
-        tgToken:document.getElementById('set-tg-token').value.trim(), tgChatId:document.getElementById('set-tg-chat').value.trim()
+        tgToken:document.getElementById('set-tg-token').value.trim(), tgChatId:document.getElementById('set-tg-chat').value.trim(),
+        tgBotName:document.getElementById('set-tg-botname').value.trim().replace(/^@/,'') || 'Avitsyna_sto_bot'
       };
       saveState(); applyBranding(); showToastMsg('Налаштування збережено');
     });
@@ -1368,6 +1329,13 @@
 
 <script>
 (function(){
+  window.sendTgBroadcast = function(chatIds, text) {
+    fetch('/api/broadcast-tg', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chatIds, text })
+    }).then(r => r.json()).then(d => showToastMsg(`Надіслано в Telegram: ${d.sent || 0} клієнтам`)).catch(()=>{});
+  };
   const origSave = window.saveState;
   window.saveState = function() {
     if (origSave) origSave();
@@ -1383,8 +1351,6 @@
         news: state.news,
         blockedSlots: state.blockedSlots,
         directorReports: state.directorReports,
-        tireStorage: state.tireStorage,
-        inventory: state.inventory,
         adminPassword: state.adminPassword,
         directorPassword: state.directorPassword
       })
@@ -1402,8 +1368,6 @@
       if (Array.isArray(db.news)) state.news = db.news;
       if (Array.isArray(db.blockedSlots)) state.blockedSlots = db.blockedSlots;
       if (Array.isArray(db.directorReports)) state.directorReports = db.directorReports;
-      if (Array.isArray(db.tireStorage)) state.tireStorage = db.tireStorage;
-      if (Array.isArray(db.inventory)) state.inventory = db.inventory;
       if (db.adminPassword) state.adminPassword = db.adminPassword;
       if (db.directorPassword) state.directorPassword = db.directorPassword;
       if (Array.isArray(db.bookings) && db.bookings.length) state.bookings = db.bookings;
@@ -1426,8 +1390,6 @@
         if (Array.isArray(db.news)) state.news = db.news;
         if (Array.isArray(db.blockedSlots)) state.blockedSlots = db.blockedSlots;
         if (Array.isArray(db.directorReports)) state.directorReports = db.directorReports;
-        if (Array.isArray(db.tireStorage)) state.tireStorage = db.tireStorage;
-        if (Array.isArray(db.inventory)) state.inventory = db.inventory;
         if (db.adminPassword) state.adminPassword = db.adminPassword;
         if (db.directorPassword) state.directorPassword = db.directorPassword;
         if (Array.isArray(db.bookings)) state.bookings = db.bookings;

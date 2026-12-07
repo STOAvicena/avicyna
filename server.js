@@ -6,10 +6,11 @@ const path = require('path');
 const PORT = process.env.PORT || 3000;
 const DB_FILE = path.join(__dirname, 'db.json');
 const sseClients = new Set();
+let lastUpdateId = 0;
 
 function readDB() {
   try { return JSON.parse(fs.readFileSync(DB_FILE, 'utf8')); }
-  catch { return { bookings: [], categories: null, settings: null, clientBooks: {}, blockedSlots: [], directorReports: [], staff: null, tireStorage: [], inventory: [] }; }
+  catch { return { bookings: [], categories: null, settings: null, clientBooks: {}, blockedSlots: [], directorReports: [], staff: null }; }
 }
 
 function writeDB(data) {
@@ -21,13 +22,13 @@ function broadcast(event, data) {
   for (const res of sseClients) res.write(payload);
 }
 
-function sendTelegram(settings, text) {
-  if (!settings || !settings.tgToken || !settings.tgChatId) return;
+function sendTelegram(token, chatId, text) {
+  if (!token || !chatId) return;
   try {
-    const data = JSON.stringify({ chat_id: settings.tgChatId, text });
+    const data = JSON.stringify({ chat_id: chatId, text });
     const req = https.request({
       hostname: 'api.telegram.org',
-      path: `/bot${settings.tgToken}/sendMessage`,
+      path: `/bot${token}/sendMessage`,
       method: 'POST',
       headers: { 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(data) }
     });
@@ -36,6 +37,42 @@ function sendTelegram(settings, text) {
     req.end();
   } catch {}
 }
+
+// Auto-link clients who press /start <phone> in @Avitsyna_sto_bot
+setInterval(() => {
+  const db = readDB();
+  const token = db.settings && db.settings.tgToken;
+  if (!token) return;
+  https.get(`https://api.telegram.org/bot${token}/getUpdates?offset=${lastUpdateId + 1}&timeout=1`, res => {
+    let raw = '';
+    res.on('data', c => (raw += c));
+    res.on('end', () => {
+      try {
+        const json = JSON.parse(raw);
+        if (!json.ok || !Array.isArray(json.result)) return;
+        let changed = false;
+        for (const u of json.result) {
+          lastUpdateId = Math.max(lastUpdateId, u.update_id);
+          const msg = u.message;
+          if (msg && msg.text && msg.text.startsWith('/start')) {
+            const arg = msg.text.replace('/start', '').trim().replace(/\D/g, '').slice(-9);
+            const chatId = String(msg.chat.id);
+            if (arg) {
+              db.clientBooks = db.clientBooks || {};
+              db.clientBooks[arg] = db.clientBooks[arg] || { name: msg.from?.first_name || 'Клієнт', phone: arg, discount: 0, extraWorks: [] };
+              db.clientBooks[arg].tgChatId = chatId;
+              changed = true;
+              sendTelegram(token, chatId, `✅ СТО Авіцина підключено!\nВи отримуватимете сповіщення про нові акції, планове ТО та нагадування про мийку.`);
+            } else {
+              sendTelegram(token, chatId, `Вітаємо у СТО Авіцина! Щоб прив'язати свій номер для акцій і ТО, перейдіть через кнопку в «Кабінеті» на сайті.`);
+            }
+          }
+        }
+        if (changed) { writeDB(db); broadcast('sync', db); }
+      } catch {}
+    });
+  }).on('error', () => {});
+}, 8000);
 
 function serveFile(res, filename, contentType) {
   const inPublic = path.join(__dirname, 'public', filename);
@@ -89,11 +126,24 @@ const server = http.createServer((req, res) => {
         const next = JSON.parse(body);
         if (Array.isArray(next.bookings) && next.bookings.length > (prev.bookings || []).length) {
           const b = next.bookings[0];
-          sendTelegram(next.settings, `🔔 Новий запис ${b.ticket}\nКлієнт: ${b.clientName} (${b.clientPhone})\nАвто: ${b.carModel} (${b.carPlate})\nДата: ${b.date} о ${b.time}`);
+          if (next.settings && next.settings.tgToken && next.settings.tgChatId) {
+            sendTelegram(next.settings.tgToken, next.settings.tgChatId, `🔔 Новий запис ${b.ticket}\nКлієнт: ${b.clientName} (${b.clientPhone})\nАвто: ${b.carModel} (${b.carPlate})\nДата: ${b.date} о ${b.time}`);
+          }
         }
         writeDB(next);
         broadcast('sync', next);
         res.writeHead(200); return res.end('{"ok":true}');
+      }
+      if (req.method === 'POST' && url === '/api/broadcast-tg') {
+        const { chatIds, text } = JSON.parse(body);
+        const db = readDB();
+        const token = db.settings && db.settings.tgToken;
+        let sent = 0;
+        if (token && Array.isArray(chatIds)) {
+          chatIds.forEach(cid => { if (cid) { sendTelegram(token, cid, text); sent++; } });
+        }
+        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
+        return res.end(JSON.stringify({ sent }));
       }
       res.writeHead(404); res.end('Not found');
     } catch {
