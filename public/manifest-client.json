@@ -1,0 +1,9 @@
+{
+  "name": "СТО Авіцина — Онлайн-запис",
+  "short_name": "СТО Авіцина",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090d16",
+  "theme_color": "#f59e0b",
+  "icons": []
+}
