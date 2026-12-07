@@ -35,10 +35,12 @@
   <!-- Preview Switcher (hidden automatically in standalone apps) -->
   <div id="preview-role-bar" class="bg-slate-900 border-b border-white/10 px-3 py-1.5 no-print">
     <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px]">
-      <span class="text-slate-400 hidden md:inline">Прев'ю (на сервері окремі адреси: <code class="text-amber-400">/</code>, <code class="text-amber-400">/master</code>, <code class="text-amber-400">/admin</code>, <code class="text-amber-400">/director</code>):</span>
+      <span class="text-slate-400 hidden lg:inline">Прев'ю (на сервері: <code class="text-amber-400">/</code>, <code class="text-amber-400">/master</code>, <code class="text-amber-400">/tire</code>, <code class="text-amber-400">/wash</code>, <code class="text-amber-400">/admin</code>, <code class="text-amber-400">/director</code>):</span>
       <div class="flex items-center gap-1 overflow-x-auto">
         <button data-role="client" class="role-btn px-2.5 py-1 rounded-lg font-bold shrink-0">Клієнт</button>
-        <button data-role="master" class="role-btn px-2.5 py-1 rounded-lg font-bold shrink-0">Майстер</button>
+        <button data-role="sto" class="role-btn px-2.5 py-1 rounded-lg font-bold shrink-0">Майстер СТО</button>
+        <button data-role="tire" class="role-btn px-2.5 py-1 rounded-lg font-bold shrink-0">Шиномонтажник</button>
+        <button data-role="wash" class="role-btn px-2.5 py-1 rounded-lg font-bold shrink-0">Мийник</button>
         <button data-role="admin" class="role-btn relative px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 shrink-0">
           <span>Адмін</span>
           <span id="admin-unread-badge" class="hidden min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] flex items-center justify-center">0</span>
@@ -74,9 +76,7 @@
           <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/80 to-slate-950/40"></div>
         </div>
         <div class="relative max-w-3xl mx-auto px-4 py-8 sm:py-12 space-y-3">
-          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-amber-300">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Онлайн-запис 24/7
-          </span>
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] font-medium text-amber-300"><span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Онлайн-запис 24/7</span>
           <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight"><span id="hero-sto-name">СТО Авіцина</span> — сервіс <span class="text-amber-400">без черг і дзвінків</span></h1>
           <p class="text-slate-300 text-xs sm:text-sm max-w-xl">Шиномонтаж, мийка (2 пости одночасно) та повний спектр робіт по авто.</p>
         </div>
@@ -152,7 +152,7 @@
       <div class="bg-slate-900 border border-white/10 rounded-2xl p-5 space-y-4">
         <div>
           <h2 class="text-lg sm:text-xl font-extrabold text-white">Особистий кабінет клієнта</h2>
-          <p class="text-xs text-slate-400 mt-1">Введіть номер телефону, щоб побачити вашу знижку, історію робіт, залите масло та наступне ТО</p>
+          <p class="text-xs text-slate-400 mt-1">Введіть номер телефону, щоб побачити знижку, масло, наступне ТО та шини на зберіганні</p>
         </div>
         <form id="cabinet-login-form" class="flex flex-col sm:flex-row gap-2.5">
           <input id="cabinet-phone-input" type="tel" required placeholder="Ваш телефон (напр. 067 512 33 44)" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
@@ -167,37 +167,38 @@
     </section>
   </div>
 
-  <!-- ==================== 2. MASTER APP (/master) ==================== -->
-  <div id="view-master" class="hidden flex-1 bg-slate-900 text-slate-100 pb-12">
+  <!-- ==================== 2. STAFF CABINETS (/master, /tire, /wash) ==================== -->
+  <div id="view-staff" class="hidden flex-1 bg-slate-900 text-slate-100 pb-12">
     <header class="sticky top-0 z-30 bg-slate-950 border-b border-white/10 px-4 h-14 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="w-8 h-8 rounded-lg bg-sky-500 text-slate-950 flex items-center justify-center"><i data-lucide="hammer" class="w-4 h-4"></i></div>
+        <div id="staff-hdr-icon" class="w-8 h-8 rounded-lg bg-sky-500 text-slate-950 flex items-center justify-center"><i data-lucide="hammer" class="w-4 h-4"></i></div>
         <div>
-          <div class="font-extrabold text-sm text-white">Кабінет Майстра · <span class="sto-name-span">СТО Авіцина</span></div>
-          <div class="text-[10px] text-slate-400" id="master-current-name">Увійдіть у кабінет</div>
+          <div class="font-extrabold text-sm text-white"><span id="staff-role-title">Кабінет</span> · <span class="sto-name-span">СТО Авіцина</span></div>
+          <div class="text-[10px] text-slate-400" id="staff-current-name">Увійдіть у кабінет</div>
         </div>
       </div>
-      <button id="btn-master-logout" class="hidden text-xs text-slate-400 hover:text-white underline">Вийти</button>
+      <button id="btn-staff-logout" class="hidden text-xs text-slate-400 hover:text-white underline">Вийти</button>
     </header>
     <div class="max-w-4xl mx-auto px-3 sm:px-5 py-5 space-y-5">
-      <div id="master-login-box" class="max-w-md mx-auto bg-slate-950 border border-white/10 rounded-2xl p-6 space-y-4">
-        <h2 class="text-lg font-extrabold text-white">Вхід для майстра СТО</h2>
-        <form id="master-login-form" class="space-y-3">
-          <select id="master-select-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm text-white"></select>
-          <input id="master-pin-inp" type="password" required placeholder="Пароль майстра" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
-          <p id="master-login-err" class="hidden text-xs text-rose-400"></p>
+      <div id="staff-login-box" class="max-w-md mx-auto bg-slate-950 border border-white/10 rounded-2xl p-6 space-y-4">
+        <h2 class="text-lg font-extrabold text-white" id="staff-login-heading">Вхід для працівника</h2>
+        <p class="text-xs text-slate-400">Оберіть ім'я та введіть пароль (за замовчуванням: <code class="text-sky-400">1234</code>)</p>
+        <form id="staff-login-form" class="space-y-3">
+          <select id="staff-select-name" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm text-white"></select>
+          <input id="staff-pin-inp" type="password" required placeholder="Пароль" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
+          <p id="staff-login-err" class="hidden text-xs text-rose-400"></p>
           <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-sm">Увійти</button>
         </form>
       </div>
-      <div id="master-workspace" class="hidden space-y-4">
+      <div id="staff-workspace" class="hidden space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <h2 class="text-base sm:text-lg font-bold text-white">Записи: хто, коли та які роботи</h2>
+          <h2 class="text-base sm:text-lg font-bold text-white">Записи по вашому напрямку</h2>
           <div class="flex gap-1.5">
-            <button data-mfilter="all" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950">Усі активні</button>
-            <button data-mfilter="mine" class="mfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Призначені мені</button>
+            <button data-sfilter="all" class="sfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950">Усі по напрямку</button>
+            <button data-sfilter="mine" class="sfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-300">Призначені мені</button>
           </div>
         </div>
-        <div id="master-orders-list" class="space-y-4"></div>
+        <div id="staff-orders-list" class="space-y-4"></div>
       </div>
     </div>
   </div>
@@ -221,12 +222,10 @@
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
             <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">Адмін · <span class="sto-name-span">СТО Авіцина</span></h1>
-            <p class="text-xs text-slate-500">Записи, закриття часу, клієнти, майстри та звіти директору</p>
+            <p class="text-xs text-slate-500">Записи, склад, зберігання шин, персонал і звіти</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="btn-send-director-report" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5">
-              <i data-lucide="file-bar-chart" class="w-4 h-4"></i> Звіт директору
-            </button>
+            <button id="btn-send-director-report" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="file-bar-chart" class="w-4 h-4"></i> Звіт директору</button>
             <button id="btn-toggle-sound" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1"><i data-lucide="volume-2" class="w-4 h-4 text-amber-600"></i><span id="sound-label">Звук</span></button>
             <button id="btn-notif-bell" class="relative p-2 rounded-xl bg-slate-900 text-white"><i data-lucide="bell" class="w-4 h-4"></i><span id="bell-dot" class="hidden absolute -top-1 -right-1 w-3 h-3 rounded-full bg-rose-500 border-2 border-white"></span></button>
             <button id="btn-admin-logout" class="p-2 rounded-xl border border-slate-200 text-slate-500 hover:text-rose-600"><i data-lucide="log-out" class="w-4 h-4"></i></button>
@@ -237,9 +236,10 @@
           <button data-admintab="bookings" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="clipboard-list" class="w-4 h-4"></i> Записи</button>
           <button data-admintab="slots" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="calendar-off" class="w-4 h-4"></i> Закрити час</button>
           <button data-admintab="clients" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="users" class="w-4 h-4"></i> Клієнти / ТО / Знижки</button>
+          <button data-admintab="warehouse" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="package" class="w-4 h-4"></i> Склад і Шини</button>
           <button data-admintab="prices" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="tags" class="w-4 h-4"></i> Послуги й ціни</button>
           <button data-admintab="news" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="megaphone" class="w-4 h-4"></i> Новини / Акції</button>
-          <button data-admintab="settings" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="settings" class="w-4 h-4"></i> Налаштування</button>
+          <button data-admintab="settings" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="settings" class="w-4 h-4"></i> Персонал / Telegram / Контакти</button>
         </div>
       </div>
 
@@ -248,7 +248,6 @@
         <div id="notif-list" class="max-h-56 overflow-y-auto divide-y divide-slate-100"></div>
       </div>
 
-      <!-- ADMIN TAB 1: BOOKINGS -->
       <div id="admintab-bookings" class="space-y-4">
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" id="admin-kpis"></div>
         <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-xs space-y-3">
@@ -258,30 +257,21 @@
         <div id="admin-bookings-list" class="space-y-3"></div>
       </div>
 
-      <!-- ADMIN TAB 2: CLOSE / BLOCK TIME SLOTS -->
       <div id="admintab-slots" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
-          <div>
-            <h2 class="text-base font-bold text-slate-900">Закриття вільних годин (жива черга / офлайн клієнти)</h2>
-            <p class="text-xs text-slate-500">Натисніть на годину, щоб закрити або знову відкрити її для онлайн-запису</p>
-          </div>
+          <div><h2 class="text-base font-bold text-slate-900">Закриття вільних годин</h2><p class="text-xs text-slate-500">Натисніть на годину, щоб закрити або відкрити її для онлайн-запису</p></div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <select id="block-cat-sel" class="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white">
-              <option value="tire">Шиномонтаж (1 пост)</option>
-              <option value="wash">Мийка (2 пости)</option>
-              <option value="sto">СТО (1 пост)</option>
-            </select>
+            <select id="block-cat-sel" class="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"><option value="tire">Шиномонтаж (1 пост)</option><option value="wash">Мийка (2 пости)</option><option value="sto">СТО (1 пост)</option></select>
             <select id="block-date-sel" class="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"></select>
           </div>
           <div id="admin-block-slots-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2.5"></div>
         </div>
       </div>
 
-      <!-- ADMIN TAB 3: CLIENTS + DISCOUNTS + ADD WORKS + BROADCAST -->
       <div id="admintab-clients" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><h2 class="text-base font-bold text-slate-900">Клієнти, знижки, роботи та розсилка</h2><p class="text-xs text-slate-500">Можна додавати роботи постійному клієнту, знижку %, масло/ТО</p></div>
+            <div><h2 class="text-base font-bold text-slate-900">Клієнти, знижки, роботи та розсилка</h2></div>
             <div class="flex gap-2">
               <button id="btn-select-all-clients" class="px-3 py-1.5 rounded-xl bg-slate-100 text-xs font-bold text-slate-700">Обрати всіх</button>
               <button id="btn-open-broadcast" class="px-3.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold flex items-center gap-1.5"><i data-lucide="send" class="w-3.5 h-3.5"></i> Розсилка (<span id="selected-clients-count">0</span>)</button>
@@ -292,16 +282,42 @@
         <div id="admin-clients-list" class="space-y-3"></div>
       </div>
 
-      <!-- ADMIN TAB 4: PRICES -->
+      <!-- ADMIN TAB: WAREHOUSE (INVENTORY + TIRE STORAGE) -->
+      <div id="admintab-warehouse" class="hidden space-y-5">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+          <h2 class="text-base font-bold text-slate-900">Сезонне зберігання шин</h2>
+          <form id="form-add-tire-storage" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input id="ts-name" type="text" required placeholder="Клієнт" class="sm:col-span-3 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            <input id="ts-phone" type="tel" required placeholder="Телефон" class="sm:col-span-2 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            <input id="ts-size" type="text" required placeholder="Розмір (R17 225/55)" class="sm:col-span-2 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            <select id="ts-season" class="sm:col-span-2 px-2 py-2 text-xs border border-slate-200 rounded-xl bg-white"><option value="Зима">Зима</option><option value="Літо">Літо</option></select>
+            <input id="ts-rack" type="text" required placeholder="Стелаж (А-3)" class="sm:col-span-2 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            <button type="submit" class="sm:col-span-1 py-2 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">+</button>
+          </form>
+          <div id="admin-tire-storage-list" class="divide-y divide-slate-100"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+          <h2 class="text-base font-bold text-slate-900">Склад розхідників та оливи</h2>
+          <form id="form-add-inv" class="grid grid-cols-1 sm:grid-cols-12 gap-2">
+            <input id="inv-name" type="text" required placeholder="Назва (напр. Олива 5W-30)" class="sm:col-span-5 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            <input id="inv-qty" type="number" min="0" required placeholder="К-сть" class="sm:col-span-2 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            <input id="inv-unit" type="text" value="шт" placeholder="Од." class="sm:col-span-2 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            <input id="inv-min" type="number" min="0" value="3" placeholder="Мін." class="sm:col-span-2 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            <button type="submit" class="sm:col-span-1 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs">+</button>
+          </form>
+          <div id="admin-inv-list" class="divide-y divide-slate-100"></div>
+        </div>
+      </div>
+
       <div id="admintab-prices" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
-          <div><h2 class="text-base font-bold text-slate-900">Редактор послуг та цін</h2><p class="text-xs text-slate-500">Зміни одразу бачать клієнти</p></div>
+          <div><h2 class="text-base font-bold text-slate-900">Редактор послуг та цін</h2></div>
           <button id="btn-add-price-item" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i> Додати послугу</button>
         </div>
         <div id="admin-prices-container" class="space-y-4"></div>
       </div>
 
-      <!-- ADMIN TAB 5: NEWS & PROMOS -->
       <div id="admintab-news" class="hidden space-y-4">
         <form id="form-add-news" class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3 max-w-2xl">
           <h2 class="text-base font-bold text-slate-900">Додати новину або акцію на головну</h2>
@@ -309,39 +325,32 @@
             <select id="news-type" class="px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"><option value="promo">Акція</option><option value="news">Новина</option></select>
             <input id="news-title" type="text" required placeholder="Заголовок" class="sm:col-span-2 px-3 py-2 text-sm border border-slate-200 rounded-xl" />
           </div>
-          <textarea id="news-body" rows="2" required placeholder="Текст акції або новини..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl"></textarea>
+          <textarea id="news-body" rows="2" required placeholder="Текст..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl"></textarea>
           <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Опублікувати</button>
         </form>
         <div id="admin-news-list" class="space-y-2.5 max-w-2xl"></div>
       </div>
 
-      <!-- ADMIN TAB 6: SETTINGS (MASTERS, PASSWORDS, CONTACTS) -->
       <div id="admintab-settings" class="hidden space-y-5 max-w-3xl">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
-          <h2 class="text-base font-bold text-slate-900">Майстри СТО (кабінет /master)</h2>
-          <form id="form-add-master" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
-            <input id="new-master-name" type="text" required placeholder="Ім'я майстра" class="sm:col-span-5 px-3 py-2 text-sm border border-slate-200 rounded-xl" />
-            <input id="new-master-pin" type="text" required placeholder="Пароль майстра" class="sm:col-span-4 px-3 py-2 text-sm border border-slate-200 rounded-xl" />
-            <button type="submit" class="sm:col-span-3 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs">+ Додати</button>
+          <div><h2 class="text-base font-bold text-slate-900">Персонал та % зарплати</h2><p class="text-xs text-slate-500">Вказуйте роль, ім'я, пароль та % від суми робіт для підрахунку зарплати</p></div>
+          <form id="form-add-staff" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <select id="new-staff-role" class="sm:col-span-3 px-2.5 py-2 text-xs font-semibold border border-slate-200 rounded-xl bg-white"><option value="sto">Майстер СТО</option><option value="tire">Шиномонтажник</option><option value="wash">Мийник</option></select>
+            <input id="new-staff-name" type="text" required placeholder="Ім'я" class="sm:col-span-3 px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+            <input id="new-staff-pin" type="text" required placeholder="Пароль" class="sm:col-span-2 px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+            <input id="new-staff-pct" type="number" min="0" max="100" value="40" placeholder="%" class="sm:col-span-2 px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+            <button type="submit" class="sm:col-span-2 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs">+ Додати</button>
           </form>
-          <div id="admin-masters-list" class="divide-y divide-slate-100"></div>
+          <div id="admin-staff-list" class="divide-y divide-slate-100"></div>
         </div>
 
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <form id="form-admin-pass" class="space-y-2.5">
-            <h3 class="text-sm font-bold text-slate-900">Пароль адміністратора</h3>
-            <input id="new-admin-pass" type="text" required placeholder="Новий пароль адміна" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
-            <button type="submit" class="w-full py-2 rounded-xl bg-rose-600 text-white font-bold text-xs">Змінити пароль адміна</button>
-          </form>
-          <form id="form-director-pass" class="space-y-2.5">
-            <h3 class="text-sm font-bold text-slate-900">Пароль директора (/director)</h3>
-            <input id="new-director-pass" type="text" required placeholder="Новий пароль директора" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
-            <button type="submit" class="w-full py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs">Змінити пароль директора</button>
-          </form>
+          <form id="form-admin-pass" class="space-y-2.5"><h3 class="text-sm font-bold text-slate-900">Пароль адміністратора</h3><input id="new-admin-pass" type="text" required placeholder="Новий пароль" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><button type="submit" class="w-full py-2 rounded-xl bg-rose-600 text-white font-bold text-xs">Змінити пароль</button></form>
+          <form id="form-director-pass" class="space-y-2.5"><h3 class="text-sm font-bold text-slate-900">Пароль директора (/director)</h3><input id="new-director-pass" type="text" required placeholder="Новий пароль" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><button type="submit" class="w-full py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs">Змінити пароль</button></form>
         </div>
 
         <form id="form-sto-settings" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
-          <h2 class="text-base font-bold text-slate-900">Назва та контакти СТО</h2>
+          <h2 class="text-base font-bold text-slate-900">Контакти СТО та Telegram-сповіщення</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Назва СТО</label><input id="set-name" type="text" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Підзаголовок</label><input id="set-sub" type="text" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
@@ -353,7 +362,11 @@
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Google Maps URL</label><input id="set-map" type="url" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Instagram / Telegram</label><input id="set-social" type="text" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
           </div>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Зберегти контакти</button>
+          <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div><label class="block text-xs font-bold text-sky-900 mb-1">Telegram Bot Token (від @BotFather)</label><input id="set-tg-token" type="text" placeholder="123456:ABC-DEF..." class="w-full px-3 py-2 text-xs bg-white border border-sky-200 rounded-lg" /></div>
+            <div><label class="block text-xs font-bold text-sky-900 mb-1">Telegram Chat ID (адміна/групи)</label><input id="set-tg-chat" type="text" placeholder="-100123456789" class="w-full px-3 py-2 text-xs bg-white border border-sky-200 rounded-lg" /></div>
+          </div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Зберегти налаштування</button>
         </form>
       </div>
     </div>
@@ -364,15 +377,11 @@
     <div id="director-login-box" class="min-h-[80vh] flex items-center justify-center p-4">
       <div class="bg-slate-900 rounded-3xl border border-white/10 shadow-2xl w-full max-w-sm p-6 sm:p-8 space-y-5">
         <div class="w-12 h-12 rounded-2xl bg-emerald-500 text-slate-950 flex items-center justify-center mx-auto"><i data-lucide="crown" class="w-6 h-6"></i></div>
-        <div class="text-center">
-          <h2 class="text-xl font-extrabold text-white">Кабінет Головного Директора</h2>
-          <p class="text-xs text-slate-400 mt-1 sto-name-span">СТО Авіцина</p>
-          <p class="text-[11px] text-slate-500 mt-1">Пароль за замовчуванням: <code class="text-emerald-400">7777</code></p>
-        </div>
+        <div class="text-center"><h2 class="text-xl font-extrabold text-white">Кабінет Головного Директора</h2><p class="text-xs text-slate-400 mt-1 sto-name-span">СТО Авіцина</p><p class="text-[11px] text-slate-500 mt-1">Пароль: <code class="text-emerald-400">7777</code></p></div>
         <form id="director-login-form" class="space-y-3">
           <input id="director-pass-input" type="password" inputmode="numeric" required placeholder="Пароль директора" class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
           <p id="director-login-err" class="hidden text-xs font-semibold text-rose-400">Невірний пароль директора</p>
-          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm">Увійти в кабінет</button>
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm">Увійти</button>
         </form>
       </div>
     </div>
@@ -381,42 +390,27 @@
       <header class="bg-slate-900 border border-white/10 rounded-2xl p-4 flex items-center justify-between">
         <div class="flex items-center gap-3">
           <div class="w-10 h-10 rounded-xl bg-emerald-500 text-slate-950 flex items-center justify-center"><i data-lucide="crown" class="w-5 h-5"></i></div>
-          <div>
-            <h1 class="text-lg font-extrabold text-white">Головний Директор · <span class="sto-name-span">СТО Авіцина</span></h1>
-            <p class="text-xs text-slate-400">Повна виручка, виконані роботи та звіти адміністратора</p>
-          </div>
+          <div><h1 class="text-lg font-extrabold text-white">Головний Директор · <span class="sto-name-span">СТО Авіцина</span></h1><p class="text-xs text-slate-400">Виручка, зарплати персоналу та звіти адміністратора</p></div>
         </div>
         <button id="btn-director-logout" class="p-2 rounded-xl border border-white/10 text-slate-400 hover:text-white"><i data-lucide="log-out" class="w-4 h-4"></i></button>
       </header>
-
-      <!-- Director KPIs -->
       <div id="director-kpis" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
-
-      <!-- Reports sent by Admin -->
-      <div class="space-y-3">
-        <h2 class="text-base font-bold text-emerald-400 flex items-center gap-2"><i data-lucide="file-check" class="w-4 h-4"></i> Звіти від адміністратора</h2>
-        <div id="director-reports-list" class="space-y-3"></div>
-      </div>
-
-      <!-- Detailed log of who did what and for what price -->
-      <div class="space-y-3">
-        <h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="list-checks" class="w-4 h-4 text-amber-400"></i> Хто що робив і за яку ціну</h2>
-        <div id="director-works-log" class="space-y-2.5"></div>
-      </div>
+      <div class="space-y-3"><h2 class="text-base font-bold text-amber-400 flex items-center gap-2"><i data-lucide="wallet" class="w-4 h-4"></i> Зарплата працівників (% від чеку)</h2><div id="director-salaries-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div></div>
+      <div class="space-y-3"><h2 class="text-base font-bold text-emerald-400 flex items-center gap-2"><i data-lucide="file-check" class="w-4 h-4"></i> Звіти від адміністратора</h2><div id="director-reports-list" class="space-y-3"></div></div>
+      <div class="space-y-3"><h2 class="text-base font-bold text-white flex items-center gap-2"><i data-lucide="list-checks" class="w-4 h-4 text-sky-400"></i> Хто що робив і за яку ціну</h2><div id="director-works-log" class="space-y-2.5"></div></div>
     </div>
   </div>
 
-  <!-- MODAL: SEND REPORT TO DIRECTOR -->
+  <!-- MODALS -->
   <div id="modal-director-report" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-3">
     <div class="bg-white text-slate-900 rounded-2xl shadow-2xl w-full max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between"><h3 class="font-bold text-base">Відправити звіт директору</h3><button id="close-dir-rep" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
       <div id="dir-rep-preview" class="bg-slate-50 border rounded-xl p-3 text-xs space-y-1"></div>
-      <textarea id="dir-rep-comment" rows="2" placeholder="Коментар адміністратора (напр. Зміна закрита, каса перевірена)..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl"></textarea>
+      <textarea id="dir-rep-comment" rows="2" placeholder="Коментар адміністратора..." class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl"></textarea>
       <button id="btn-confirm-send-report" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Відправити в кабінет директора</button>
     </div>
   </div>
 
-  <!-- MODAL: RECEIPT / PRINT -->
   <div id="modal-receipt" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-2 sm:p-4">
     <div class="bg-white text-slate-900 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[94vh] flex flex-col overflow-hidden">
       <div class="px-4 py-3 border-b flex items-center justify-between bg-slate-50 no-print">
@@ -440,30 +434,21 @@
     </div>
   </div>
 
-  <!-- MODAL: CLIENT SERVICE BOOK + DISCOUNT + ADD WORK -->
   <div id="modal-client-book" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-3">
     <div class="bg-white text-slate-900 rounded-2xl shadow-2xl w-full max-w-lg max-h-[92vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-3.5 border-b flex items-center justify-between bg-slate-50">
-        <h3 class="font-bold text-sm sm:text-base" id="cb-title">Картка клієнта</h3>
-        <button id="close-cb-modal" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button>
-      </div>
+      <div class="px-5 py-3.5 border-b flex items-center justify-between bg-slate-50"><h3 class="font-bold text-sm sm:text-base" id="cb-title">Картка клієнта</h3><button id="close-cb-modal" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
       <form id="form-client-book" class="p-5 overflow-y-auto space-y-3 text-sm">
         <input type="hidden" id="cb-phone-key" />
-        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between gap-3">
-          <label class="text-xs font-bold text-emerald-900">Персональна знижка (%):</label>
-          <input id="cb-discount" type="number" min="0" max="90" value="0" class="w-24 px-3 py-1.5 text-sm font-extrabold border border-emerald-300 rounded-lg text-right bg-white" />
-        </div>
+        <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 flex items-center justify-between gap-3"><label class="text-xs font-bold text-emerald-900">Персональна знижка (%):</label><input id="cb-discount" type="number" min="0" max="90" value="0" class="w-24 px-3 py-1.5 text-sm font-extrabold border border-emerald-300 rounded-lg text-right bg-white" /></div>
         <div class="grid grid-cols-2 gap-3">
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Яке масло залито</label><input id="cb-oil" type="text" placeholder="Motul 5W-30" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" /></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Яке масло залито</label><input id="cb-oil" type="text" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" /></div>
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Дата заміни</label><input id="cb-oil-date" type="date" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" /></div>
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div><label class="block text-xs font-semibold text-slate-600 mb-1">Пробіг (км)</label><input id="cb-mileage" type="number" min="0" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" /></div>
-          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Наступне ТО</label><input id="cb-next-to" type="text" placeholder="155 000 км" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" /></div>
+          <div><label class="block text-xs font-semibold text-slate-600 mb-1">Наступне ТО</label><input id="cb-next-to" type="text" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" /></div>
         </div>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Зберегти ТО та знижку</button>
-
-        <!-- Add extra work directly to regular client -->
         <div class="pt-3 border-t border-slate-200 space-y-2">
           <div class="text-xs font-bold text-slate-800">Додати ще роботу постійному клієнту:</div>
           <div class="grid grid-cols-12 gap-2">
@@ -472,16 +457,11 @@
             <button id="btn-cb-add-work" type="button" class="col-span-2 py-2 rounded-lg bg-amber-500 text-slate-950 font-bold text-xs">+ Дод.</button>
           </div>
         </div>
-
-        <div class="pt-2 border-t border-slate-100">
-          <div class="text-xs font-bold text-slate-700 mb-2">Історія робіт:</div>
-          <div id="cb-history" class="space-y-2 max-h-40 overflow-y-auto text-xs"></div>
-        </div>
+        <div class="pt-2 border-t border-slate-100"><div class="text-xs font-bold text-slate-700 mb-2">Історія робіт:</div><div id="cb-history" class="space-y-2 max-h-40 overflow-y-auto text-xs"></div></div>
       </form>
     </div>
   </div>
 
-  <!-- MODAL: BROADCAST -->
   <div id="modal-broadcast" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-3">
     <div class="bg-white text-slate-900 rounded-2xl shadow-2xl w-full max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between"><h3 class="font-bold text-base">Розсилка (<span id="bc-count">0</span>)</h3><button id="close-bc-modal" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
@@ -494,7 +474,6 @@
     </div>
   </div>
 
-  <!-- MODAL: ADD NEW SERVICE -->
   <div id="modal-new-service" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-4">
     <div class="bg-white text-slate-900 rounded-2xl shadow-xl w-full max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between"><h3 class="font-bold text-base">Нова послуга</h3><button id="close-new-srv" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
@@ -511,28 +490,20 @@
     </div>
   </div>
 
-  <!-- Live Loud Toast -->
   <div id="live-push-toast" class="fixed top-16 right-3 left-3 sm:left-auto sm:w-96 z-50 hidden bg-slate-900 text-white border-2 border-amber-400 rounded-2xl p-4 shadow-2xl flex items-start gap-3 no-print">
     <div class="relative shrink-0 mt-0.5"><span class="absolute inset-0 rounded-full bg-amber-400 animate-ring"></span><div class="relative w-9 h-9 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center"><i data-lucide="bell-ring" class="w-5 h-5"></i></div></div>
-    <div class="flex-1 min-w-0">
-      <div class="flex justify-between"><span class="text-xs font-extrabold text-amber-400 uppercase">Увага!</span><button id="close-push-toast" class="text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button></div>
-      <p id="push-toast-body" class="text-xs text-white font-medium mt-1"></p>
-    </div>
+    <div class="flex-1 min-w-0"><div class="flex justify-between"><span class="text-xs font-extrabold text-amber-400 uppercase">Увага!</span><button id="close-push-toast" class="text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button></div><p id="push-toast-body" class="text-xs text-white font-medium mt-1"></p></div>
   </div>
 
-  <!-- Confirm Delete -->
   <div id="modal-confirm" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-4">
     <div class="bg-white text-slate-900 rounded-2xl shadow-xl w-full max-w-sm p-5 space-y-4">
       <h4 class="font-bold text-base">Видалити запис?</h4>
-      <div class="flex justify-end gap-2">
-        <button id="confirm-cancel" class="px-4 py-2 text-sm text-slate-600 rounded-lg">Скасувати</button>
-        <button id="confirm-ok" class="px-4 py-2 text-sm font-bold bg-rose-600 text-white rounded-lg">Видалити</button>
-      </div>
+      <div class="flex justify-end gap-2"><button id="confirm-cancel" class="px-4 py-2 text-sm text-slate-600 rounded-lg">Скасувати</button><button id="confirm-ok" class="px-4 py-2 text-sm font-bold bg-rose-600 text-white rounded-lg">Видалити</button></div>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEY = 'sto_avitsyna_v5';
+    const STORAGE_KEY = 'sto_avitsyna_v7';
     const TIME_SLOTS = ['08:00','09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00','19:00'];
     const STATUS_META = {
       new: { label: 'Новий', cls: 'bg-rose-100 text-rose-700 border-rose-200' },
@@ -540,6 +511,11 @@
       in_box: { label: 'У боксі', cls: 'bg-amber-100 text-amber-800 border-amber-200' },
       done: { label: 'Виконано', cls: 'bg-emerald-100 text-emerald-700 border-emerald-200' },
       cancelled: { label: 'Скасовано', cls: 'bg-slate-200 text-slate-600 border-slate-300' }
+    };
+    const STAFF_ROLE_META = {
+      sto: { title: 'Кабінет Майстра СТО', label: 'Майстер СТО', color: 'bg-emerald-500', icon: 'wrench' },
+      tire: { title: 'Кабінет Шиномонтажника', label: 'Шиномонтажник', color: 'bg-amber-500', icon: 'disc' },
+      wash: { title: 'Кабінет Мийників', label: 'Мийник', color: 'bg-sky-500', icon: 'sparkles' }
     };
 
     function normPhone(p) { return String(p || '').replace(/\D/g, '').slice(-9); }
@@ -560,9 +536,22 @@
         soundEnabled: true,
         adminPassword: '14011953',
         directorPassword: '7777',
-        blockedSlots: [], // { category, date, time }
+        blockedSlots: [],
         directorReports: [],
-        masters: [{ id: 'm1', name: 'Ігор', pin: '1234' }, { id: 'm2', name: 'Сергій', pin: '1234' }],
+        tireStorage: [
+          { id: 'ts1', name: 'Андрій Мельник', phone: '+380 50 441 22 11', size: 'R17 215/65', season: 'Літо', rack: 'Стелаж А-3' }
+        ],
+        inventory: [
+          { id: 'inv1', name: 'Олива Castrol 5W-30', qty: 24, unit: 'л', minQty: 5 },
+          { id: 'inv2', name: 'Фільтр масляний Bosch', qty: 8, unit: 'шт', minQty: 3 },
+          { id: 'inv3', name: 'Активна піна для мийки', qty: 2, unit: 'кан.', minQty: 3 }
+        ],
+        staff: [
+          { id: 'st1', role: 'sto', name: 'Ігор', pin: '1234', percent: 40 },
+          { id: 'st2', role: 'sto', name: 'Сергій', pin: '1234', percent: 40 },
+          { id: 'st3', role: 'tire', name: 'Максим', pin: '1234', percent: 35 },
+          { id: 'st4', role: 'wash', name: 'Олександр', pin: '1234', percent: 30 }
+        ],
         news: [
           { id: 'nw1', type: 'promo', title: 'Акція: -15% на комплексну мийку при записі онлайн', body: 'Записуйтесь через сайт — два пости працюють одночасно!', date: dates[0].iso },
           { id: 'nw2', type: 'news', title: 'Сезонний шиномонтаж без черг', body: 'Працюємо щодня з 08:00 до 20:00.', date: dates[0].iso }
@@ -570,7 +559,8 @@
         settings: {
           name: 'СТО Авіцина', subtitle: 'Шиномонтаж · Мийка (2 пости) · СТО',
           phone: '+380 67 000 00 00', hours: 'Пн–Нд: 08:00 – 20:00',
-          address: 'м. Нікополь, вул. Електрометалургів, 15', mapUrl: 'https://maps.google.com', social: '@sto_avitsyna'
+          address: 'м. Нікополь, вул. Електрометалургів, 15', mapUrl: 'https://maps.google.com', social: '@sto_avitsyna',
+          tgToken: '', tgChatId: ''
         },
         categories: {
           tire: { id: 'tire', name: 'Шиномонтаж', icon: 'disc', capacity: 1, services: [
@@ -606,6 +596,18 @@
             clientName: 'Олег Сидоренко', clientPhone: '+380 67 512 33 44', carModel: 'Volkswagen Tiguan', carPlate: 'AE 4512 HX',
             notes: 'Стук справа спереду', status: 'done', assignedMaster: 'Ігор', masterName: 'Ігор', masterHours: 1.5, masterReport: 'Замінено стійку стабілізатора',
             services: [{ name: 'Заміна оливи та фільтрів', price: 850 }, { name: 'Діагностика ходової частини', price: 450 }]
+          },
+          {
+            id: 'b2', ticket: '#АВ-102', category: 'tire', date: dates[0].iso, time: '12:00',
+            clientName: 'Андрій Мельник', clientPhone: '+380 50 441 22 11', carModel: 'Renault Duster', carPlate: 'AE 3311 KA',
+            notes: 'Перевзувка зима', status: 'done', assignedMaster: 'Максим', masterName: 'Максим',
+            services: [{ name: 'Перевзувка 4 коліс (R14–R17)', price: 900 }]
+          },
+          {
+            id: 'b3', ticket: '#АВ-103', category: 'wash', date: dates[0].iso, time: '14:00',
+            clientName: 'Марина Лисенко', clientPhone: '+380 63 881 20 90', carModel: 'Audi Q5', carPlate: 'AE 2234 CC',
+            notes: 'Пост 1', status: 'in_box', assignedMaster: 'Олександр', masterName: 'Олександр',
+            services: [{ name: 'Комплексна мийка (Кузов + Салон)', price: 750 }]
           }
         ]
       };
@@ -614,7 +616,7 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) { const p = JSON.parse(raw); if (p && p.categories && p.settings) return p; }
+        if (raw) { const p = JSON.parse(raw); if (p && p.categories && p.settings && Array.isArray(p.staff)) return p; }
       } catch(e){}
       return getDefaultState();
     }
@@ -622,7 +624,9 @@
 
     let state = loadState();
     let activeRole = 'client', clientTab = 'book', adminTab = 'bookings';
-    let adminUnlocked = false, directorUnlocked = false, masterName = '', masterFilter = 'all';
+    let adminUnlocked = false, directorUnlocked = false;
+    let loggedStaff = { sto: '', tire: '', wash: '' };
+    let staffFilter = 'all';
     let selectedCategory = 'sto', selectedStoGroup = 'Усі', selectedServiceIds = ['s1'];
     const upcomingDates = getUpcomingDates(7);
     let selectedDate = upcomingDates[0].iso, selectedTime = '', adminCatFilter = 'all';
@@ -668,13 +672,17 @@
 
     function switchRole(role) {
       activeRole = role;
-      ['client','master','admin','director'].forEach(r => document.getElementById('view-' + r).classList.toggle('hidden', r !== role));
+      const isStaff = ['sto','tire','wash'].includes(role);
+      document.getElementById('view-client').classList.toggle('hidden', role !== 'client');
+      document.getElementById('view-staff').classList.toggle('hidden', !isStaff);
+      document.getElementById('view-admin').classList.toggle('hidden', role !== 'admin');
+      document.getElementById('view-director').classList.toggle('hidden', role !== 'director');
       document.querySelectorAll('.role-btn').forEach(b => {
         const act = b.dataset.role === role;
         b.className = `role-btn relative px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 shrink-0 ${act ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:bg-white/10'}`;
       });
       if (role === 'client') renderClientAll();
-      if (role === 'master') renderMaster();
+      if (isStaff) renderStaffWorkspace(role);
       if (role === 'admin') renderAdminGate();
       if (role === 'director') renderDirectorGate();
       lucide.createIcons();
@@ -703,19 +711,12 @@
       wrap.classList.remove('hidden');
       grid.innerHTML = state.news.map(n => `
         <div class="rounded-2xl p-4 border ${n.type==='promo' ? 'bg-amber-500/10 border-amber-500/40' : 'bg-slate-900/90 border-white/10'} space-y-1.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${n.type==='promo'?'bg-amber-500 text-slate-950':'bg-sky-500/20 text-sky-300'}">${n.type==='promo'?'Акція':'Новина'}</span>
-            <span class="text-[10px] text-slate-400">${n.date || ''}</span>
-          </div>
-          <div class="font-bold text-sm text-white">${n.title}</div>
-          <p class="text-xs text-slate-300">${n.body}</p>
+          <div class="flex items-center justify-between gap-2"><span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full ${n.type==='promo'?'bg-amber-500 text-slate-950':'bg-sky-500/20 text-sky-300'}">${n.type==='promo'?'Акція':'Новина'}</span><span class="text-[10px] text-slate-400">${n.date || ''}</span></div>
+          <div class="font-bold text-sm text-white">${n.title}</div><p class="text-xs text-slate-300">${n.body}</p>
         </div>`).join('');
     }
 
-    function getClientDiscountByPhone(phone) {
-      const k = normPhone(phone);
-      return (k && state.clientBooks[k] && Number(state.clientBooks[k].discount)) || 0;
-    }
+    function getClientDiscountByPhone(phone) { const k = normPhone(phone); return (k && state.clientBooks[k] && Number(state.clientBooks[k].discount)) || 0; }
 
     function renderClientAll() {
       applyBranding(); switchClientTab(clientTab); renderClientNews();
@@ -723,16 +724,14 @@
         const act = selectedCategory === cat.id;
         return `<button type="button" data-cat="${cat.id}" class="cat-card p-3 rounded-xl border text-center sm:text-left ${act ? 'bg-amber-500/15 border-amber-500' : 'bg-slate-950/60 border-white/10'}">
           <div class="w-8 h-8 rounded-lg mx-auto sm:mx-0 mb-1.5 flex items-center justify-center ${act ? 'bg-amber-500 text-slate-950' : 'bg-white/10 text-amber-400'}"><i data-lucide="${cat.icon}" class="w-4 h-4"></i></div>
-          <div class="font-bold text-xs sm:text-sm text-white">${cat.name}</div>
-          <div class="text-[10px] text-slate-400 hidden sm:block">${cat.capacity > 1 ? '2 пости' : '1 пост'}</div>
+          <div class="font-bold text-xs sm:text-sm text-white">${cat.name}</div><div class="text-[10px] text-slate-400 hidden sm:block">${cat.capacity > 1 ? '2 пости' : '1 пост'}</div>
         </button>`;
       }).join('');
 
       const cat = state.categories[selectedCategory], subWrap = document.getElementById('sto-subfilter');
       const groups = ['Усі', ...new Set(cat.services.map(s => s.group || 'Загальне'))];
       if (groups.length > 2) {
-        subWrap.classList.remove('hidden');
-        if (!groups.includes(selectedStoGroup)) selectedStoGroup = 'Усі';
+        subWrap.classList.remove('hidden'); if (!groups.includes(selectedStoGroup)) selectedStoGroup = 'Усі';
         subWrap.innerHTML = groups.map(g => `<button type="button" data-sgroup="${g}" class="sgroup-btn shrink-0 px-3 py-1 rounded-lg text-xs font-semibold border ${selectedStoGroup===g?'bg-amber-500 text-slate-950 border-amber-500':'bg-slate-950 text-slate-300 border-white/10'}">${g}</button>`).join('');
       } else { subWrap.classList.add('hidden'); selectedStoGroup = 'Усі'; }
 
@@ -756,13 +755,11 @@
         if (busy) return `<button type="button" disabled class="py-2 rounded-xl border border-white/5 bg-slate-950/40 text-slate-600 text-xs line-through flex flex-col items-center"><span>${t}</span></button>`;
         return `<button type="button" data-time="${t}" class="time-btn py-2 rounded-xl border text-xs font-bold flex flex-col items-center ${act?'bg-amber-500 border-amber-500 text-slate-950':'bg-slate-950/60 border-white/10 text-slate-200'}"><span>${t}</span>${cap>1?`<span class="text-[10px] ${act?'text-slate-900':'text-sky-400'}">${free} місц.</span>`:''}</button>`;
       }).join('');
-
       updateClientSummary(); lucide.createIcons();
     }
 
     function updateClientSummary() {
-      const cat = state.categories[selectedCategory];
-      const chosen = cat.services.filter(s => selectedServiceIds.includes(s.id));
+      const cat = state.categories[selectedCategory], chosen = cat.services.filter(s => selectedServiceIds.includes(s.id));
       const rawTotal = chosen.reduce((s, x) => s + Number(x.price||0), 0);
       const disc = getClientDiscountByPhone(document.getElementById('bk-phone').value);
       const finalTotal = disc > 0 ? Math.round(rawTotal * (1 - disc / 100)) : rawTotal;
@@ -791,17 +788,18 @@
     function renderCabinet(phoneRaw) {
       const key = normPhone(phoneRaw), book = state.clientBooks[key];
       const history = state.bookings.filter(b => normPhone(b.clientPhone) === key);
+      const tires = (state.tireStorage || []).filter(t => normPhone(t.phone) === key);
       const extraWorks = (book && book.extraWorks) || [];
       const box = document.getElementById('cabinet-content');
-      if (!book && !history.length) { box.innerHTML = `<div class="bg-slate-900 border border-white/10 rounded-2xl p-6 text-center text-sm text-slate-400">За цим номером візитів не знайдено.</div>`; return; }
+      if (!book && !history.length && !tires.length) { box.innerHTML = `<div class="bg-slate-900 border border-white/10 rounded-2xl p-6 text-center text-sm text-slate-400">За цим номером візитів не знайдено.</div>`; return; }
       const disc = Number((book && book.discount) || 0);
       box.innerHTML = `
         <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><div class="text-xs text-amber-400 font-bold uppercase">Кабінет клієнта</div><h3 class="text-lg font-extrabold text-white">${(book && book.name) || history[0].clientName}</h3></div>
+            <div><div class="text-xs text-amber-400 font-bold uppercase">Кабінет клієнта</div><h3 class="text-lg font-extrabold text-white">${(book && book.name) || (history[0] && history[0].clientName) || (tires[0] && tires[0].name)}</h3></div>
             <div class="flex items-center gap-2">
               <span class="px-3 py-1 rounded-full text-xs font-extrabold ${disc>0?'bg-emerald-500 text-slate-950':'bg-slate-800 text-slate-300'}">Ваша знижка: ${disc}%</span>
-              <span class="font-mono text-xs bg-slate-950 border border-white/10 px-2.5 py-1 rounded-lg">${(book && book.plate) || history[0].carPlate}</span>
+              <span class="font-mono text-xs bg-slate-950 border border-white/10 px-2.5 py-1 rounded-lg">${(book && book.plate) || (history[0] && history[0].carPlate) || '—'}</span>
             </div>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
@@ -811,40 +809,47 @@
             <div class="bg-slate-950 rounded-xl p-3 border border-amber-500/30"><div class="text-amber-400">Наступне ТО</div><div class="font-bold text-white mt-0.5">${(book && book.nextTo) || 'Уточнюйте на СТО'}</div></div>
           </div>
         </div>
+        ${tires.length ? `<div class="bg-slate-900 border border-sky-500/30 rounded-2xl p-4 space-y-2 text-xs"><div class="font-bold text-sky-400">Ваші шини на зберіганні:</div>${tires.map(t=>`<div><strong>${t.size}</strong> (${t.season}) · <strong>${t.rack}</strong></div>`).join('')}</div>` : ''}
         ${extraWorks.length ? `<div class="bg-slate-900 border border-white/10 rounded-2xl p-4 space-y-2 text-xs"><div class="font-bold text-amber-400">Додаткові роботи по авто:</div>${extraWorks.map(w=>`<div class="flex justify-between border-b border-white/5 pb-1"><span>${w.date} · ${w.name}</span><span class="font-bold">${w.price} грн</span></div>`).join('')}</div>` : ''}
-        <div class="space-y-3">
-          <h3 class="text-sm font-bold text-slate-300">Історія візитів (${history.length})</h3>
-          ${history.map(b => `
-            <div class="bg-slate-900 border border-white/10 rounded-2xl p-4 space-y-2 text-xs">
-              <div class="flex justify-between font-bold text-white"><span>${b.ticket} · ${b.date} (${b.carModel})</span><span class="text-amber-400">${bookingTotal(b).toLocaleString('uk-UA')} грн</span></div>
-              <div class="flex flex-wrap gap-1.5">${(b.services||[]).map(s => `<span class="bg-slate-950 border border-white/10 px-2 py-0.5 rounded">${s.name} — ${s.price} грн</span>`).join('')}</div>
-              ${b.masterReport ? `<div class="text-sky-300">Майстер (${b.masterName || 'СТО'}): ${b.masterReport}</div>` : ''}
-            </div>`).join('')}
+        <div class="space-y-3"><h3 class="text-sm font-bold text-slate-300">Історія візитів (${history.length})</h3>
+          ${history.map(b => `<div class="bg-slate-900 border border-white/10 rounded-2xl p-4 space-y-2 text-xs"><div class="flex justify-between font-bold text-white"><span>${b.ticket} · ${b.date} (${b.carModel})</span><span class="text-amber-400">${bookingTotal(b).toLocaleString('uk-UA')} грн</span></div><div class="flex flex-wrap gap-1.5">${(b.services||[]).map(s => `<span class="bg-slate-950 border border-white/10 px-2 py-0.5 rounded">${s.name} — ${s.price} грн</span>`).join('')}</div>${b.masterReport ? `<div class="text-sky-300">Виконавець (${b.masterName || 'Сервіс'}): ${b.masterReport}</div>` : ''}</div>`).join('')}
         </div>`;
     }
 
-    // ---- MASTER ----
-    function renderMaster() {
+    // ---- STAFF ----
+    function renderStaffWorkspace(role) {
       applyBranding();
-      document.getElementById('master-select-name').innerHTML = (state.masters || []).map(m => `<option value="${m.name}">${m.name}</option>`).join('');
-      document.getElementById('master-login-box').classList.toggle('hidden', !!masterName);
-      document.getElementById('master-workspace').classList.toggle('hidden', !masterName);
-      document.getElementById('btn-master-logout').classList.toggle('hidden', !masterName);
-      document.getElementById('master-current-name').textContent = masterName ? `Майстер: ${masterName}` : 'Увійдіть у кабінет';
-      if (!masterName) return;
+      const meta = STAFF_ROLE_META[role];
+      document.getElementById('staff-role-title').textContent = meta.title;
+      document.getElementById('staff-login-heading').textContent = `Вхід: ${meta.label}`;
+      document.getElementById('staff-hdr-icon').className = `w-8 h-8 rounded-lg ${meta.color} text-slate-950 flex items-center justify-center`;
+      document.getElementById('staff-hdr-icon').innerHTML = `<i data-lucide="${meta.icon}" class="w-4 h-4"></i>`;
 
-      document.querySelectorAll('.mfilter-btn').forEach(b => {
-        const act = b.dataset.mfilter === masterFilter;
-        b.className = `mfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold ${act ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`;
+      const staffList = (state.staff || []).filter(s => s.role === role);
+      document.getElementById('staff-select-name').innerHTML = staffList.length ? staffList.map(m => `<option value="${m.name}">${m.name}</option>`).join('') : `<option value="">Спочатку адмін має додати працівника</option>`;
+      const currentName = loggedStaff[role];
+      document.getElementById('staff-login-box').classList.toggle('hidden', !!currentName);
+      document.getElementById('staff-workspace').classList.toggle('hidden', !currentName);
+      document.getElementById('btn-staff-logout').classList.toggle('hidden', !currentName);
+      document.getElementById('staff-current-name').textContent = currentName ? `${meta.label}: ${currentName}` : 'Увійдіть у кабінет';
+      if (!currentName) return;
+
+      document.querySelectorAll('.sfilter-btn').forEach(b => {
+        const act = b.dataset.sfilter === staffFilter;
+        b.className = `sfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold ${act ? 'bg-sky-500 text-slate-950' : 'bg-slate-800 text-slate-300'}`;
       });
-      const orders = state.bookings.filter(b => b.status !== 'cancelled' && (masterFilter === 'all' || b.assignedMaster === masterName || b.masterName === masterName));
-      document.getElementById('master-orders-list').innerHTML = orders.map(b => {
-        const cat = state.categories[b.category] || state.categories.sto;
-        return `
+      const orders = state.bookings.filter(b => b.category === role && b.status !== 'cancelled' && (staffFilter === 'all' || b.assignedMaster === currentName || b.masterName === currentName));
+      const wrap = document.getElementById('staff-orders-list');
+      if (!orders.length) { wrap.innerHTML = `<div class="bg-slate-950 border border-white/10 rounded-2xl p-8 text-center text-sm text-slate-400">Записів по напрямку «${meta.label}» поки немає.</div>`; return; }
+
+      wrap.innerHTML = orders.map(b => `
         <div class="bg-slate-950 border border-white/10 rounded-2xl p-4 space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><span class="font-mono text-xs font-bold bg-amber-500 text-slate-950 px-2 py-0.5 rounded">${b.ticket}</span><span class="text-xs font-bold px-2 py-0.5 rounded bg-sky-500/20 text-sky-300 ml-1">${cat.name}</span><span class="text-xs font-bold text-amber-400 ml-1">${b.date} о ${b.time}</span></div>
-            <span class="text-sm font-extrabold text-amber-400">${bookingTotal(b)} грн</span>
+            <div><span class="font-mono text-xs font-bold bg-amber-500 text-slate-950 px-2 py-0.5 rounded">${b.ticket}</span><span class="text-xs font-bold text-amber-400 ml-2">${b.date} о ${b.time}</span></div>
+            <div class="flex items-center gap-2">
+              <select data-staff-status="${b.id}" class="staff-status-sel text-xs font-bold bg-slate-900 border border-white/15 rounded-lg px-2 py-1 text-white">${Object.entries(STATUS_META).map(([k,v])=>`<option value="${k}" ${b.status===k?'selected':''}>${v.label}</option>`).join('')}</select>
+              <span class="text-sm font-extrabold text-amber-400">${bookingTotal(b)} грн</span>
+            </div>
           </div>
           <div class="bg-slate-900 rounded-xl p-3 text-xs space-y-1">
             <div class="font-bold text-white">Клієнт: ${b.clientName} · <a href="tel:${b.clientPhone}" class="text-sky-400">${b.clientPhone}</a></div>
@@ -852,14 +857,7 @@
             ${b.notes ? `<div class="text-amber-300">Коментар: ${b.notes}</div>` : ''}
           </div>
           <div class="space-y-1.5">
-            ${(b.services||[]).map((s, idx) => `
-              <div class="flex items-center justify-between gap-2 bg-slate-900 p-2 rounded-xl text-xs">
-                <span class="text-slate-200">${s.name}</span>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <input type="number" min="0" value="${s.price}" data-mprice="${b.id}:${idx}" class="m-price-inp w-20 px-2 py-1 rounded bg-slate-950 border border-white/15 text-right text-amber-400 font-bold" />
-                  <span class="text-slate-400">грн</span>
-                </div>
-              </div>`).join('')}
+            ${(b.services||[]).map((s, idx) => `<div class="flex items-center justify-between gap-2 bg-slate-900 p-2 rounded-xl text-xs"><span class="text-slate-200">${s.name}</span><div class="flex items-center gap-1.5 shrink-0"><input type="number" min="0" value="${s.price}" data-mprice="${b.id}:${idx}" class="m-price-inp w-20 px-2 py-1 rounded bg-slate-950 border border-white/15 text-right text-amber-400 font-bold" /><span class="text-slate-400">грн</span></div></div>`).join('')}
           </div>
           <div class="grid grid-cols-12 gap-2">
             <input type="text" placeholder="Додати роботу..." id="m-add-name-${b.id}" class="col-span-7 px-3 py-2 text-xs rounded-xl bg-slate-900 border border-white/10 text-white" />
@@ -868,11 +866,10 @@
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-2">
             <input type="number" step="0.5" min="0" value="${b.masterHours || ''}" placeholder="Годин" id="m-hrs-${b.id}" class="sm:col-span-3 px-3 py-2 text-xs rounded-xl bg-slate-900 border border-white/10 text-white" />
-            <input type="text" value="${(b.masterReport || '').replace(/"/g,'&quot;')}" placeholder="Що зробив по авто..." id="m-rep-${b.id}" class="sm:col-span-6 px-3 py-2 text-xs rounded-xl bg-slate-900 border border-white/10 text-white" />
+            <input type="text" value="${(b.masterReport || '').replace(/"/g,'&quot;')}" placeholder="Що зроблено..." id="m-rep-${b.id}" class="sm:col-span-6 px-3 py-2 text-xs rounded-xl bg-slate-900 border border-white/10 text-white" />
             <button type="button" data-msave="${b.id}" class="sm:col-span-3 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs">Зберегти</button>
           </div>
-        </div>`;
-      }).join('');
+        </div>`).join('');
       lucide.createIcons();
     }
 
@@ -889,12 +886,13 @@
         const act = b.dataset.admintab === adminTab;
         b.className = `admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 ${act ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'}`;
       });
-      ['bookings','slots','clients','prices','news','settings'].forEach(t => document.getElementById('admintab-' + t).classList.toggle('hidden', adminTab !== t));
+      ['bookings','slots','clients','warehouse','prices','news','settings'].forEach(t => document.getElementById('admintab-' + t).classList.toggle('hidden', adminTab !== t));
       document.getElementById('sound-label').textContent = state.soundEnabled ? 'Звук: Увімк.' : 'Звук: Вимк.';
 
       if (adminTab === 'bookings') renderAdminBookingsTab();
       if (adminTab === 'slots') renderAdminSlotsTab();
       if (adminTab === 'clients') renderAdminClientsTab();
+      if (adminTab === 'warehouse') renderAdminWarehouseTab();
       if (adminTab === 'prices') renderAdminPricesTab();
       if (adminTab === 'news') renderAdminNewsTab();
       if (adminTab === 'settings') renderAdminSettingsTab();
@@ -919,6 +917,7 @@
       const filtered = state.bookings.filter(b => (adminCatFilter==='all'||b.category===adminCatFilter) && (!q || `${b.ticket} ${b.clientName} ${b.clientPhone} ${b.carModel} ${b.carPlate}`.toLowerCase().includes(q)));
       document.getElementById('admin-bookings-list').innerHTML = filtered.map(b => {
         const cat = state.categories[b.category] || state.categories.sto, st = STATUS_META[b.status] || STATUS_META.new;
+        const roleStaff = (state.staff || []).filter(s => s.role === b.category);
         return `<div class="bg-white rounded-2xl border ${b.status==='new'?'border-rose-300':'border-slate-200'} p-4 space-y-2.5">
           <div class="flex flex-wrap justify-between gap-2">
             <div class="flex flex-wrap items-center gap-1.5">
@@ -930,11 +929,11 @@
             <div class="font-extrabold text-base">${bookingTotal(b).toLocaleString('uk-UA')} грн</div>
           </div>
           <div class="text-sm font-bold">${b.clientName} · <span class="font-normal text-slate-600">${b.clientPhone}</span> · <span class="text-xs font-mono bg-slate-100 px-1.5 py-0.5 rounded">${b.carModel} (${b.carPlate})</span></div>
-          ${b.masterReport ? `<div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 text-xs text-sky-900"><strong>Майстер ${b.masterName || ''} (${b.masterHours || 0} год):</strong> ${b.masterReport}</div>` : ''}
+          ${b.masterReport ? `<div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5 text-xs text-sky-900"><strong>Виконавець ${b.masterName || ''} (${b.masterHours || 0} год):</strong> ${b.masterReport}</div>` : ''}
           <div class="flex flex-wrap justify-between gap-2 pt-2 border-t border-slate-100">
             <div class="flex flex-wrap gap-2">
               <select data-booking-status="${b.id}" class="booking-status-sel text-xs font-semibold border border-slate-200 rounded-xl px-2.5 py-2 bg-slate-50">${Object.entries(STATUS_META).map(([k,v])=>`<option value="${k}" ${b.status===k?'selected':''}>${v.label}</option>`).join('')}</select>
-              <select data-assign-master="${b.id}" class="assign-master-sel text-xs font-semibold border border-slate-200 rounded-xl px-2.5 py-2 bg-slate-50"><option value="">Майстер...</option>${(state.masters||[]).map(m=>`<option value="${m.name}" ${b.assignedMaster===m.name?'selected':''}>${m.name}</option>`).join('')}</select>
+              <select data-assign-master="${b.id}" class="assign-master-sel text-xs font-semibold border border-slate-200 rounded-xl px-2.5 py-2 bg-slate-50"><option value="">Працівник...</option>${roleStaff.map(m=>`<option value="${m.name}" ${b.assignedMaster===m.name?'selected':''}>${m.name}</option>`).join('')}</select>
             </div>
             <div class="flex gap-2">
               <button data-open-receipt="${b.id}" class="px-3 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center gap-1"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Чек / Друк</button>
@@ -947,21 +946,16 @@
 
     function renderAdminSlotsTab() {
       const dateSel = document.getElementById('block-date-sel');
-      if (!dateSel.options.length) {
-        dateSel.innerHTML = upcomingDates.map(d => `<option value="${d.iso}">${d.label} (${d.shortDate})</option>`).join('');
-      }
-      const catId = document.getElementById('block-cat-sel').value;
-      const dateIso = dateSel.value;
+      if (!dateSel.options.length) dateSel.innerHTML = upcomingDates.map(d => `<option value="${d.iso}">${d.label} (${d.shortDate})</option>`).join('');
+      const catId = document.getElementById('block-cat-sel').value, dateIso = dateSel.value;
       const cap = (state.categories[catId] && state.categories[catId].capacity) || 1;
       document.getElementById('admin-block-slots-grid').innerHTML = TIME_SLOTS.map(t => {
         const blockedCount = (state.blockedSlots || []).filter(s => s.category === catId && s.date === dateIso && s.time === t).length;
         const onlineCount = state.bookings.filter(b => b.category === catId && b.date === dateIso && b.time === t && b.status !== 'cancelled').length;
         const free = Math.max(0, cap - onlineCount - blockedCount);
-        const isClosed = blockedCount > 0;
-        return `<button type="button" data-toggle-block="${catId}|${dateIso}|${t}" class="p-3 rounded-xl border text-left transition-all ${free===0 ? 'bg-rose-50 border-rose-300 text-rose-900' : 'bg-emerald-50 border-emerald-200 text-emerald-900'}">
-          <div class="font-extrabold text-sm">${t}</div>
-          <div class="text-[11px] mt-0.5">Вільно: <strong>${free}</strong> з ${cap}</div>
-          <div class="text-[10px] font-bold mt-1">${isClosed ? `Закрито вручну (${blockedCount}) · Натисніть щоб відкрити` : 'Натисніть щоб закрити 1 пост'}</div>
+        return `<button type="button" data-toggle-block="${catId}|${dateIso}|${t}" class="p-3 rounded-xl border text-left ${free===0 ? 'bg-rose-50 border-rose-300 text-rose-900' : 'bg-emerald-50 border-emerald-200 text-emerald-900'}">
+          <div class="font-extrabold text-sm">${t}</div><div class="text-[11px] mt-0.5">Вільно: <strong>${free}</strong> з ${cap}</div>
+          <div class="text-[10px] font-bold mt-1">${blockedCount>0 ? `Закрито (${blockedCount}) · Відкрити` : 'Закрити 1 пост'}</div>
         </button>`;
       }).join('');
     }
@@ -973,8 +967,7 @@
       const entries = Object.entries(map).filter(([k, c]) => !q || `${c.name} ${c.phone} ${c.car} ${c.plate}`.toLowerCase().includes(q));
       document.getElementById('selected-clients-count').textContent = selectedClientPhones.size;
       document.getElementById('admin-clients-list').innerHTML = entries.map(([k, c]) => {
-        const visits = state.bookings.filter(b => normPhone(b.clientPhone) === k);
-        const disc = Number(c.discount || 0);
+        const visits = state.bookings.filter(b => normPhone(b.clientPhone) === k), disc = Number(c.discount || 0);
         return `<div class="bg-white rounded-2xl border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div class="flex items-start gap-3">
             <input type="checkbox" data-chk-client="${c.phone}" ${selectedClientPhones.has(c.phone)?'checked':''} class="client-chk mt-1 w-4 h-4 accent-amber-500" />
@@ -985,6 +978,27 @@
             </div>
           </div>
           <button data-open-cbook="${k}" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold shrink-0">Знижка / ТО / Додати роботу</button>
+        </div>`;
+      }).join('');
+    }
+
+    function renderAdminWarehouseTab() {
+      document.getElementById('admin-tire-storage-list').innerHTML = (state.tireStorage || []).map(t => `
+        <div class="py-2.5 flex items-center justify-between text-xs">
+          <div><strong>${t.name}</strong> (${t.phone}) · <span class="font-bold text-amber-700">${t.size} (${t.season})</span> · <span class="bg-slate-100 px-2 py-0.5 rounded">${t.rack}</span></div>
+          <button data-del-ts="${t.id}" class="p-1.5 text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        </div>`).join('') || '<div class="py-3 text-xs text-slate-400">Шин на зберіганні немає</div>';
+
+      document.getElementById('admin-inv-list').innerHTML = (state.inventory || []).map(it => {
+        const low = Number(it.qty) <= Number(it.minQty);
+        return `<div class="py-2.5 flex items-center justify-between text-xs">
+          <div><strong class="text-slate-900">${it.name}</strong> ${low?'<span class="ml-1 px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 font-bold">Мало!</span>':''}</div>
+          <div class="flex items-center gap-2">
+            <button data-inv-adj="${it.id}:-1" class="w-7 h-7 rounded-lg bg-slate-100 font-bold">-</button>
+            <span class="font-bold w-14 text-center">${it.qty} ${it.unit}</span>
+            <button data-inv-adj="${it.id}:1" class="w-7 h-7 rounded-lg bg-slate-100 font-bold">+</button>
+            <button data-del-inv="${it.id}" class="p-1.5 text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
         </div>`;
       }).join('');
     }
@@ -1008,29 +1022,31 @@
     function renderAdminNewsTab() {
       document.getElementById('admin-news-list').innerHTML = (state.news || []).map(n => `
         <div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-start justify-between gap-3">
-          <div class="space-y-1 text-xs">
-            <span class="px-2 py-0.5 rounded-full font-bold ${n.type==='promo'?'bg-amber-100 text-amber-800':'bg-sky-100 text-sky-800'}">${n.type==='promo'?'Акція':'Новина'}</span>
-            <div class="text-sm font-bold text-slate-900">${n.title}</div>
-            <div class="text-slate-600">${n.body}</div>
-          </div>
+          <div class="space-y-1 text-xs"><span class="px-2 py-0.5 rounded-full font-bold ${n.type==='promo'?'bg-amber-100 text-amber-800':'bg-sky-100 text-sky-800'}">${n.type==='promo'?'Акція':'Новина'}</span><div class="text-sm font-bold text-slate-900">${n.title}</div><div class="text-slate-600">${n.body}</div></div>
           <button data-del-news="${n.id}" class="p-2 text-rose-600 hover:bg-rose-50 rounded-xl"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
         </div>`).join('');
     }
 
     function renderAdminSettingsTab() {
-      document.getElementById('admin-masters-list').innerHTML = (state.masters || []).map(m => `
-        <div class="py-2.5 flex items-center justify-between text-sm">
-          <div><strong>${m.name}</strong> <span class="text-xs text-slate-500 ml-2">Пароль: <code class="bg-slate-100 px-1.5 py-0.5 rounded">${m.pin}</code></span></div>
-          <button data-del-master="${m.id}" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-        </div>`).join('');
+      document.getElementById('admin-staff-list').innerHTML = (state.staff || []).map(m => {
+        const rm = STAFF_ROLE_META[m.role] || STAFF_ROLE_META.sto;
+        return `<div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-2 py-0.5 rounded-full font-bold bg-slate-100 text-slate-700">${rm.label}</span>
+            <input type="text" value="${m.name.replace(/"/g,'&quot;')}" data-edit-staff-name="${m.id}" class="staff-name-inp px-2 py-1 border border-slate-200 rounded-lg font-bold w-28" />
+            <input type="text" value="${m.pin.replace(/"/g,'&quot;')}" data-edit-staff-pin="${m.id}" class="staff-pin-inp px-2 py-1 border border-slate-200 rounded-lg font-mono w-20" placeholder="Пароль" />
+            <input type="number" min="0" max="100" value="${m.percent || 0}" data-edit-staff-pct="${m.id}" class="staff-pct-inp px-2 py-1 border border-slate-200 rounded-lg w-16 text-right" /><span>%</span>
+          </div>
+          <button data-del-staff="${m.id}" class="p-1.5 text-rose-600 hover:bg-rose-50 rounded-lg"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+        </div>`;
+      }).join('');
       const s = state.settings;
-      document.getElementById('set-name').value = s.name;
-      document.getElementById('set-sub').value = s.subtitle || '';
-      document.getElementById('set-phone').value = s.phone;
-      document.getElementById('set-hours').value = s.hours || '';
-      document.getElementById('set-address').value = s.address;
-      document.getElementById('set-map').value = s.mapUrl || '';
+      document.getElementById('set-name').value = s.name; document.getElementById('set-sub').value = s.subtitle || '';
+      document.getElementById('set-phone').value = s.phone; document.getElementById('set-hours').value = s.hours || '';
+      document.getElementById('set-address').value = s.address; document.getElementById('set-map').value = s.mapUrl || '';
       document.getElementById('set-social').value = s.social || '';
+      document.getElementById('set-tg-token').value = s.tgToken || '';
+      document.getElementById('set-tg-chat').value = s.tgChatId || '';
     }
 
     function renderNotificationsList() {
@@ -1042,23 +1058,11 @@
     function renderReceiptModal() {
       const b = state.bookings.find(x => x.id === activeReceiptOrderId); if (!b) return;
       document.getElementById('print-receipt-area').innerHTML = `
-        <div class="flex justify-between border-b border-slate-300 pb-3">
-          <div><h2 class="text-lg font-extrabold">${state.settings.name}</h2><p class="text-xs text-slate-500">${state.settings.address} · ${state.settings.phone}</p></div>
-          <div class="text-right text-xs"><div class="font-bold">Чек ${b.ticket}</div><div>${b.date} о ${b.time}</div></div>
-        </div>
-        <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-lg border text-xs">
-          <div><strong>${b.clientName}</strong><div>${b.clientPhone}</div></div>
-          <div><strong>${b.carModel}</strong><div class="font-mono">${b.carPlate}</div></div>
-        </div>
-        ${b.masterReport ? `<div class="text-xs"><strong>Майстер (${b.masterName||''}, ${b.masterHours||0} год):</strong> ${b.masterReport}</div>` : ''}
-        <table class="w-full text-xs border-collapse border border-slate-300">
-          <thead><tr class="bg-slate-100"><th class="border p-1.5 text-left">№</th><th class="border p-1.5 text-left">Робота / запчастина</th><th class="border p-1.5 text-right">Сума</th><th class="border p-1.5 no-print"></th></tr></thead>
-          <tbody>${(b.services||[]).map((s,i)=>`<tr><td class="border p-1.5">${i+1}</td><td class="border p-1.5">${s.name}</td><td class="border p-1.5 text-right font-semibold">${s.price} грн</td><td class="border p-1.5 text-center no-print"><button data-rec-rm="${i}" class="text-rose-600 font-bold">✕</button></td></tr>`).join('')}</tbody>
-        </table>
-        <div class="flex justify-between items-center pt-2 border-t text-sm">
-          <span>${b.discountApplied?`Знижка клієнта: -${b.discountApplied}%`:''}</span>
-          <span class="font-extrabold text-base">РАЗОМ: ${bookingTotal(b).toLocaleString('uk-UA')} грн</span>
-        </div>`;
+        <div class="flex justify-between border-b border-slate-300 pb-3"><div><h2 class="text-lg font-extrabold">${state.settings.name}</h2><p class="text-xs text-slate-500">${state.settings.address} · ${state.settings.phone}</p></div><div class="text-right text-xs"><div class="font-bold">Чек ${b.ticket}</div><div>${b.date} о ${b.time}</div></div></div>
+        <div class="grid grid-cols-2 gap-3 bg-slate-50 p-3 rounded-lg border text-xs"><div><strong>${b.clientName}</strong><div>${b.clientPhone}</div></div><div><strong>${b.carModel}</strong><div class="font-mono">${b.carPlate}</div></div></div>
+        ${b.masterReport ? `<div class="text-xs"><strong>Виконавець (${b.masterName||''}, ${b.masterHours||0} год):</strong> ${b.masterReport}</div>` : ''}
+        <table class="w-full text-xs border-collapse border border-slate-300"><thead><tr class="bg-slate-100"><th class="border p-1.5 text-left">№</th><th class="border p-1.5 text-left">Робота / запчастина</th><th class="border p-1.5 text-right">Сума</th><th class="border p-1.5 no-print"></th></tr></thead><tbody>${(b.services||[]).map((s,i)=>`<tr><td class="border p-1.5">${i+1}</td><td class="border p-1.5">${s.name}</td><td class="border p-1.5 text-right font-semibold">${s.price} грн</td><td class="border p-1.5 text-center no-print"><button data-rec-rm="${i}" class="text-rose-600 font-bold">✕</button></td></tr>`).join('')}</tbody></table>
+        <div class="flex justify-between items-center pt-2 border-t text-sm"><span>${b.discountApplied?`Знижка клієнта: -${b.discountApplied}%`:''}</span><span class="font-extrabold text-base">РАЗОМ: ${bookingTotal(b).toLocaleString('uk-UA')} грн</span></div>`;
     }
 
     // ---- DIRECTOR ----
@@ -1073,34 +1077,34 @@
       const valid = state.bookings.filter(b => b.status !== 'cancelled');
       const totalRev = valid.reduce((s, b) => s + bookingTotal(b), 0);
       const extraRev = Object.values(state.clientBooks || {}).reduce((s, c) => s + (c.extraWorks || []).reduce((w, x) => w + (Number(x.price)||0), 0), 0);
-      const grandTotal = totalRev + extraRev;
-      const doneCount = valid.filter(b => b.status === 'done').length;
-
       document.getElementById('director-kpis').innerHTML = [
-        { l: 'Усього виручки', v: grandTotal.toLocaleString('uk-UA') + ' грн', c: 'text-emerald-400' },
+        { l: 'Усього виручки', v: (totalRev + extraRev).toLocaleString('uk-UA') + ' грн', c: 'text-emerald-400' },
         { l: 'Всього замовлень', v: valid.length, c: 'text-white' },
-        { l: 'Виконано робіт', v: doneCount, c: 'text-amber-400' },
+        { l: 'Виконано робіт', v: valid.filter(b => b.status === 'done').length, c: 'text-amber-400' },
         { l: 'Звітів адміна', v: (state.directorReports || []).length, c: 'text-sky-400' }
       ].map(k => `<div class="bg-slate-900 border border-white/10 rounded-2xl p-4"><div class="text-xs text-slate-400">${k.l}</div><div class="text-xl font-extrabold ${k.c} mt-1">${k.v}</div></div>`).join('');
 
+      // Worker Salaries
+      document.getElementById('director-salaries-list').innerHTML = (state.staff || []).map(m => {
+        const rm = STAFF_ROLE_META[m.role] || STAFF_ROLE_META.sto;
+        const workerOrders = valid.filter(b => (b.masterName === m.name || b.assignedMaster === m.name));
+        const workerRev = workerOrders.reduce((s, b) => s + bookingTotal(b), 0);
+        const salary = Math.round(workerRev * (Number(m.percent || 0) / 100));
+        return `<div class="bg-slate-900 border border-white/10 rounded-2xl p-4 flex items-center justify-between text-xs">
+          <div><div class="font-bold text-sm text-white">${m.name} <span class="text-[10px] text-slate-400">(${rm.label} · ${m.percent || 0}%)</span></div><div class="text-slate-400 mt-0.5">Замовлень: ${workerOrders.length} · Виручка: ${workerRev.toLocaleString('uk-UA')} грн</div></div>
+          <div class="text-right"><div class="text-[10px] text-amber-400">Зарплата</div><div class="text-base font-extrabold text-amber-400">${salary.toLocaleString('uk-UA')} грн</div></div>
+        </div>`;
+      }).join('');
+
       document.getElementById('director-reports-list').innerHTML = (state.directorReports || []).length
-        ? state.directorReports.map(r => `
-          <div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-4 space-y-2 text-xs">
-            <div class="flex justify-between font-bold"><span class="text-emerald-400">Звіт від ${r.createdAt}</span><span class="text-base text-white">${Number(r.totalRevenue).toLocaleString('uk-UA')} грн</span></div>
-            <div class="text-slate-300">Замовлень: <strong>${r.ordersCount}</strong> · Виконано: <strong>${r.doneCount}</strong></div>
-            ${r.comment ? `<div class="bg-slate-950 p-2.5 rounded-xl text-amber-300">Коментар адміна: ${r.comment}</div>` : ''}
-          </div>`).join('')
-        : '<div class="bg-slate-900 border border-white/10 rounded-2xl p-5 text-center text-xs text-slate-400">Адміністратор ще не надсилав звітів.</div>';
+        ? state.directorReports.map(r => `<div class="bg-slate-900 border border-emerald-500/30 rounded-2xl p-4 space-y-2 text-xs"><div class="flex justify-between font-bold"><span class="text-emerald-400">Звіт від ${r.createdAt}</span><span class="text-base text-white">${Number(r.totalRevenue).toLocaleString('uk-UA')} грн</span></div><div class="text-slate-300">Замовлень: <strong>${r.ordersCount}</strong> · Виконано: <strong>${r.doneCount}</strong></div>${r.comment ? `<div class="bg-slate-950 p-2.5 rounded-xl text-amber-300">Коментар адміна: ${r.comment}</div>` : ''}</div>`).join('')
+        : '<div class="bg-slate-900 border border-white/10 rounded-2xl p-5 text-center text-xs text-slate-400">Звітів поки немає.</div>';
 
       document.getElementById('director-works-log').innerHTML = valid.map(b => `
         <div class="bg-slate-900 border border-white/10 rounded-2xl p-4 space-y-1.5 text-xs">
-          <div class="flex flex-wrap justify-between gap-2">
-            <div><span class="font-mono font-bold text-amber-400">${b.ticket}</span> · <strong>${b.carModel}</strong> (${b.carPlate}) · ${b.date}</div>
-            <div class="font-extrabold text-emerald-400 text-sm">${bookingTotal(b).toLocaleString('uk-UA')} грн</div>
-          </div>
-          <div class="text-slate-300">Майстер: <strong>${b.masterName || b.assignedMaster || 'Не вказано'}</strong> ${b.masterHours ? `(${b.masterHours} год)` : ''}</div>
+          <div class="flex flex-wrap justify-between gap-2"><div><span class="font-mono font-bold text-amber-400">${b.ticket}</span> · <strong>${b.carModel}</strong> (${b.carPlate}) · ${b.date}</div><div class="font-extrabold text-emerald-400 text-sm">${bookingTotal(b).toLocaleString('uk-UA')} грн</div></div>
+          <div class="text-slate-300">Виконавець: <strong>${b.masterName || b.assignedMaster || 'Не вказано'}</strong> ${b.masterHours ? `(${b.masterHours} год)` : ''}</div>
           <div class="text-slate-400">Роботи: ${(b.services||[]).map(s => `${s.name} (${s.price} грн)`).join(', ')}</div>
-          ${b.masterReport ? `<div class="text-sky-300">Коментар майстра: ${b.masterReport}</div>` : ''}
         </div>`).join('');
       lucide.createIcons();
     }
@@ -1119,16 +1123,12 @@
     document.getElementById('category-cards').addEventListener('click', e => {
       const c = e.target.closest('.cat-card'); if (!c) return;
       selectedCategory = c.dataset.cat; selectedStoGroup = 'Усі';
-      const first = state.categories[selectedCategory].services[0];
-      selectedServiceIds = first ? [first.id] : [];
-      renderClientAll();
+      const first = state.categories[selectedCategory].services[0]; selectedServiceIds = first ? [first.id] : []; renderClientAll();
     });
     document.getElementById('sto-subfilter').addEventListener('click', e => { const b = e.target.closest('.sgroup-btn'); if (b) { selectedStoGroup = b.dataset.sgroup; renderClientAll(); }});
     document.getElementById('client-services-grid').addEventListener('click', e => {
       const b = e.target.closest('.srv-card'); if (!b) return;
-      const id = b.dataset.srv;
-      selectedServiceIds = selectedServiceIds.includes(id) ? selectedServiceIds.filter(x=>x!==id) : [...selectedServiceIds, id];
-      renderClientAll();
+      const id = b.dataset.srv; selectedServiceIds = selectedServiceIds.includes(id) ? selectedServiceIds.filter(x=>x!==id) : [...selectedServiceIds, id]; renderClientAll();
     });
     document.getElementById('date-picker-row').addEventListener('click', e => { const b = e.target.closest('.date-btn'); if (b) { selectedDate = b.dataset.date; renderClientAll(); }});
     document.getElementById('time-slots-grid').addEventListener('click', e => { const b = e.target.closest('.time-btn'); if (b) { selectedTime = b.dataset.time; renderClientAll(); }});
@@ -1140,13 +1140,12 @@
       const cat = state.categories[selectedCategory], chosen = cat.services.filter(s => selectedServiceIds.includes(s.id));
       if (!chosen.length) { err.textContent='Оберіть хоча б одну роботу.'; err.classList.remove('hidden'); return; }
       if (!selectedTime) { err.textContent='Оберіть вільний час.'; err.classList.remove('hidden'); return; }
-
       const phoneVal = document.getElementById('bk-phone').value.trim(), disc = getClientDiscountByPhone(phoneVal);
       const booking = {
         id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: selectedCategory,
-        date: selectedDate, time: selectedTime,
-        clientName: document.getElementById('bk-name').value.trim(), clientPhone: phoneVal,
-        carModel: document.getElementById('bk-car').value.trim(), carPlate: document.getElementById('bk-plate').value.trim().toUpperCase(),
+        date: selectedDate, time: selectedTime, clientName: document.getElementById('bk-name').value.trim(),
+        clientPhone: phoneVal, carModel: document.getElementById('bk-car').value.trim(),
+        carPlate: document.getElementById('bk-plate').value.trim().toUpperCase(),
         notes: document.getElementById('bk-notes').value.trim(), discountApplied: disc, status: 'new',
         services: chosen.map(s => ({ name: s.name, price: s.price }))
       };
@@ -1154,65 +1153,45 @@
       const pk = normPhone(phoneVal);
       if (pk && !state.clientBooks[pk]) state.clientBooks[pk] = { name: booking.clientName, phone: phoneVal, car: booking.carModel, plate: booking.carPlate, discount: 0, extraWorks: [] };
       state.notifications.unshift({ id: 'n_' + Date.now(), text: `Новий запис ${booking.ticket}: ${booking.clientName} (${cat.name}) ${booking.date} ${booking.time}`, read: false });
-      saveState(); updateUnreadBadge(); playLoudAlert();
-      showToastMsg(`Запис ${booking.ticket} оформлено! (${booking.date} о ${booking.time})`);
-
+      saveState(); updateUnreadBadge(); playLoudAlert(); showToastMsg(`Запис ${booking.ticket} оформлено!`);
       document.getElementById('succ-name').textContent = booking.clientName;
-      document.getElementById('succ-ticket').innerHTML = `<div>Талон: <strong class="text-amber-400">${booking.ticket}</strong></div><div>${cat.name} · ${booking.date} о ${booking.time}</div><div>Сума: <strong>${bookingTotal(booking)} грн</strong>${disc>0?` (-${disc}%)`:''}</div>`;
-      document.getElementById('client-wizard-form').classList.add('hidden');
-      document.getElementById('client-success-screen').classList.remove('hidden');
+      document.getElementById('succ-ticket').innerHTML = `<div>Талон: <strong class="text-amber-400">${booking.ticket}</strong></div><div>${cat.name} · ${booking.date} о ${booking.time}</div><div>Сума: <strong>${bookingTotal(booking)} грн</strong></div>`;
+      document.getElementById('client-wizard-form').classList.add('hidden'); document.getElementById('client-success-screen').classList.remove('hidden');
     });
 
     document.getElementById('btn-book-another').addEventListener('click', () => {
       document.getElementById('booking-form').reset(); selectedTime = '';
-      document.getElementById('client-success-screen').classList.add('hidden');
-      document.getElementById('client-wizard-form').classList.remove('hidden');
-      renderClientAll();
+      document.getElementById('client-success-screen').classList.add('hidden'); document.getElementById('client-wizard-form').classList.remove('hidden'); renderClientAll();
     });
-
     document.getElementById('cabinet-login-form').addEventListener('submit', e => { e.preventDefault(); renderCabinet(document.getElementById('cabinet-phone-input').value); });
 
-    // Master
-    document.getElementById('master-login-form').addEventListener('submit', e => {
+    // Staff
+    document.getElementById('staff-login-form').addEventListener('submit', e => {
       e.preventDefault();
-      const nm = document.getElementById('master-select-name').value, pin = document.getElementById('master-pin-inp').value.trim();
-      const found = (state.masters || []).find(m => m.name === nm && m.pin === pin);
-      if (!found) { document.getElementById('master-login-err').textContent='Невірний пароль майстра'; document.getElementById('master-login-err').classList.remove('hidden'); return; }
-      masterName = found.name; document.getElementById('master-login-err').classList.add('hidden'); renderMaster();
+      const nm = document.getElementById('staff-select-name').value, pin = document.getElementById('staff-pin-inp').value.trim();
+      const found = (state.staff || []).find(m => m.role === activeRole && m.name === nm && m.pin === pin);
+      if (!found) { document.getElementById('staff-login-err').textContent='Невірний пароль'; document.getElementById('staff-login-err').classList.remove('hidden'); return; }
+      loggedStaff[activeRole] = found.name; document.getElementById('staff-login-err').classList.add('hidden'); renderStaffWorkspace(activeRole);
     });
-    document.getElementById('btn-master-logout').addEventListener('click', () => { masterName = ''; renderMaster(); });
-    document.querySelectorAll('.mfilter-btn').forEach(b => b.addEventListener('click', () => { masterFilter = b.dataset.mfilter; renderMaster(); }));
-    document.getElementById('master-orders-list').addEventListener('change', e => {
-      const inp = e.target.closest('.m-price-inp'); if (!inp) return;
-      const [bid, idx] = inp.dataset.mprice.split(':'), b = state.bookings.find(x => x.id === bid);
-      if (b && b.services[idx]) { b.services[idx].price = Number(inp.value)||0; saveState(); renderMaster(); }
+    document.getElementById('btn-staff-logout').addEventListener('click', () => { loggedStaff[activeRole] = ''; renderStaffWorkspace(activeRole); });
+    document.querySelectorAll('.sfilter-btn').forEach(b => b.addEventListener('click', () => { staffFilter = b.dataset.sfilter; renderStaffWorkspace(activeRole); }));
+    document.getElementById('staff-orders-list').addEventListener('change', e => {
+      const inp = e.target.closest('.m-price-inp'), sel = e.target.closest('.staff-status-sel');
+      if (inp) { const [bid, idx] = inp.dataset.mprice.split(':'), b = state.bookings.find(x => x.id === bid); if (b && b.services[idx]) { b.services[idx].price = Number(inp.value)||0; saveState(); renderStaffWorkspace(activeRole); } }
+      if (sel) { const b = state.bookings.find(x => x.id === sel.dataset.staffStatus); if (b) { b.status = sel.value; saveState(); renderStaffWorkspace(activeRole); } }
     });
-    document.getElementById('master-orders-list').addEventListener('click', e => {
+    document.getElementById('staff-orders-list').addEventListener('click', e => {
       const add = e.target.closest('[data-madd]');
-      if (add) {
-        const bid = add.dataset.madd, b = state.bookings.find(x => x.id === bid);
-        const nm = document.getElementById('m-add-name-' + bid).value.trim(), pr = Number(document.getElementById('m-add-price-' + bid).value) || 0;
-        if (b && nm) { b.services.push({ name: nm, price: pr }); saveState(); renderMaster(); }
-        return;
-      }
+      if (add) { const bid = add.dataset.madd, b = state.bookings.find(x => x.id === bid), nm = document.getElementById('m-add-name-' + bid).value.trim(), pr = Number(document.getElementById('m-add-price-' + bid).value) || 0; if (b && nm) { b.services.push({ name: nm, price: pr }); saveState(); renderStaffWorkspace(activeRole); } return; }
       const sv = e.target.closest('[data-msave]');
-      if (sv) {
-        const bid = sv.dataset.msave, b = state.bookings.find(x => x.id === bid);
-        if (b) {
-          b.masterName = masterName; b.masterHours = Number(document.getElementById('m-hrs-' + bid).value) || 0;
-          b.masterReport = document.getElementById('m-rep-' + bid).value.trim();
-          state.notifications.unshift({ id: 'nm_' + Date.now(), text: `Майстер ${masterName} оновив ${b.ticket} (${b.masterHours} год)`, read: false });
-          saveState(); updateUnreadBadge(); playLoudAlert(); showToastMsg(`Звіт по ${b.ticket} збережено!`);
-        }
-      }
+      if (sv) { const bid = sv.dataset.msave, b = state.bookings.find(x => x.id === bid); if (b) { b.masterName = loggedStaff[activeRole]; b.masterHours = Number(document.getElementById('m-hrs-' + bid).value) || 0; b.masterReport = document.getElementById('m-rep-' + bid).value.trim(); state.notifications.unshift({ id: 'nm_' + Date.now(), text: `${b.masterName} оновив ${b.ticket}`, read: false }); saveState(); updateUnreadBadge(); playLoudAlert(); showToastMsg(`Збережено!`); } }
     });
 
     // Admin
     document.getElementById('admin-login-form').addEventListener('submit', e => {
       e.preventDefault();
-      if (document.getElementById('admin-pass-input').value.trim() === (state.adminPassword || '14011953')) {
-        adminUnlocked = true; document.getElementById('admin-login-err').classList.add('hidden'); renderAdminGate();
-      } else { document.getElementById('admin-login-err').classList.remove('hidden'); }
+      if (document.getElementById('admin-pass-input').value.trim() === (state.adminPassword || '14011953')) { adminUnlocked = true; document.getElementById('admin-login-err').classList.add('hidden'); renderAdminGate(); }
+      else { document.getElementById('admin-login-err').classList.remove('hidden'); }
     });
     document.getElementById('btn-admin-logout').addEventListener('click', () => { adminUnlocked = false; renderAdminGate(); });
     document.querySelectorAll('.admin-tab-btn').forEach(b => b.addEventListener('click', () => { adminTab = b.dataset.admintab; renderAdmin(); }));
@@ -1224,14 +1203,14 @@
     document.getElementById('admin-bookings-list').addEventListener('change', e => {
       const sel = e.target.closest('.booking-status-sel'), msel = e.target.closest('.assign-master-sel');
       if (sel) { const b = state.bookings.find(x => x.id === sel.dataset.bookingStatus); if (b) { b.status = sel.value; saveState(); renderAdmin(); } }
-      if (msel) { const b = state.bookings.find(x => x.id === msel.dataset.assignMaster); if (b) { b.assignedMaster = msel.value; saveState(); showToastMsg(`Призначено майстра: ${msel.value}`); } }
+      if (msel) { const b = state.bookings.find(x => x.id === msel.dataset.assignMaster); if (b) { b.assignedMaster = msel.value; saveState(); showToastMsg(`Призначено: ${msel.value}`); } }
     });
     document.getElementById('admin-bookings-list').addEventListener('click', e => {
       const rec = e.target.closest('[data-open-receipt]'); if (rec) { activeReceiptOrderId = rec.dataset.openReceipt; renderReceiptModal(); document.getElementById('modal-receipt').classList.remove('hidden'); return; }
       const del = e.target.closest('[data-del-booking]'); if (del) { deleteTargetId = del.dataset.delBooking; document.getElementById('modal-confirm').classList.remove('hidden'); }
     });
 
-    // Block Slots
+    // Block Slots & Warehouse
     document.getElementById('block-cat-sel').addEventListener('change', renderAdminSlotsTab);
     document.getElementById('block-date-sel').addEventListener('change', renderAdminSlotsTab);
     document.getElementById('admin-block-slots-grid').addEventListener('click', e => {
@@ -1240,191 +1219,148 @@
       state.blockedSlots = state.blockedSlots || [];
       const cap = (state.categories[category] && state.categories[category].capacity) || 1;
       const existing = state.blockedSlots.filter(s => s.category===category && s.date===date && s.time===time);
-      if (existing.length >= cap) {
-        state.blockedSlots = state.blockedSlots.filter(s => !(s.category===category && s.date===date && s.time===time));
-      } else {
-        state.blockedSlots.push({ category, date, time });
-      }
+      if (existing.length >= cap) state.blockedSlots = state.blockedSlots.filter(s => !(s.category===category && s.date===date && s.time===time));
+      else state.blockedSlots.push({ category, date, time });
       saveState(); renderAdminSlotsTab();
     });
 
-    // Director Report from Admin
+    document.getElementById('form-add-tire-storage').addEventListener('submit', e => {
+      e.preventDefault(); state.tireStorage = state.tireStorage || [];
+      state.tireStorage.unshift({ id:'ts_'+Date.now(), name:document.getElementById('ts-name').value.trim(), phone:document.getElementById('ts-phone').value.trim(), size:document.getElementById('ts-size').value.trim(), season:document.getElementById('ts-season').value, rack:document.getElementById('ts-rack').value.trim() });
+      saveState(); e.target.reset(); renderAdminWarehouseTab(); showToastMsg('Шини додано на зберігання');
+    });
+    document.getElementById('admin-tire-storage-list').addEventListener('click', e => {
+      const d = e.target.closest('[data-del-ts]'); if (!d) return;
+      state.tireStorage = state.tireStorage.filter(x=>x.id!==d.dataset.delTs); saveState(); renderAdminWarehouseTab();
+    });
+    document.getElementById('form-add-inv').addEventListener('submit', e => {
+      e.preventDefault(); state.inventory = state.inventory || [];
+      state.inventory.unshift({ id:'inv_'+Date.now(), name:document.getElementById('inv-name').value.trim(), qty:Number(document.getElementById('inv-qty').value)||0, unit:document.getElementById('inv-unit').value.trim()||'шт', minQty:Number(document.getElementById('inv-min').value)||0 });
+      saveState(); e.target.reset(); renderAdminWarehouseTab(); showToastMsg('Позицію додано на склад');
+    });
+    document.getElementById('admin-inv-list').addEventListener('click', e => {
+      const adj = e.target.closest('[data-inv-adj]'), del = e.target.closest('[data-del-inv]');
+      if (adj) { const [id, delta] = adj.dataset.invAdj.split(':'), it = state.inventory.find(x=>x.id===id); if(it){ it.qty=Math.max(0, Number(it.qty)+Number(delta)); saveState(); renderAdminWarehouseTab(); } }
+      if (del) { state.inventory = state.inventory.filter(x=>x.id!==del.dataset.delInv); saveState(); renderAdminWarehouseTab(); }
+    });
+
+    // Director Report, Receipt, Clients, Prices, News, Staff
     document.getElementById('btn-send-director-report').addEventListener('click', () => {
-      const valid = state.bookings.filter(b => b.status !== 'cancelled');
-      const rev = valid.reduce((s,b)=>s+bookingTotal(b), 0);
-      document.getElementById('dir-rep-preview').innerHTML = `<div>Замовлень: <strong>${valid.length}</strong></div><div>Виконано: <strong>${valid.filter(b=>b.status==='done').length}</strong></div><div>Загальна виручка: <strong class="text-emerald-700">${rev.toLocaleString('uk-UA')} грн</strong></div>`;
+      const valid = state.bookings.filter(b => b.status !== 'cancelled'), rev = valid.reduce((s,b)=>s+bookingTotal(b), 0);
+      document.getElementById('dir-rep-preview').innerHTML = `<div>Замовлень: <strong>${valid.length}</strong></div><div>Виконано: <strong>${valid.filter(b=>b.status==='done').length}</strong></div><div>Виручка: <strong class="text-emerald-700">${rev.toLocaleString('uk-UA')} грн</strong></div>`;
       document.getElementById('modal-director-report').classList.remove('hidden');
     });
     document.getElementById('close-dir-rep').addEventListener('click', () => document.getElementById('modal-director-report').classList.add('hidden'));
     document.getElementById('btn-confirm-send-report').addEventListener('click', () => {
       const valid = state.bookings.filter(b => b.status !== 'cancelled');
       state.directorReports = state.directorReports || [];
-      state.directorReports.unshift({
-        id: 'rep_' + Date.now(),
-        createdAt: new Date().toLocaleString('uk-UA'),
-        ordersCount: valid.length,
-        doneCount: valid.filter(b=>b.status==='done').length,
-        totalRevenue: valid.reduce((s,b)=>s+bookingTotal(b), 0),
-        comment: document.getElementById('dir-rep-comment').value.trim()
-      });
-      document.getElementById('dir-rep-comment').value = '';
-      saveState(); document.getElementById('modal-director-report').classList.add('hidden');
-      showToastMsg('Звіт успішно відправлено директору!');
+      state.directorReports.unshift({ id:'rep_'+Date.now(), createdAt:new Date().toLocaleString('uk-UA'), ordersCount:valid.length, doneCount:valid.filter(b=>b.status==='done').length, totalRevenue:valid.reduce((s,b)=>s+bookingTotal(b),0), comment:document.getElementById('dir-rep-comment').value.trim() });
+      document.getElementById('dir-rep-comment').value = ''; saveState(); document.getElementById('modal-director-report').classList.add('hidden'); showToastMsg('Звіт відправлено директору!');
     });
 
-    // Receipt
     document.getElementById('btn-rec-add').addEventListener('click', () => {
-      const b = state.bookings.find(x => x.id === activeReceiptOrderId);
-      const nm = document.getElementById('rec-add-name').value.trim(), pr = Number(document.getElementById('rec-add-price').value)||0;
+      const b = state.bookings.find(x => x.id === activeReceiptOrderId), nm = document.getElementById('rec-add-name').value.trim(), pr = Number(document.getElementById('rec-add-price').value)||0;
       if (b && nm) { b.services.push({name:nm, price:pr}); document.getElementById('rec-add-name').value=''; document.getElementById('rec-add-price').value=''; saveState(); renderReceiptModal(); renderAdmin(); }
     });
-    document.getElementById('print-receipt-area').addEventListener('click', e => {
-      const rm = e.target.closest('[data-rec-rm]'); if (!rm) return;
-      const b = state.bookings.find(x => x.id === activeReceiptOrderId);
-      if (b) { b.services.splice(Number(rm.dataset.recRm),1); saveState(); renderReceiptModal(); renderAdmin(); }
-    });
+    document.getElementById('print-receipt-area').addEventListener('click', e => { const rm = e.target.closest('[data-rec-rm]'); if (!rm) return; const b = state.bookings.find(x => x.id === activeReceiptOrderId); if (b) { b.services.splice(Number(rm.dataset.recRm),1); saveState(); renderReceiptModal(); renderAdmin(); } });
     document.getElementById('btn-print-now').addEventListener('click', () => window.print());
     document.getElementById('close-receipt-modal').addEventListener('click', () => document.getElementById('modal-receipt').classList.add('hidden'));
 
-    // Clients + Add Work
     document.getElementById('admin-client-search').addEventListener('input', renderAdminClientsTab);
-    document.getElementById('admin-clients-list').addEventListener('change', e => {
-      const chk = e.target.closest('.client-chk'); if (!chk) return;
-      if (chk.checked) selectedClientPhones.add(chk.dataset.chkClient); else selectedClientPhones.delete(chk.dataset.chkClient);
-      document.getElementById('selected-clients-count').textContent = selectedClientPhones.size;
-    });
-    document.getElementById('btn-select-all-clients').addEventListener('click', () => {
-      document.querySelectorAll('.client-chk').forEach(c => { c.checked = true; selectedClientPhones.add(c.dataset.chkClient); });
-      document.getElementById('selected-clients-count').textContent = selectedClientPhones.size;
-    });
+    document.getElementById('admin-clients-list').addEventListener('change', e => { const chk = e.target.closest('.client-chk'); if (!chk) return; if (chk.checked) selectedClientPhones.add(chk.dataset.chkClient); else selectedClientPhones.delete(chk.dataset.chkClient); document.getElementById('selected-clients-count').textContent = selectedClientPhones.size; });
+    document.getElementById('btn-select-all-clients').addEventListener('click', () => { document.querySelectorAll('.client-chk').forEach(c => { c.checked = true; selectedClientPhones.add(c.dataset.chkClient); }); document.getElementById('selected-clients-count').textContent = selectedClientPhones.size; });
     document.getElementById('btn-open-broadcast').addEventListener('click', () => {
-      const phones = Array.from(selectedClientPhones);
-      document.getElementById('bc-count').textContent = phones.length;
+      const phones = Array.from(selectedClientPhones); document.getElementById('bc-count').textContent = phones.length;
       document.getElementById('bc-phones').textContent = phones.length ? phones.join(', ') : 'Оберіть клієнтів галочкою';
-      const txt = encodeURIComponent(document.getElementById('bc-text').value);
-      document.getElementById('bc-sms-link').href = phones.length ? `sms:${phones.join(',')}?body=${txt}` : '#';
+      document.getElementById('bc-sms-link').href = phones.length ? `sms:${phones.join(',')}?body=${encodeURIComponent(document.getElementById('bc-text').value)}` : '#';
       document.getElementById('modal-broadcast').classList.remove('hidden');
     });
-    document.getElementById('bc-text').addEventListener('input', () => {
-      const phones = Array.from(selectedClientPhones), txt = encodeURIComponent(document.getElementById('bc-text').value);
-      document.getElementById('bc-sms-link').href = phones.length ? `sms:${phones.join(',')}?body=${txt}` : '#';
-    });
-    document.getElementById('bc-copy-btn').addEventListener('click', () => {
-      if (navigator.clipboard) navigator.clipboard.writeText(Array.from(selectedClientPhones).join(', ')).catch(()=>{});
-      showToastMsg('Номери скопійовано!');
-    });
+    document.getElementById('bc-text').addEventListener('input', () => { const phones = Array.from(selectedClientPhones); document.getElementById('bc-sms-link').href = phones.length ? `sms:${phones.join(',')}?body=${encodeURIComponent(document.getElementById('bc-text').value)}` : '#'; });
+    document.getElementById('bc-copy-btn').addEventListener('click', () => { if (navigator.clipboard) navigator.clipboard.writeText(Array.from(selectedClientPhones).join(', ')).catch(()=>{}); showToastMsg('Номери скопійовано!'); });
     document.getElementById('close-bc-modal').addEventListener('click', () => document.getElementById('modal-broadcast').classList.add('hidden'));
 
     function refreshClientBookModal(key) {
-      const book = state.clientBooks[key] || {}, visits = state.bookings.filter(b => normPhone(b.clientPhone) === key);
-      const extras = book.extraWorks || [];
-      document.getElementById('cb-history').innerHTML =
-        extras.map(w => `<div class="bg-amber-50 border border-amber-200 rounded-lg p-2"><strong>${w.date}</strong> · ${w.name} — <strong>${w.price} грн</strong></div>`).join('') +
-        visits.map(v => `<div class="bg-slate-50 border rounded-lg p-2 space-y-1"><div class="font-bold">${v.ticket} · ${v.date} (${bookingTotal(v)} грн)</div><div>${(v.services||[]).map(s=>s.name).join(', ')}</div>${v.masterReport ? `<div class="text-sky-700">Майстер ${v.masterName||''} (${v.masterHours||0} год): ${v.masterReport}</div>` : ''}</div>`).join('');
+      const book = state.clientBooks[key] || {}, visits = state.bookings.filter(b => normPhone(b.clientPhone) === key), extras = book.extraWorks || [];
+      document.getElementById('cb-history').innerHTML = extras.map(w => `<div class="bg-amber-50 border border-amber-200 rounded-lg p-2"><strong>${w.date}</strong> · ${w.name} — <strong>${w.price} грн</strong></div>`).join('') + visits.map(v => `<div class="bg-slate-50 border rounded-lg p-2 space-y-1"><div class="font-bold">${v.ticket} · ${v.date} (${bookingTotal(v)} грн)</div><div>${(v.services||[]).map(s=>s.name).join(', ')}</div></div>`).join('');
     }
-
     document.getElementById('admin-clients-list').addEventListener('click', e => {
       const btn = e.target.closest('[data-open-cbook]'); if (!btn) return;
-      const key = btn.dataset.openCbook, book = state.clientBooks[key] || {};
-      const visits = state.bookings.filter(b => normPhone(b.clientPhone) === key);
-      document.getElementById('cb-phone-key').value = key;
-      document.getElementById('cb-title').textContent = `Картка: ${book.name || (visits[0] && visits[0].clientName) || key}`;
-      document.getElementById('cb-discount').value = book.discount || 0;
-      document.getElementById('cb-oil').value = book.oil || '';
-      document.getElementById('cb-oil-date').value = book.oilDate || '';
-      document.getElementById('cb-mileage').value = book.mileage || '';
-      document.getElementById('cb-next-to').value = book.nextTo || '';
-      refreshClientBookModal(key);
-      document.getElementById('modal-client-book').classList.remove('hidden');
+      const key = btn.dataset.openCbook, book = state.clientBooks[key] || {}, visits = state.bookings.filter(b => normPhone(b.clientPhone) === key);
+      document.getElementById('cb-phone-key').value = key; document.getElementById('cb-title').textContent = `Картка: ${book.name || (visits[0] && visits[0].clientName) || key}`;
+      document.getElementById('cb-discount').value = book.discount || 0; document.getElementById('cb-oil').value = book.oil || '';
+      document.getElementById('cb-oil-date').value = book.oilDate || ''; document.getElementById('cb-mileage').value = book.mileage || ''; document.getElementById('cb-next-to').value = book.nextTo || '';
+      refreshClientBookModal(key); document.getElementById('modal-client-book').classList.remove('hidden');
     });
     document.getElementById('btn-cb-add-work').addEventListener('click', () => {
-      const key = document.getElementById('cb-phone-key').value;
-      const nm = document.getElementById('cb-add-work-name').value.trim(), pr = Number(document.getElementById('cb-add-work-price').value) || 0;
+      const key = document.getElementById('cb-phone-key').value, nm = document.getElementById('cb-add-work-name').value.trim(), pr = Number(document.getElementById('cb-add-work-price').value) || 0;
       if (!key || !nm) return;
-      state.clientBooks[key] = state.clientBooks[key] || {};
-      state.clientBooks[key].extraWorks = state.clientBooks[key].extraWorks || [];
+      state.clientBooks[key] = state.clientBooks[key] || {}; state.clientBooks[key].extraWorks = state.clientBooks[key].extraWorks || [];
       state.clientBooks[key].extraWorks.unshift({ date: upcomingDates[0].iso, name: nm, price: pr });
       document.getElementById('cb-add-work-name').value = ''; document.getElementById('cb-add-work-price').value = '';
-      saveState(); refreshClientBookModal(key); showToastMsg('Роботу додано клієнту!');
+      saveState(); refreshClientBookModal(key); showToastMsg('Роботу додано!');
     });
     document.getElementById('form-client-book').addEventListener('submit', e => {
-      e.preventDefault();
-      const key = document.getElementById('cb-phone-key').value;
-      state.clientBooks[key] = {
-        ...(state.clientBooks[key] || {}),
-        discount: Math.min(90, Math.max(0, Number(document.getElementById('cb-discount').value) || 0)),
-        oil: document.getElementById('cb-oil').value.trim(), oilDate: document.getElementById('cb-oil-date').value,
-        mileage: Number(document.getElementById('cb-mileage').value) || 0, nextTo: document.getElementById('cb-next-to').value.trim()
-      };
-      saveState(); document.getElementById('modal-client-book').classList.add('hidden');
-      renderAdminClientsTab(); showToastMsg('Збережено!');
+      e.preventDefault(); const key = document.getElementById('cb-phone-key').value;
+      state.clientBooks[key] = { ...(state.clientBooks[key]||{}), discount:Math.min(90,Math.max(0,Number(document.getElementById('cb-discount').value)||0)), oil:document.getElementById('cb-oil').value.trim(), oilDate:document.getElementById('cb-oil-date').value, mileage:Number(document.getElementById('cb-mileage').value)||0, nextTo:document.getElementById('cb-next-to').value.trim() };
+      saveState(); document.getElementById('modal-client-book').classList.add('hidden'); renderAdminClientsTab(); showToastMsg('Збережено!');
     });
     document.getElementById('close-cb-modal').addEventListener('click', () => document.getElementById('modal-client-book').classList.add('hidden'));
 
-    // Prices
     document.getElementById('admin-prices-container').addEventListener('change', e => {
       const p = e.target.closest('.price-input'), n = e.target.closest('.srvname-inp');
       if (p) { const [c,s] = p.dataset.editPrice.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.price=Math.max(0,Number(p.value)||0); saveState(); } }
       if (n) { const [c,s] = n.dataset.editSrvname.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.name=n.value.trim(); saveState(); } }
     });
-    document.getElementById('admin-prices-container').addEventListener('click', e => {
-      const d = e.target.closest('[data-del-price]'); if (!d) return;
-      const [c,s] = d.dataset.delPrice.split(':'); state.categories[c].services = state.categories[c].services.filter(x=>x.id!==s); saveState(); renderAdmin();
-    });
+    document.getElementById('admin-prices-container').addEventListener('click', e => { const d = e.target.closest('[data-del-price]'); if (!d) return; const [c,s] = d.dataset.delPrice.split(':'); state.categories[c].services = state.categories[c].services.filter(x=>x.id!==s); saveState(); renderAdmin(); });
     document.getElementById('btn-add-price-item').addEventListener('click', () => { document.getElementById('form-new-service').reset(); document.getElementById('modal-new-service').classList.remove('hidden'); });
     document.getElementById('close-new-srv').addEventListener('click', () => document.getElementById('modal-new-service').classList.add('hidden'));
     document.getElementById('form-new-service').addEventListener('submit', e => {
-      e.preventDefault();
-      const c = document.getElementById('ns-cat').value;
+      e.preventDefault(); const c = document.getElementById('ns-cat').value;
       state.categories[c].services.push({ id:'srv_'+Date.now(), group:document.getElementById('ns-group').value.trim()||state.categories[c].name, name:document.getElementById('ns-name').value.trim(), price:Number(document.getElementById('ns-price').value)||0, duration:Number(document.getElementById('ns-duration').value)||30 });
       saveState(); document.getElementById('modal-new-service').classList.add('hidden'); renderAdmin();
     });
-
-    // News & Settings
     document.getElementById('form-add-news').addEventListener('submit', e => {
       e.preventDefault(); state.news = state.news || [];
       state.news.unshift({ id:'nw_'+Date.now(), type:document.getElementById('news-type').value, title:document.getElementById('news-title').value.trim(), body:document.getElementById('news-body').value.trim(), date:upcomingDates[0].iso });
       saveState(); e.target.reset(); renderAdminNewsTab(); showToastMsg('Опубліковано!');
     });
-    document.getElementById('admin-news-list').addEventListener('click', e => {
-      const d = e.target.closest('[data-del-news]'); if (!d) return;
-      state.news = state.news.filter(x=>x.id!==d.dataset.delNews); saveState(); renderAdminNewsTab();
+    document.getElementById('admin-news-list').addEventListener('click', e => { const d = e.target.closest('[data-del-news]'); if (!d) return; state.news = state.news.filter(x=>x.id!==d.dataset.delNews); saveState(); renderAdminNewsTab(); });
+
+    document.getElementById('form-add-staff').addEventListener('submit', e => {
+      e.preventDefault(); state.staff = state.staff || [];
+      state.staff.push({ id:'st_'+Date.now(), role:document.getElementById('new-staff-role').value, name:document.getElementById('new-staff-name').value.trim(), pin:document.getElementById('new-staff-pin').value.trim(), percent:Number(document.getElementById('new-staff-pct').value)||0 });
+      saveState(); e.target.reset(); renderAdminSettingsTab(); showToastMsg('Працівника додано!');
     });
-    document.getElementById('form-add-master').addEventListener('submit', e => {
-      e.preventDefault(); state.masters = state.masters || [];
-      state.masters.push({ id:'m_'+Date.now(), name:document.getElementById('new-master-name').value.trim(), pin:document.getElementById('new-master-pin').value.trim() });
-      saveState(); e.target.reset(); renderAdminSettingsTab(); showToastMsg('Майстра додано!');
+    document.getElementById('admin-staff-list').addEventListener('change', e => {
+      const nm = e.target.closest('.staff-name-inp'), pn = e.target.closest('.staff-pin-inp'), pc = e.target.closest('.staff-pct-inp');
+      if (nm) { const m = state.staff.find(x=>x.id===nm.dataset.editStaffName); if(m){ m.name=nm.value.trim(); saveState(); showToastMsg('Ім\'я оновлено'); } }
+      if (pn) { const m = state.staff.find(x=>x.id===pn.dataset.editStaffPin); if(m){ m.pin=pn.value.trim(); saveState(); showToastMsg('Пароль оновлено'); } }
+      if (pc) { const m = state.staff.find(x=>x.id===pc.dataset.editStaffPct); if(m){ m.percent=Number(pc.value)||0; saveState(); showToastMsg('% зарплати оновлено'); } }
     });
-    document.getElementById('admin-masters-list').addEventListener('click', e => {
-      const d = e.target.closest('[data-del-master]'); if (!d) return;
-      state.masters = state.masters.filter(x=>x.id!==d.dataset.delMaster); saveState(); renderAdminSettingsTab();
-    });
-    document.getElementById('form-admin-pass').addEventListener('submit', e => {
-      e.preventDefault(); state.adminPassword = document.getElementById('new-admin-pass').value.trim(); saveState(); e.target.reset(); showToastMsg('Пароль адміна оновлено!');
-    });
-    document.getElementById('form-director-pass').addEventListener('submit', e => {
-      e.preventDefault(); state.directorPassword = document.getElementById('new-director-pass').value.trim(); saveState(); e.target.reset(); showToastMsg('Пароль директора оновлено!');
-    });
+    document.getElementById('admin-staff-list').addEventListener('click', e => { const d = e.target.closest('[data-del-staff]'); if (!d) return; state.staff = state.staff.filter(x=>x.id!==d.dataset.delStaff); saveState(); renderAdminSettingsTab(); });
+    document.getElementById('form-admin-pass').addEventListener('submit', e => { e.preventDefault(); state.adminPassword = document.getElementById('new-admin-pass').value.trim(); saveState(); e.target.reset(); showToastMsg('Пароль адміна оновлено!'); });
+    document.getElementById('form-director-pass').addEventListener('submit', e => { e.preventDefault(); state.directorPassword = document.getElementById('new-director-pass').value.trim(); saveState(); e.target.reset(); showToastMsg('Пароль директора оновлено!'); });
     document.getElementById('form-sto-settings').addEventListener('submit', e => {
       e.preventDefault();
-      state.settings = { name:document.getElementById('set-name').value.trim(), subtitle:document.getElementById('set-sub').value.trim(), phone:document.getElementById('set-phone').value.trim(), hours:document.getElementById('set-hours').value.trim(), address:document.getElementById('set-address').value.trim(), mapUrl:document.getElementById('set-map').value.trim(), social:document.getElementById('set-social').value.trim() };
-      saveState(); applyBranding(); showToastMsg('Контакти збережено');
+      state.settings = {
+        name:document.getElementById('set-name').value.trim(), subtitle:document.getElementById('set-sub').value.trim(),
+        phone:document.getElementById('set-phone').value.trim(), hours:document.getElementById('set-hours').value.trim(),
+        address:document.getElementById('set-address').value.trim(), mapUrl:document.getElementById('set-map').value.trim(),
+        social:document.getElementById('set-social').value.trim(),
+        tgToken:document.getElementById('set-tg-token').value.trim(), tgChatId:document.getElementById('set-tg-chat').value.trim()
+      };
+      saveState(); applyBranding(); showToastMsg('Налаштування збережено');
     });
 
-    // Director login
     document.getElementById('director-login-form').addEventListener('submit', e => {
       e.preventDefault();
-      if (document.getElementById('director-pass-input').value.trim() === (state.directorPassword || '7777')) {
-        directorUnlocked = true; document.getElementById('director-login-err').classList.add('hidden'); renderDirectorGate();
-      } else { document.getElementById('director-login-err').classList.remove('hidden'); }
+      if (document.getElementById('director-pass-input').value.trim() === (state.directorPassword || '7777')) { directorUnlocked = true; document.getElementById('director-login-err').classList.add('hidden'); renderDirectorGate(); }
+      else { document.getElementById('director-login-err').classList.remove('hidden'); }
     });
     document.getElementById('btn-director-logout').addEventListener('click', () => { directorUnlocked = false; renderDirectorGate(); });
 
     document.getElementById('confirm-cancel').addEventListener('click', () => { deleteTargetId=null; document.getElementById('modal-confirm').classList.add('hidden'); });
-    document.getElementById('confirm-ok').addEventListener('click', () => {
-      if (deleteTargetId) { state.bookings = state.bookings.filter(x=>x.id!==deleteTargetId); saveState(); renderAdmin(); }
-      deleteTargetId=null; document.getElementById('modal-confirm').classList.add('hidden');
-    });
+    document.getElementById('confirm-ok').addEventListener('click', () => { if (deleteTargetId) { state.bookings = state.bookings.filter(x=>x.id!==deleteTargetId); saveState(); renderAdmin(); } deleteTargetId=null; document.getElementById('modal-confirm').classList.add('hidden'); });
 
     switchRole('client'); document.getElementById('preview-role-bar').style.display='none';
     updateUnreadBadge();
@@ -1443,10 +1379,12 @@
         categories: state.categories,
         settings: state.settings,
         clientBooks: state.clientBooks,
-        masters: state.masters,
+        staff: state.staff,
         news: state.news,
         blockedSlots: state.blockedSlots,
         directorReports: state.directorReports,
+        tireStorage: state.tireStorage,
+        inventory: state.inventory,
         adminPassword: state.adminPassword,
         directorPassword: state.directorPassword
       })
@@ -1460,10 +1398,12 @@
       if (db.categories) state.categories = db.categories;
       if (db.settings) state.settings = db.settings;
       if (db.clientBooks) state.clientBooks = db.clientBooks;
-      if (Array.isArray(db.masters)) state.masters = db.masters;
+      if (Array.isArray(db.staff)) state.staff = db.staff;
       if (Array.isArray(db.news)) state.news = db.news;
       if (Array.isArray(db.blockedSlots)) state.blockedSlots = db.blockedSlots;
       if (Array.isArray(db.directorReports)) state.directorReports = db.directorReports;
+      if (Array.isArray(db.tireStorage)) state.tireStorage = db.tireStorage;
+      if (Array.isArray(db.inventory)) state.inventory = db.inventory;
       if (db.adminPassword) state.adminPassword = db.adminPassword;
       if (db.directorPassword) state.directorPassword = db.directorPassword;
       if (Array.isArray(db.bookings) && db.bookings.length) state.bookings = db.bookings;
@@ -1482,10 +1422,12 @@
         if (db.categories) state.categories = db.categories;
         if (db.settings) state.settings = db.settings;
         if (db.clientBooks) state.clientBooks = db.clientBooks;
-        if (Array.isArray(db.masters)) state.masters = db.masters;
+        if (Array.isArray(db.staff)) state.staff = db.staff;
         if (Array.isArray(db.news)) state.news = db.news;
         if (Array.isArray(db.blockedSlots)) state.blockedSlots = db.blockedSlots;
         if (Array.isArray(db.directorReports)) state.directorReports = db.directorReports;
+        if (Array.isArray(db.tireStorage)) state.tireStorage = db.tireStorage;
+        if (Array.isArray(db.inventory)) state.inventory = db.inventory;
         if (db.adminPassword) state.adminPassword = db.adminPassword;
         if (db.directorPassword) state.directorPassword = db.directorPassword;
         if (Array.isArray(db.bookings)) state.bookings = db.bookings;
