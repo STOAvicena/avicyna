@@ -1,0 +1,9 @@
+{
+  "name": "Адмін — СТО Авіцина",
+  "short_name": "Адмін Авіцина",
+  "start_url": "/admin",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": []
+}
