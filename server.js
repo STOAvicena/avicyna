@@ -8,7 +8,7 @@ const sseClients = new Set();
 
 function readDB() {
   try { return JSON.parse(fs.readFileSync(DB_FILE, 'utf8')); }
-  catch { return { bookings: [], categories: null }; }
+  catch { return { bookings: [], categories: null, settings: null, clientBooks: {} }; }
 }
 
 function writeDB(data) {
@@ -33,8 +33,10 @@ const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
   if (req.method === 'GET' && url === '/') return serveFile(res, 'client.html', 'text/html; charset=utf-8');
   if (req.method === 'GET' && url === '/admin') return serveFile(res, 'admin.html', 'text/html; charset=utf-8');
+  if (req.method === 'GET' && url === '/master') return serveFile(res, 'master.html', 'text/html; charset=utf-8');
   if (req.method === 'GET' && url === '/manifest-client.json') return serveFile(res, 'manifest-client.json', 'application/json');
   if (req.method === 'GET' && url === '/manifest-admin.json') return serveFile(res, 'manifest-admin.json', 'application/json');
+  if (req.method === 'GET' && url === '/manifest-master.json') return serveFile(res, 'manifest-master.json', 'application/json');
   if (req.method === 'GET' && url === '/sw.js') return serveFile(res, 'sw.js', 'application/javascript');
   if (req.method === 'GET' && url === '/icon-client-192.png') return serveFile(res, 'icon-client-192.png', 'image/png');
   if (req.method === 'GET' && url === '/icon-client-512.png') return serveFile(res, 'icon-client-512.png', 'image/png');
@@ -58,51 +60,30 @@ const server = http.createServer((req, res) => {
   req.on('data', c => (body += c));
   req.on('end', () => {
     try {
+      if (req.method === 'PUT' && url === '/api/state') {
+        const next = JSON.parse(body);
+        writeDB(next);
+        broadcast('sync', next);
+        res.writeHead(200); return res.end('{"ok":true}');
+      }
       if (req.method === 'POST' && url === '/api/bookings') {
         const booking = JSON.parse(body);
         const db = readDB();
         const cap = booking.category === 'wash' ? 2 : 1;
-        const used = db.bookings.filter(b => b.category === booking.category && b.date === booking.date && b.time === booking.time && b.status !== 'cancelled').length;
+        const used = (db.bookings || []).filter(b => b.category === booking.category && b.date === booking.date && b.time === booking.time && b.status !== 'cancelled').length;
         if (used >= cap) {
           res.writeHead(409, { 'Content-Type': 'application/json; charset=utf-8' });
           return res.end(JSON.stringify({ error: 'Цей час уже зайнятий.' }));
         }
-        booking.id = 'b_' + Date.now();
-        booking.ticket = '#АВ-' + (101 + db.bookings.length);
-        booking.status = 'new';
-        db.bookings.unshift(booking);
+        booking.id = booking.id || ('b_' + Date.now());
+        booking.ticket = booking.ticket || ('#АВ-' + (101 + (db.bookings || []).length));
+        booking.status = booking.status || 'new';
+        db.bookings = [booking, ...(db.bookings || [])];
         writeDB(db);
         broadcast('new_booking', booking);
         broadcast('sync', db);
         res.writeHead(201, { 'Content-Type': 'application/json; charset=utf-8' });
         return res.end(JSON.stringify(booking));
-      }
-      if (req.method === 'PATCH' && url.startsWith('/api/bookings/')) {
-        const id = url.split('/').pop();
-        const patch = JSON.parse(body);
-        const db = readDB();
-        const item = db.bookings.find(x => x.id === id);
-        if (!item) { res.writeHead(404); return res.end(); }
-        Object.assign(item, patch);
-        writeDB(db);
-        broadcast('sync', db);
-        res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-        return res.end(JSON.stringify(item));
-      }
-      if (req.method === 'DELETE' && url.startsWith('/api/bookings/')) {
-        const id = url.split('/').pop();
-        const db = readDB();
-        db.bookings = db.bookings.filter(x => x.id !== id);
-        writeDB(db);
-        broadcast('sync', db);
-        res.writeHead(200); return res.end('{"ok":true}');
-      }
-      if (req.method === 'PUT' && url === '/api/categories') {
-        const db = readDB();
-        db.categories = JSON.parse(body);
-        writeDB(db);
-        broadcast('sync', db);
-        res.writeHead(200); return res.end('{"ok":true}');
       }
       res.writeHead(404); res.end('Not found');
     } catch {
