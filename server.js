@@ -7,11 +7,8 @@ const DB_FILE = path.join(__dirname, 'db.json');
 const sseClients = new Set();
 
 function readDB() {
-  try {
-    return JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
-  } catch {
-    return { bookings: [], categories: null };
-  }
+  try { return JSON.parse(fs.readFileSync(DB_FILE, 'utf8')); }
+  catch { return { bookings: [], categories: null }; }
 }
 
 function writeDB(data) {
@@ -23,18 +20,26 @@ function broadcast(event, data) {
   for (const res of sseClients) res.write(payload);
 }
 
-function serveFile(res, filePath, contentType) {
+function serveFile(res, filename, contentType) {
+  const inPublic = path.join(__dirname, 'public', filename);
+  const inRoot = path.join(__dirname, filename);
+  const target = fs.existsSync(inPublic) ? inPublic : inRoot;
+  if (!fs.existsSync(target)) { res.writeHead(404); return res.end('Not found'); }
   res.writeHead(200, { 'Content-Type': contentType });
-  fs.createReadStream(filePath).pipe(res);
+  fs.createReadStream(target).pipe(res);
 }
 
 const server = http.createServer((req, res) => {
   const url = req.url.split('?')[0];
-  if (req.method === 'GET' && url === '/') return serveFile(res, path.join(__dirname, 'public/client.html'), 'text/html; charset=utf-8');
-  if (req.method === 'GET' && url === '/admin') return serveFile(res, path.join(__dirname, 'public/admin.html'), 'text/html; charset=utf-8');
-  if (req.method === 'GET' && url === '/manifest-client.json') return serveFile(res, path.join(__dirname, 'public/manifest-client.json'), 'application/json');
-  if (req.method === 'GET' && url === '/manifest-admin.json') return serveFile(res, path.join(__dirname, 'public/manifest-admin.json'), 'application/json');
-  if (req.method === 'GET' && url === '/sw.js') return serveFile(res, path.join(__dirname, 'public/sw.js'), 'application/javascript');
+  if (req.method === 'GET' && url === '/') return serveFile(res, 'client.html', 'text/html; charset=utf-8');
+  if (req.method === 'GET' && url === '/admin') return serveFile(res, 'admin.html', 'text/html; charset=utf-8');
+  if (req.method === 'GET' && url === '/manifest-client.json') return serveFile(res, 'manifest-client.json', 'application/json');
+  if (req.method === 'GET' && url === '/manifest-admin.json') return serveFile(res, 'manifest-admin.json', 'application/json');
+  if (req.method === 'GET' && url === '/sw.js') return serveFile(res, 'sw.js', 'application/javascript');
+  if (req.method === 'GET' && url === '/icon-client-192.png') return serveFile(res, 'icon-client-192.png', 'image/png');
+  if (req.method === 'GET' && url === '/icon-client-512.png') return serveFile(res, 'icon-client-512.png', 'image/png');
+  if (req.method === 'GET' && url === '/icon-admin-192.png') return serveFile(res, 'icon-admin-192.png', 'image/png');
+  if (req.method === 'GET' && url === '/icon-admin-512.png') return serveFile(res, 'icon-admin-512.png', 'image/png');
 
   if (req.method === 'GET' && url === '/api/events') {
     res.writeHead(200, { 'Content-Type': 'text/event-stream', 'Cache-Control': 'no-cache', Connection: 'keep-alive' });
