@@ -1334,8 +1334,8 @@
           <div class="flex flex-wrap gap-1.5 pt-1">
             ${inv.status !== 'paid' ? `<button data-mark-inv-paid="${inv.id}" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">Підтвердити оплату</button>` : ''}
             <button data-copy-inv-link="${inv.ticket}" class="px-3 py-1 rounded-lg bg-slate-900 text-white font-bold">Копіювати посилання</button>
-            <button data-viber-fwd="${inv.id}" class="px-3 py-1 rounded-lg bg-[#7360f2] text-white font-bold">💬 У Viber (з текстом)</button>
-            <button data-viber-inv="${inv.id}" class="px-3 py-1 rounded-lg bg-[#7360f2]/15 text-[#5b47d6] border border-[#7360f2]/30 font-bold">Чат за номером</button>
+            <button data-viber-inv="${inv.id}" class="px-3 py-1 rounded-lg bg-[#7360f2] text-white font-bold">💬 У Viber (за номером)</button>
+            <button data-sms-inv="${inv.id}" class="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold">📩 SMS</button>
             <button data-del-inv="${inv.id}" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Видалити</button>
           </div>
         </div>`;
@@ -2047,27 +2047,26 @@
       const paid = e.target.closest('[data-mark-inv-paid]'), cpy = e.target.closest('[data-copy-inv-link]'), vb = e.target.closest('[data-viber-inv]'), del = e.target.closest('[data-del-inv]');
       if (paid) { const inv = state.invoices.find(x=>x.id===paid.dataset.markInvPaid); if(inv){ inv.status='paid'; saveState(); renderAdminInvoicesTab(); showToastMsg('Оплату підтверджено!'); } }
       if (cpy) { const url = `${window.location.origin}/?pay=${encodeURIComponent(cpy.dataset.copyInvLink)}`; if(navigator.clipboard) navigator.clipboard.writeText(url).catch(()=>{}); showToastMsg(`Посилання скопійовано (${cpy.dataset.copyInvLink})`); }
-      const vbf = e.target.closest('[data-viber-fwd]');
-      if (vbf || vb) {
-        const invId = vbf ? vbf.dataset.viberFwd : vb.dataset.viberInv;
+      const smsb = e.target.closest('[data-sms-inv]');
+      if (vb || smsb) {
+        const invId = vb ? vb.dataset.viberInv : smsb.dataset.smsInv;
         const inv = state.invoices.find(x=>x.id===invId);
         if (!inv) return;
+        const intl = formatIntlPhone(inv.clientPhone);
+        if (!intl) { showToastMsg('Не вказано номер телефону клієнта!'); return; }
         const s = state.settings || {};
         const cardLine = s.payCard ? `\nРеквізити: ${s.payCard}${s.payReceiver ? ' (' + s.payReceiver + ')' : ''}` : '';
         const payLink = `${window.location.origin}/?pay=${encodeURIComponent(inv.ticket)}`;
         const msg = `💳 Чек на оплату ${inv.ticket} від ${s.name || 'СТО Авіцина'}${inv.carModel ? `\nАвто: ${inv.carModel}` : ''}\nСума до сплати: ${inv.total} грн${cardLine}\nОплатити онлайн: ${payLink}`;
         if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(()=>{});
         const a = document.createElement('a');
-        if (vbf) {
-          a.href = `viber://forward?text=${encodeURIComponent(msg)}`;
-          document.body.appendChild(a); a.click(); a.remove();
-          showToastMsg('Відкрито Viber із готовим текстом та посиланням на оплату!');
-        } else {
-          const intl = formatIntlPhone(inv.clientPhone);
-          if (!intl) { showToastMsg('Не вказано номер телефону клієнта!'); return; }
+        if (vb) {
           a.href = `viber://chat?number=${encodeURIComponent(intl)}`;
           document.body.appendChild(a); a.click(); a.remove();
-          showToastMsg(`Текст скопійовано! У чаті Viber (${intl}) натисніть Ctrl+V (Вставити)`);
+          showToastMsg(`Чат Viber відкрито (${intl}) і текст скопійовано — натисніть Ctrl+V!`);
+        } else {
+          a.href = `sms:${intl}?body=${encodeURIComponent(msg)}`;
+          document.body.appendChild(a); a.click(); a.remove();
         }
       }
       if (del) { state.invoices = state.invoices.filter(x=>x.id!==del.dataset.delInv); saveState(); renderAdminInvoicesTab(); }
@@ -2173,6 +2172,23 @@
 })();
 </script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
+
+<script>
+(function(){
+  const origOpen = window.openOnlinePayModal;
+  if (origOpen) {
+    window.openOnlinePayModal = function(invId) {
+      origOpen(invId);
+      fetch('/api/pay/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ invoiceId: invId }) })
+        .then(r => r.json()).then(d => {
+          const ext = document.getElementById('op-ext-link');
+          if (d && d.url && ext) { ext.href = d.url; ext.classList.remove('hidden'); }
+        }).catch(()=>{});
+    };
+  }
+})();
+</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 </body>
 </html>
