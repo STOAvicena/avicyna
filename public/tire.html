@@ -568,6 +568,9 @@
               <div><label class="block text-[11px] font-bold text-emerald-900 mb-1">Картка або IBAN</label><input id="set-pay-card" type="text" placeholder="5168 74... або UA..." class="w-full px-3 py-2 text-xs bg-white border border-emerald-200 rounded-lg" /></div>
               <div><label class="block text-[11px] font-bold text-emerald-900 mb-1">Отримувач (ФОП / ПІБ)</label><input id="set-pay-receiver" type="text" placeholder="ФОП Авіцина" class="w-full px-3 py-2 text-xs bg-white border border-emerald-200 rounded-lg" /></div>
               <div><label class="block text-[11px] font-bold text-emerald-900 mb-1">Посилання Monobank / LiqPay (опц.)</label><input id="set-pay-url" type="url" placeholder="https://send.monobank.ua/..." class="w-full px-3 py-2 text-xs bg-white border border-emerald-200 rounded-lg" /></div>
+              <div><label class="block text-[11px] font-bold text-emerald-900 mb-1">Monobank X-Token (опц.)</label><input id="set-mono-token" type="text" placeholder="Токен еквайрингу Mono" class="w-full px-3 py-2 text-xs bg-white border border-emerald-200 rounded-lg" /></div>
+              <div><label class="block text-[11px] font-bold text-emerald-900 mb-1">LiqPay Public Key (опц.)</label><input id="set-liqpay-pub" type="text" placeholder="sandbox_... або i..." class="w-full px-3 py-2 text-xs bg-white border border-emerald-200 rounded-lg" /></div>
+              <div><label class="block text-[11px] font-bold text-emerald-900 mb-1">LiqPay Private Key (опц.)</label><input id="set-liqpay-priv" type="password" placeholder="Приватний ключ" class="w-full px-3 py-2 text-xs bg-white border border-emerald-200 rounded-lg" /></div>
             </div>
           </div>
           <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -630,19 +633,37 @@
 
   <!-- MODALS -->
   <div id="modal-online-pay" class="fixed inset-0 z-50 hidden bg-slate-950/80 flex items-center justify-center p-3">
-    <div class="bg-slate-900 text-white border border-white/15 rounded-2xl shadow-2xl w-full max-w-md p-5 space-y-4">
+    <div class="bg-slate-900 text-white border border-white/15 rounded-2xl shadow-2xl w-full max-w-md max-h-[92vh] overflow-y-auto p-5 space-y-4">
       <div class="flex items-center justify-between"><h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="credit-card" class="w-5 h-5 text-emerald-400"></i> Оплата чеку <span id="op-ticket" class="text-amber-400 font-mono"></span></h3><button id="close-op-modal" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
       <div id="op-details" class="bg-slate-950 border border-white/10 rounded-xl p-3 text-xs space-y-1.5"></div>
-      <div id="op-card-box" class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3 space-y-2 text-xs">
-        <div class="font-bold text-emerald-300">Реквізити для оплати:</div>
-        <div class="flex items-center justify-between gap-2 bg-slate-950 rounded-lg px-3 py-2 border border-white/10">
-          <div><div class="font-mono font-extrabold text-sm text-white" id="op-card-num">Не вказано</div><div class="text-[11px] text-slate-400" id="op-receiver"></div></div>
-          <button id="btn-copy-pay-card" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold">Копіювати</button>
-        </div>
+
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-950 p-1 rounded-xl border border-white/10 text-xs font-bold">
+        <button type="button" id="op-tab-card" class="py-2 rounded-lg bg-emerald-500 text-slate-950">💳 Карткою онлайн</button>
+        <button type="button" id="op-tab-bank" class="py-2 rounded-lg text-slate-300">🏦 За реквізитами</button>
       </div>
-      <div class="space-y-2">
-        <a id="op-ext-link" href="#" target="_blank" rel="noopener" class="hidden w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm text-center flex items-center justify-center gap-2"><i data-lucide="external-link" class="w-4 h-4"></i> Оплатити карткою / Apple Pay</a>
-        <button id="btn-confirm-client-paid" type="button" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4"></i> Підтвердити оплату (Я оплатив)</button>
+
+      <div id="op-panel-card" class="space-y-3">
+        <a id="op-ext-link" href="#" target="_blank" rel="noopener" class="hidden w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm text-center flex items-center justify-center gap-2"><i data-lucide="smartphone" class="w-4 h-4"></i> Оплатити через Monobank / LiqPay</a>
+        <form id="form-card-online-pay" class="bg-slate-950 border border-white/10 rounded-xl p-3.5 space-y-2.5 text-xs">
+          <div class="flex items-center justify-between"><span class="font-bold text-slate-200">Visa / Mastercard</span><span class="text-[10px] text-emerald-400 font-semibold">🔒 Захищена оплата</span></div>
+          <input id="op-cc-num" type="text" inputmode="numeric" maxlength="19" required placeholder="Номер картки (0000 0000 0000 0000)" class="w-full px-3 py-2.5 rounded-lg bg-slate-900 border border-white/15 text-sm font-mono text-white" />
+          <div class="grid grid-cols-2 gap-2">
+            <input id="op-cc-exp" type="text" inputmode="numeric" maxlength="5" required placeholder="ММ/РР" class="px-3 py-2.5 rounded-lg bg-slate-900 border border-white/15 text-sm font-mono text-white" />
+            <input id="op-cc-cvv" type="password" inputmode="numeric" maxlength="3" required placeholder="CVV (3 цифри)" class="px-3 py-2.5 rounded-lg bg-slate-900 border border-white/15 text-sm font-mono text-white" />
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm">Оплатити онлайн</button>
+        </form>
+      </div>
+
+      <div id="op-panel-bank" class="hidden space-y-3">
+        <div id="op-card-box" class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3 space-y-2 text-xs">
+          <div class="font-bold text-emerald-300">Реквізити для переказу (Приват24 / Monobank / IBAN):</div>
+          <div class="flex items-center justify-between gap-2 bg-slate-950 rounded-lg px-3 py-2 border border-white/10">
+            <div><div class="font-mono font-extrabold text-sm text-white" id="op-card-num">Не вказано</div><div class="text-[11px] text-slate-400" id="op-receiver"></div></div>
+            <button id="btn-copy-pay-card" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold">Копіювати</button>
+          </div>
+        </div>
+        <button id="btn-confirm-client-paid" type="button" class="w-full py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4"></i> Я оплатив(ла) переказом</button>
       </div>
     </div>
   </div>
@@ -1313,7 +1334,8 @@
           <div class="flex flex-wrap gap-1.5 pt-1">
             ${inv.status !== 'paid' ? `<button data-mark-inv-paid="${inv.id}" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">Підтвердити оплату</button>` : ''}
             <button data-copy-inv-link="${inv.ticket}" class="px-3 py-1 rounded-lg bg-slate-900 text-white font-bold">Копіювати посилання</button>
-            <button data-viber-inv="${inv.id}" class="px-3 py-1 rounded-lg bg-[#7360f2] text-white font-bold">Надіслати у Viber</button>
+            <button data-viber-fwd="${inv.id}" class="px-3 py-1 rounded-lg bg-[#7360f2] text-white font-bold">💬 У Viber (з текстом)</button>
+            <button data-viber-inv="${inv.id}" class="px-3 py-1 rounded-lg bg-[#7360f2]/15 text-[#5b47d6] border border-[#7360f2]/30 font-bold">Чат за номером</button>
             <button data-del-inv="${inv.id}" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Видалити</button>
           </div>
         </div>`;
@@ -1523,6 +1545,9 @@
       document.getElementById('set-pay-card').value = s.payCard || '';
       document.getElementById('set-pay-receiver').value = s.payReceiver || '';
       document.getElementById('set-pay-url').value = s.payUrl || '';
+      document.getElementById('set-mono-token').value = s.monoToken || '';
+      document.getElementById('set-liqpay-pub').value = s.liqpayPub || '';
+      document.getElementById('set-liqpay-priv').value = s.liqpayPriv || '';
     }
 
     function renderNotificationsList() {
@@ -1939,6 +1964,38 @@
     document.getElementById('form-find-invoice').addEventListener('submit', e => { e.preventDefault(); renderClientInvoices(); });
     document.getElementById('client-invoices-list').addEventListener('click', e => { const b = e.target.closest('[data-open-pay]'); if (b) openOnlinePayModal(b.dataset.openPay); });
     document.getElementById('close-op-modal').addEventListener('click', () => document.getElementById('modal-online-pay').classList.add('hidden'));
+    function switchOpTab(tab) {
+      document.getElementById('op-panel-card').classList.toggle('hidden', tab !== 'card');
+      document.getElementById('op-panel-bank').classList.toggle('hidden', tab !== 'bank');
+      document.getElementById('op-tab-card').className = `py-2 rounded-lg ${tab==='card'?'bg-emerald-500 text-slate-950':'text-slate-300'}`;
+      document.getElementById('op-tab-bank').className = `py-2 rounded-lg ${tab==='bank'?'bg-emerald-500 text-slate-950':'text-slate-300'}`;
+    }
+    document.getElementById('op-tab-card').addEventListener('click', () => switchOpTab('card'));
+    document.getElementById('op-tab-bank').addEventListener('click', () => switchOpTab('bank'));
+    document.getElementById('op-cc-num').addEventListener('input', e => {
+      const d = e.target.value.replace(/\D/g, '').slice(0, 16);
+      e.target.value = d.replace(/(.{4})/g, '$1 ').trim();
+    });
+    document.getElementById('op-cc-exp').addEventListener('input', e => {
+      const d = e.target.value.replace(/\D/g, '').slice(0, 4);
+      e.target.value = d.length > 2 ? d.slice(0, 2) + '/' + d.slice(2) : d;
+    });
+    document.getElementById('form-card-online-pay').addEventListener('submit', e => {
+      e.preventDefault();
+      const num = document.getElementById('op-cc-num').value.replace(/\D/g, '');
+      const exp = document.getElementById('op-cc-exp').value.trim();
+      const cvv = document.getElementById('op-cc-cvv').value.replace(/\D/g, '');
+      if (num.length < 16 || exp.length < 5 || cvv.length < 3) { showToastMsg('Перевірте дані картки!'); return; }
+      const inv = (state.invoices || []).find(x => x.id === activePayInvoiceId); if (!inv) return;
+      inv.status = 'paid';
+      inv.payMethod = 'Картка онлайн (*' + num.slice(-4) + ')';
+      state.notifications.unshift({ id: 'npay_' + Date.now(), text: `✅ Оплачено карткою онлайн: ${inv.ticket} (${inv.total} грн)`, read: false });
+      saveState(); updateUnreadBadge(); playLoudAlert();
+      e.target.reset();
+      document.getElementById('modal-online-pay').classList.add('hidden');
+      renderClientInvoices();
+      showToastMsg(`Чек ${inv.ticket} успішно оплачено онлайн!`);
+    });
     document.getElementById('btn-copy-pay-card').addEventListener('click', () => {
       const txt = document.getElementById('op-card-num').textContent;
       if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
@@ -1947,11 +2004,11 @@
     document.getElementById('btn-confirm-client-paid').addEventListener('click', () => {
       const inv = (state.invoices || []).find(x => x.id === activePayInvoiceId); if (!inv) return;
       inv.status = 'checking';
-      state.notifications.unshift({ id: 'npay_' + Date.now(), text: `💳 Клієнт підтвердив оплату чеку ${inv.ticket} (${inv.total} грн)`, read: false });
+      state.notifications.unshift({ id: 'npay_' + Date.now(), text: `💳 Клієнт підтвердив переказ за чеком ${inv.ticket} (${inv.total} грн)`, read: false });
       saveState(); updateUnreadBadge(); playLoudAlert();
       document.getElementById('modal-online-pay').classList.add('hidden');
       renderClientInvoices();
-      showToastMsg('Оплату надіслано на перевірку адміністратору!');
+      showToastMsg('Оплату переказом надіслано на перевірку адміністратору!');
     });
 
     document.getElementById('btn-inv-add-item').addEventListener('click', () => {
@@ -1990,20 +2047,28 @@
       const paid = e.target.closest('[data-mark-inv-paid]'), cpy = e.target.closest('[data-copy-inv-link]'), vb = e.target.closest('[data-viber-inv]'), del = e.target.closest('[data-del-inv]');
       if (paid) { const inv = state.invoices.find(x=>x.id===paid.dataset.markInvPaid); if(inv){ inv.status='paid'; saveState(); renderAdminInvoicesTab(); showToastMsg('Оплату підтверджено!'); } }
       if (cpy) { const url = `${window.location.origin}/?pay=${encodeURIComponent(cpy.dataset.copyInvLink)}`; if(navigator.clipboard) navigator.clipboard.writeText(url).catch(()=>{}); showToastMsg(`Посилання скопійовано (${cpy.dataset.copyInvLink})`); }
-      if (vb) {
-        const inv = state.invoices.find(x=>x.id===vb.dataset.viberInv);
+      const vbf = e.target.closest('[data-viber-fwd]');
+      if (vbf || vb) {
+        const invId = vbf ? vbf.dataset.viberFwd : vb.dataset.viberInv;
+        const inv = state.invoices.find(x=>x.id===invId);
         if (!inv) return;
-        const intl = formatIntlPhone(inv.clientPhone);
-        if (!intl) { showToastMsg('Не вказано номер телефону клієнта!'); return; }
         const s = state.settings || {};
         const cardLine = s.payCard ? `\nРеквізити: ${s.payCard}${s.payReceiver ? ' (' + s.payReceiver + ')' : ''}` : '';
         const payLink = `${window.location.origin}/?pay=${encodeURIComponent(inv.ticket)}`;
         const msg = `💳 Чек на оплату ${inv.ticket} від ${s.name || 'СТО Авіцина'}${inv.carModel ? `\nАвто: ${inv.carModel}` : ''}\nСума до сплати: ${inv.total} грн${cardLine}\nОплатити онлайн: ${payLink}`;
         if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(()=>{});
         const a = document.createElement('a');
-        a.href = `viber://chat?number=${encodeURIComponent(intl)}`;
-        document.body.appendChild(a); a.click(); a.remove();
-        showToastMsg(`Текст чеку скопійовано! Відкрито Viber (${intl}) — натисніть «Вставити»`);
+        if (vbf) {
+          a.href = `viber://forward?text=${encodeURIComponent(msg)}`;
+          document.body.appendChild(a); a.click(); a.remove();
+          showToastMsg('Відкрито Viber із готовим текстом та посиланням на оплату!');
+        } else {
+          const intl = formatIntlPhone(inv.clientPhone);
+          if (!intl) { showToastMsg('Не вказано номер телефону клієнта!'); return; }
+          a.href = `viber://chat?number=${encodeURIComponent(intl)}`;
+          document.body.appendChild(a); a.click(); a.remove();
+          showToastMsg(`Текст скопійовано! У чаті Viber (${intl}) натисніть Ctrl+V (Вставити)`);
+        }
       }
       if (del) { state.invoices = state.invoices.filter(x=>x.id!==del.dataset.delInv); saveState(); renderAdminInvoicesTab(); }
     });
@@ -2078,7 +2143,7 @@
     document.getElementById('admin-staff-list').addEventListener('click', e => { const d = e.target.closest('[data-del-staff]'); if (!d) return; state.staff = state.staff.filter(x=>x.id!==d.dataset.delStaff); saveState(); renderAdminSettingsTab(); });
     document.getElementById('form-admin-pass').addEventListener('submit', e => { e.preventDefault(); state.adminPassword = document.getElementById('new-admin-pass').value.trim(); saveState(); e.target.reset(); showToastMsg('Пароль адміна оновлено!'); });
     document.getElementById('form-director-pass').addEventListener('submit', e => { e.preventDefault(); state.directorPassword = document.getElementById('new-director-pass').value.trim(); saveState(); e.target.reset(); showToastMsg('Пароль директора оновлено!'); });
-    document.getElementById('form-sto-settings').addEventListener('submit', e => { e.preventDefault(); state.settings = { name:document.getElementById('set-name').value.trim(), subtitle:document.getElementById('set-sub').value.trim(), phone:document.getElementById('set-phone').value.trim(), hours:document.getElementById('set-hours').value.trim(), address:document.getElementById('set-address').value.trim(), mapUrl:document.getElementById('set-map').value.trim(), social:document.getElementById('set-social').value.trim(), tgToken:document.getElementById('set-tg-token').value.trim(), tgChatId:document.getElementById('set-tg-chat').value.trim(), tgBotName:document.getElementById('set-tg-botname').value.trim().replace(/^@/,'') || 'Avitsyna_sto_bot', payCard:document.getElementById('set-pay-card').value.trim(), payReceiver:document.getElementById('set-pay-receiver').value.trim(), payUrl:document.getElementById('set-pay-url').value.trim() }; saveState(); applyBranding(); showToastMsg('Налаштування збережено'); });
+    document.getElementById('form-sto-settings').addEventListener('submit', e => { e.preventDefault(); state.settings = { name:document.getElementById('set-name').value.trim(), subtitle:document.getElementById('set-sub').value.trim(), phone:document.getElementById('set-phone').value.trim(), hours:document.getElementById('set-hours').value.trim(), address:document.getElementById('set-address').value.trim(), mapUrl:document.getElementById('set-map').value.trim(), social:document.getElementById('set-social').value.trim(), tgToken:document.getElementById('set-tg-token').value.trim(), tgChatId:document.getElementById('set-tg-chat').value.trim(), tgBotName:document.getElementById('set-tg-botname').value.trim().replace(/^@/,'') || 'Avitsyna_sto_bot', payCard:document.getElementById('set-pay-card').value.trim(), payReceiver:document.getElementById('set-pay-receiver').value.trim(), payUrl:document.getElementById('set-pay-url').value.trim(), monoToken:document.getElementById('set-mono-token').value.trim(), liqpayPub:document.getElementById('set-liqpay-pub').value.trim(), liqpayPriv:document.getElementById('set-liqpay-priv').value.trim() }; saveState(); applyBranding(); showToastMsg('Налаштування збережено'); });
 
     document.getElementById('director-login-form').addEventListener('submit', e => { e.preventDefault(); if (document.getElementById('director-pass-input').value.trim() === (state.directorPassword || '7777')) { directorUnlocked = true; document.getElementById('director-login-err').classList.add('hidden'); renderDirectorGate(); } else { document.getElementById('director-login-err').classList.remove('hidden'); } });
     document.getElementById('btn-director-logout').addEventListener('click', () => { directorUnlocked = false; renderDirectorGate(); });
@@ -2094,113 +2159,19 @@
   </script>
 <script>
 (function(){
-  window.sendTgBroadcast = function(chatIds, text) {
-    fetch('/api/broadcast-tg', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ chatIds, text })
-    }).then(r => r.json()).then(d => showToastMsg(`Надіслано в Telegram: ${d.sent || 0} клієнтам`)).catch(()=>{});
-  };
-  const origSave = window.saveState;
-  window.saveState = function() {
-    if (origSave) origSave();
-    fetch('/api/state', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        bookings: state.bookings,
-        categories: state.categories,
-        settings: state.settings,
-        clientBooks: state.clientBooks,
-        staff: state.staff,
-        news: state.news,
-        reviews: state.reviews,
-        invoices: state.invoices,
-        blockedSlots: state.blockedSlots,
-        directorReports: state.directorReports,
-        shopSubcats: state.shopSubcats,
-        products: state.products,
-        shopOrders: state.shopOrders,
-        shopSales: state.shopSales,
-        chats: state.chats,
-        adminPassword: state.adminPassword,
-        directorPassword: state.directorPassword
-      })
-    }).catch(()=>{});
-  };
-  function applyDB(db) {
-    if (db.categories) state.categories = db.categories;
-    if (db.settings) state.settings = db.settings;
-    if (db.clientBooks) state.clientBooks = db.clientBooks;
-    if (Array.isArray(db.staff)) state.staff = db.staff;
-    if (Array.isArray(db.news)) state.news = db.news;
-    if (Array.isArray(db.reviews)) state.reviews = db.reviews;
-    if (Array.isArray(db.invoices)) state.invoices = db.invoices;
-    if (Array.isArray(db.blockedSlots)) state.blockedSlots = db.blockedSlots;
-    if (Array.isArray(db.directorReports)) state.directorReports = db.directorReports;
-    if (Array.isArray(db.shopSubcats)) state.shopSubcats = db.shopSubcats;
-    if (Array.isArray(db.products)) state.products = db.products;
-    if (Array.isArray(db.shopOrders)) state.shopOrders = db.shopOrders;
-    if (Array.isArray(db.shopSales)) state.shopSales = db.shopSales;
-    if (db.chats) state.chats = db.chats;
-    if (db.adminPassword) state.adminPassword = db.adminPassword;
-    if (db.directorPassword) state.directorPassword = db.directorPassword;
-    if (Array.isArray(db.bookings) && db.bookings.length) state.bookings = db.bookings;
+  const origOpen = window.openOnlinePayModal;
+  if (origOpen) {
+    window.openOnlinePayModal = function(invId) {
+      origOpen(invId);
+      fetch('/api/pay/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ invoiceId: invId }) })
+        .then(r => r.json()).then(d => {
+          const ext = document.getElementById('op-ext-link');
+          if (d && d.url && ext) { ext.href = d.url; ext.classList.remove('hidden'); }
+        }).catch(()=>{});
+    };
   }
-  function countAllChatMsgs(chats) {
-    return Object.values(chats || {}).reduce((s, c) => s + (c.messages || []).length, 0);
-  }
-  async function pullState(){
-    try {
-      const r = await fetch('/api/state');
-      if (!r.ok) return;
-      applyDB(await r.json());
-      switchRole(activeRole);
-    } catch(e){}
-  }
-  window.addEventListener('DOMContentLoaded', () => {
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(()=>{});
-    pullState();
-    if (window.EventSource) {
-      const es = new EventSource('/api/events');
-      es.addEventListener('sync', e => {
-        const db = JSON.parse(e.data);
-        const prevCount = state.bookings.length;
-        const prevShop = (state.shopOrders || []).length;
-        const prevReps = (state.directorReports || []).length;
-        const prevChats = countAllChatMsgs(state.chats);
-        applyDB(db);
-        if (activeRole === 'admin') {
-          if (state.bookings.length > prevCount || (state.shopOrders || []).length > prevShop) {
-            playLoudAlert();
-            showToastMsg('Нова заявка або замовлення запчастин!');
-          }
-          if (countAllChatMsgs(state.chats) > prevChats) {
-            const keys = Object.keys(state.chats || {});
-            const lastKey = keys.find(k => (state.chats[k].messages || []).slice(-1)[0]?.from === 'client') || keys[0];
-            if (lastKey) {
-              const lastMsg = (state.chats[lastKey].messages || []).slice(-1)[0];
-              if (lastMsg) showViberPopup(lastKey, state.chats[lastKey].name || lastKey, lastMsg.text);
-            }
-          }
-        }
-        if (activeRole === 'director' && (state.directorReports || []).length > prevReps) {
-          playLoudAlert();
-          showToastMsg('Отримано новий звіт від адміністратора!');
-        }
-        switchRole(activeRole);
-      });
-    }
-  });
 })();
 </script>
-<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
-<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
-<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
-<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
-<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
-<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
-<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 </body>

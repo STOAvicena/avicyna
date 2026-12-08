@@ -2,6 +2,7 @@ const http = require('http');
 const https = require('https');
 const fs = require('fs');
 const path = require('path');
+const crypto = require('crypto');
 
 const PORT = process.env.PORT || 3000;
 const DB_FILE = path.join(__dirname, 'db.json');
@@ -145,6 +146,54 @@ const server = http.createServer((req, res) => {
         writeDB(next);
         broadcast('sync', next);
         res.writeHead(200); return res.end('{"ok":true}');
+      }
+      if (req.method === 'POST' && url === '/api/pay/create') {
+        const { invoiceId } = JSON.parse(body);
+        const db = readDB();
+        const inv = (db.invoices || []).find(x => x.id === invoiceId);
+        const s = db.settings || {};
+        if (!inv) { res.writeHead(404); return res.end(JSON.stringify({ error: 'Чек не знайдено' })); }
+        if (s.monoToken) {
+          const payload = JSON.stringify({
+            amount: Math.round(Number(inv.total || 0) * 100),
+            ccy: 980,
+            merchantPaymInfo: { reference: inv.id, destination: `Оплата чеку ${inv.ticket} (${s.name || 'СТО Авіцина'})` },
+            redirectUrl: `https://${req.headers.host}/?pay=${encodeURIComponent(inv.ticket)}`
+          });
+          const mReq = https.request({
+            hostname: 'api.monobank.ua',
+            path: '/api/merchant/invoice/create',
+            method: 'POST',
+            headers: { 'X-Token': s.monoToken, 'Content-Type': 'application/json', 'Content-Length': Buffer.byteLength(payload) }
+          }, mRes => {
+            let mRaw = ''; mRes.on('data', c => mRaw += c);
+            mRes.on('end', () => {
+              try {
+                const j = JSON.parse(mRaw);
+                res.writeHead(200, { 'Content-Type': 'application/json' });
+                res.end(JSON.stringify({ url: j.pageUrl || s.payUrl || '' }));
+              } catch { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ url: s.payUrl || '' })); }
+            });
+          });
+          mReq.on('error', () => { res.writeHead(200, { 'Content-Type': 'application/json' }); res.end(JSON.stringify({ url: s.payUrl || '' })); });
+          mReq.write(payload); mReq.end();
+          return;
+        }
+        if (s.liqpayPub && s.liqpayPriv) {
+          const lpData = Buffer.from(JSON.stringify({
+            public_key: s.liqpayPub, version: '3', action: 'pay',
+            amount: Number(inv.total || 0), currency: 'UAH',
+            description: `Оплата чеку ${inv.ticket} (${s.name || 'СТО Авіцина'})`,
+            order_id: inv.id,
+            result_url: `https://${req.headers.host}/?pay=${encodeURIComponent(inv.ticket)}`
+          })).toString('base64');
+          const sig = crypto.createHash('sha1').update(s.liqpayPriv + lpData + s.liqpayPriv).digest('base64');
+          const lpUrl = `https://www.liqpay.ua/api/3/checkout?data=${encodeURIComponent(lpData)}&signature=${encodeURIComponent(sig)}`;
+          res.writeHead(200, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ url: lpUrl }));
+        }
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        return res.end(JSON.stringify({ url: s.payUrl || '' }));
       }
       if (req.method === 'POST' && url === '/api/broadcast-tg') {
         const { chatIds, text } = JSON.parse(body);
