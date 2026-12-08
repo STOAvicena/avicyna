@@ -68,7 +68,6 @@
         </div>
         <nav class="flex items-center gap-0.5 sm:gap-1 bg-slate-900 p-1 rounded-xl border border-white/10 shrink-0 overflow-x-auto">
           <button data-ctab="book" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i><span>Запис</span></button>
-          <button data-ctab="shop" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i><span>Магазин</span></button>
           <button data-ctab="cabinet" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="user-check" class="w-3.5 h-3.5"></i><span>Кабінет</span></button>
           <button data-ctab="pay" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="credit-card" class="w-3.5 h-3.5"></i><span>Оплата</span></button>
           <button data-ctab="reviews" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="star" class="w-3.5 h-3.5"></i><span>Відгуки</span></button>
@@ -91,7 +90,7 @@
           <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight drop-shadow-sm">
             <span id="hero-sto-name">СТО Авіцина</span> — турбота про авто <span class="text-amber-400">в будь-яку погоду</span>
           </h1>
-          <p class="text-slate-200 text-xs sm:text-sm max-w-xl">Шиномонтаж, мийка (2 пости), СТО та магазин олив (на розлив і в каністрах) й запчастин.</p>
+          <p class="text-slate-200 text-xs sm:text-sm max-w-xl">Шиномонтаж, мийка (2 пости) та повний спектр послуг СТО.</p>
           <div class="pt-1 flex flex-wrap gap-2.5">
             <a id="btn-download-apk" href="/STO_Avicina.apk" download="STO_Avicina.apk" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg transition">
               <i data-lucide="smartphone" class="w-4 h-4"></i>
@@ -172,39 +171,6 @@
             </div>
           </div>
         </div>
-      </div>
-    </section>
-
-    <!-- CLIENT TAB 2: SHOP -->
-    <section id="ctab-shop" class="hidden flex-1 max-w-4xl w-full mx-auto px-3 sm:px-5 py-6 pb-24 space-y-6">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <h2 class="text-xl font-extrabold text-white">Магазин автозапчастин та олив</h2>
-          <p class="text-xs text-slate-400">Олива на розлив (від 0.5 л), каністри, фільтри, деталі та підбір по VIN</p>
-        </div>
-        <button id="btn-open-custom-part" class="px-4 py-2.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs flex items-center gap-1.5 self-start">
-          <i data-lucide="search" class="w-4 h-4"></i> Замовити потрібну запчастину (по VIN)
-        </button>
-      </div>
-
-      <div class="flex flex-col sm:flex-row gap-3">
-        <input id="shop-search" type="text" placeholder="Пошук товару або опису..." class="flex-1 px-4 py-2.5 rounded-xl bg-slate-900 border border-white/10 text-sm text-white" />
-        <div id="shop-cat-filters" class="flex gap-1.5 overflow-x-auto pb-1"></div>
-      </div>
-
-      <div id="shop-products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
-
-      <div id="shop-cart-box" class="hidden bg-slate-900 border border-amber-500/40 rounded-2xl p-5 space-y-4">
-        <div class="flex items-center justify-between border-b border-white/10 pb-3">
-          <h3 class="font-bold text-base text-white flex items-center gap-2"><i data-lucide="shopping-cart" class="w-4 h-4 text-amber-400"></i> Ваше замовлення</h3>
-          <span id="shop-cart-total" class="text-lg font-extrabold text-amber-400">0 грн</span>
-        </div>
-        <div id="shop-cart-items" class="space-y-2 text-xs"></div>
-        <form id="form-shop-checkout" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-2">
-          <input id="sc-name" type="text" required placeholder="Ваше ім'я *" class="px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-sm text-white" />
-          <input id="sc-phone" type="tel" required placeholder="Телефон *" class="px-3 py-2 rounded-xl bg-slate-950 border border-white/10 text-sm text-white" />
-          <button type="submit" class="py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm">Оформити замовлення</button>
-        </form>
       </div>
     </section>
 
@@ -342,8 +308,9 @@
     <div id="admin-workspace" class="hidden max-w-5xl mx-auto px-3 sm:px-5 py-5 space-y-5">
       <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <div><h1 class="text-lg sm:text-xl font-extrabold text-slate-900">Адмін · <span class="sto-name-span">СТО Авіцина</span></h1><p class="text-xs text-slate-500">Записи, каса магазину (літри/шт), Viber-чат, клієнти та звіти</p></div>
+          <div><h1 class="text-lg sm:text-xl font-extrabold text-slate-900">Адмін · <span class="sto-name-span">СТО Авіцина</span></h1><p class="text-xs text-slate-500">Записи, чеки/оплата, чат з клієнтами, персонал та звіти</p></div>
           <div class="flex flex-wrap items-center gap-2">
+            <button id="btn-admin-quick-chat" class="px-3 py-2 rounded-xl bg-[#7360f2] hover:bg-[#5f4de0] text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="message-circle" class="w-4 h-4"></i> Чат</button>
             <button id="btn-admin-add-offline" class="px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold flex items-center gap-1"><i data-lucide="plus" class="w-4 h-4"></i> Офлайн-запис</button>
             <button id="btn-send-director-report" class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="file-bar-chart" class="w-4 h-4"></i> Звіт директору</button>
             <button id="btn-toggle-sound" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1"><i data-lucide="volume-2" class="w-4 h-4 text-amber-600"></i><span id="sound-label">Звук</span></button>
@@ -355,14 +322,14 @@
         <div class="flex gap-1.5 overflow-x-auto border-t border-slate-100 pt-3">
           <button data-admintab="bookings" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="clipboard-list" class="w-4 h-4"></i> Записи</button>
           <button data-admintab="invoices" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="credit-card" class="w-4 h-4"></i> Чеки / Оплата</button>
-          <button data-admintab="shop" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="shopping-bag" class="w-4 h-4"></i> Магазин / Продаж</button>
           <button data-admintab="chat" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="message-circle" class="w-4 h-4"></i> Чат</button>
           <button data-admintab="slots" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="calendar-off" class="w-4 h-4"></i> Закрити час</button>
           <button data-admintab="clients" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="users" class="w-4 h-4"></i> Клієнти / ТО</button>
           <button data-admintab="prices" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="tags" class="w-4 h-4"></i> Послуги й ціни</button>
           <button data-admintab="news" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="megaphone" class="w-4 h-4"></i> Акції</button>
         <button data-admintab="reviews" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="star" class="w-4 h-4"></i> Відгуки</button>
-          <button data-admintab="settings" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="settings" class="w-4 h-4"></i> Персонал / Контакти</button>
+          <button data-admintab="staff" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="user-cog" class="w-4 h-4"></i> Персонал</button>
+          <button data-admintab="contacts" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4"></i> Контакти</button>
         </div>
       </div>
 
@@ -432,57 +399,6 @@
           <div id="admin-invoices-list" class="space-y-2.5"></div>
         </div>
       </div>
-
-      <!-- ADMIN TAB: SHOP SUBCATS + PRODUCTS + SELL (LITERS/PCS) -->
-      <div id="admintab-shop" class="hidden space-y-5">
-        <!-- Subcategories Editor -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
-          <h2 class="text-base font-bold text-slate-900">Підкаталоги магазину</h2>
-          <form id="form-add-subcat" class="flex gap-2">
-            <input id="new-subcat-name" type="text" required placeholder="Новий підкаталог (напр. Оливи на розлив)" class="flex-1 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
-            <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-bold text-xs">+ Додати підкаталог</button>
-          </form>
-          <div id="admin-subcats-list" class="flex flex-wrap gap-2"></div>
-        </div>
-
-        <!-- Shop Orders -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
-          <h2 class="text-base font-bold text-slate-900">Онлайн-замовлення запчастин та запити по VIN</h2>
-          <div id="admin-shop-orders" class="space-y-2.5"></div>
-        </div>
-
-        <!-- Add Product + Inventory + Quick Sell -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <h2 class="text-base font-bold text-slate-900">Товари, опис, залишки (шт / літри на розлив) та продаж</h2>
-            <span class="text-xs font-bold text-emerald-700" id="admin-shop-sales-total">Продано через касу: 0 грн</span>
-          </div>
-          <form id="form-add-product" class="grid grid-cols-1 sm:grid-cols-12 gap-2 bg-slate-50 p-3 rounded-xl border border-slate-200">
-            <input id="prod-name" type="text" required placeholder="Назва товару *" class="sm:col-span-4 px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg" />
-            <select id="prod-cat" class="sm:col-span-3 px-2.5 py-2 text-xs bg-white border border-slate-200 rounded-lg"></select>
-            <input id="prod-price" type="number" min="0" required placeholder="Ціна за 1 од/л *" class="sm:col-span-2 px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg" />
-            <input id="prod-qty" type="number" step="0.5" min="0" required placeholder="Залишок *" class="sm:col-span-1 px-2 py-2 text-xs bg-white border border-slate-200 rounded-lg" />
-            <select id="prod-unit" class="sm:col-span-2 px-2 py-2 text-xs bg-white border border-slate-200 rounded-lg"><option value="шт">шт</option><option value="л">л (на розлив)</option></select>
-            <input id="prod-desc" type="text" placeholder="Повний опис товару (в'язкість, допуски, авто, бренд...)" class="sm:col-span-10 px-3 py-2 text-xs bg-white border border-slate-200 rounded-lg" />
-            <button type="submit" class="sm:col-span-2 py-2 rounded-lg bg-slate-900 text-white font-bold text-xs">+ Додати товар</button>
-          </form>
-          <div class="flex flex-col sm:flex-row gap-2">
-            <div class="relative flex-1">
-              <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-              <input id="admin-shop-search" type="search" placeholder="Швидкий пошук товару (назва, опис, марка, в'язкість)..." class="w-full pl-9 pr-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl" />
-            </div>
-            <select id="admin-shop-cat-filter" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl font-semibold"><option value="Усі">Усі підкаталоги</option></select>
-          </div>
-          <div id="admin-products-list" class="divide-y divide-slate-100"></div>
-        </div>
-
-        <!-- Recent Cash Sales Log -->
-        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-2">
-          <h3 class="text-sm font-bold text-slate-900">Журнал продажів через касу</h3>
-          <div id="admin-shop-sales-log" class="space-y-1.5 text-xs"></div>
-        </div>
-      </div>
-
       <!-- ADMIN TAB: CHAT -->
       <div id="admintab-chat" class="hidden">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs grid grid-cols-1 md:grid-cols-12 gap-4">
@@ -550,7 +466,7 @@
         </div>
       </div>
 
-      <div id="admintab-settings" class="hidden space-y-5 max-w-3xl">
+      <div id="admintab-staff" class="hidden space-y-5 max-w-3xl">
         <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2"><h2 class="text-base font-bold text-slate-900">Персонал та % зарплати</h2><span id="admin-posts-summary" class="text-[11px] font-bold bg-sky-50 text-sky-900 border border-sky-200 px-2.5 py-1 rounded-lg"></span></div>
           <form id="form-add-staff" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
@@ -566,6 +482,9 @@
           <form id="form-admin-pass" class="space-y-2.5"><h3 class="text-sm font-bold text-slate-900">Пароль адміністратора</h3><input id="new-admin-pass" type="text" required placeholder="Новий пароль" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><button type="submit" class="w-full py-2 rounded-xl bg-rose-600 text-white font-bold text-xs">Змінити пароль</button></form>
           <form id="form-director-pass" class="space-y-2.5"><h3 class="text-sm font-bold text-slate-900">Пароль директора (/director)</h3><input id="new-director-pass" type="text" required placeholder="Новий пароль" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><button type="submit" class="w-full py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs">Змінити пароль</button></form>
         </div>
+        </div>
+
+      <div id="admintab-contacts" class="hidden space-y-5 max-w-3xl">
         <form id="form-sto-settings" class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
           <h2 class="text-base font-bold text-slate-900">Контакти СТО та Telegram-бот</h2>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -682,36 +601,6 @@
       </div>
     </div>
   </div>
-
-  <div id="modal-sell-product" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-3">
-    <div class="bg-white text-slate-900 rounded-2xl shadow-2xl w-full max-w-sm p-5 space-y-4">
-      <div class="flex items-center justify-between"><h3 class="font-bold text-base">Пробити продаж через касу</h3><button id="close-sell-modal" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
-      <div class="text-xs text-slate-600" id="sell-prod-info"></div>
-      <form id="form-sell-product" class="space-y-3 text-sm">
-        <input type="hidden" id="sell-prod-id" />
-        <div>
-          <label class="block text-xs font-semibold text-slate-600 mb-1">Кількість (<span id="sell-unit-lbl">шт</span>):</label>
-          <input id="sell-qty" type="number" step="0.5" min="0.5" value="1" required class="w-full px-3 py-2 border border-slate-200 rounded-xl font-bold" />
-        </div>
-        <div class="text-right font-extrabold text-base text-emerald-700">До сплати: <span id="sell-total-lbl">0 грн</span></div>
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-emerald-600 text-white font-bold text-sm">Пробити і списати зі складу</button>
-      </form>
-    </div>
-  </div>
-
-  <div id="modal-custom-part" class="fixed inset-0 z-50 hidden bg-slate-950/75 flex items-center justify-center p-3">
-    <div class="bg-slate-900 text-white border border-white/15 rounded-2xl shadow-2xl w-full max-w-md p-5 space-y-4">
-      <div class="flex items-center justify-between"><h3 class="font-bold text-base">Замовити запчастину (підбір по VIN)</h3><button id="close-cp-modal" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
-      <form id="form-custom-part" class="space-y-3 text-sm">
-        <input id="cp-part" type="text" required placeholder="Яка запчастина потрібна? *" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/10" />
-        <input id="cp-vin" type="text" required placeholder="VIN-код або марка/рік авто *" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/10 uppercase" />
-        <input id="cp-name" type="text" required placeholder="Ваше ім'я *" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/10" />
-        <input id="cp-phone" type="tel" required placeholder="Ваш телефон *" class="w-full px-3 py-2.5 rounded-xl bg-slate-950 border border-white/10" />
-        <button type="submit" class="w-full py-2.5 rounded-xl bg-sky-500 text-slate-950 font-extrabold">Відправити запит адміну</button>
-      </form>
-    </div>
-  </div>
-
   <div id="modal-offline-booking" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-3">
     <div class="bg-white text-slate-900 rounded-2xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 space-y-4">
       <div class="flex items-center justify-between"><h3 class="font-bold text-base">Додати запис (телефон / офлайн)</h3><button id="close-off-modal" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
@@ -719,7 +608,12 @@
         <div class="grid grid-cols-3 gap-2"><select id="off-cat" class="px-2.5 py-2 border border-slate-200 rounded-xl bg-white"><option value="sto">СТО</option><option value="tire">Шиномонтаж</option><option value="wash">Мийка</option></select><select id="off-date" class="px-2.5 py-2 border border-slate-200 rounded-xl bg-white"></select><select id="off-time" class="px-2.5 py-2 border border-slate-200 rounded-xl bg-white"></select></div>
         <div class="grid grid-cols-2 gap-2.5"><input id="off-name" type="text" required placeholder="Ім'я клієнта *" class="px-3 py-2 border border-slate-200 rounded-xl" /><input id="off-phone" type="tel" required placeholder="Телефон *" class="px-3 py-2 border border-slate-200 rounded-xl" /></div>
         <div class="grid grid-cols-2 gap-2.5"><input id="off-car" type="text" required placeholder="Авто *" class="px-3 py-2 border border-slate-200 rounded-xl" /><input id="off-plate" type="text" required placeholder="Держномер *" class="px-3 py-2 border border-slate-200 rounded-xl uppercase" /></div>
-        <div class="grid grid-cols-12 gap-2"><input id="off-work" type="text" required placeholder="Послуга / робота *" class="col-span-6 px-3 py-2 border border-slate-200 rounded-xl" /><input id="off-price" type="number" min="0" required placeholder="Сума" class="col-span-3 px-3 py-2 border border-slate-200 rounded-xl" /><input id="off-hours" type="number" step="0.5" min="0.5" value="1" required title="Годин на виконання" placeholder="Год" class="col-span-3 px-3 py-2 border border-slate-200 rounded-xl" /></div>
+        <div class="grid grid-cols-12 gap-2">
+          <input id="off-work" type="text" required placeholder="Послуга / робота *" class="col-span-6 px-3 py-2 border border-slate-200 rounded-xl" />
+          <input id="off-price" type="number" min="0" required placeholder="Сума" class="col-span-2 px-2.5 py-2 border border-slate-200 rounded-xl" />
+          <div class="col-span-2 flex items-center gap-1"><input id="off-hours" type="number" min="0" max="12" value="1" required title="Годин" class="w-full px-2 py-2 border border-slate-200 rounded-xl text-center" /><span class="text-xs text-slate-500">год</span></div>
+          <div class="col-span-2 flex items-center gap-1"><input id="off-mins" type="number" min="0" max="59" step="5" value="0" required title="Хвилин" class="w-full px-2 py-2 border border-slate-200 rounded-xl text-center" /><span class="text-xs text-slate-500">хв</span></div>
+        </div>
         <select id="off-worker" class="w-full px-3 py-2 border border-slate-200 rounded-xl bg-white"><option value="">Призначити працівника...</option></select>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold">Зберегти запис</button>
       </form>
@@ -776,7 +670,7 @@
   <div id="modal-new-service" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-4">
     <div class="bg-white text-slate-900 rounded-2xl shadow-xl w-full max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between"><h3 class="font-bold text-base">Нова послуга</h3><button id="close-new-srv" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
-      <form id="form-new-service" class="space-y-3"><select id="ns-cat" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"><option value="tire">Шиномонтаж</option><option value="wash">Мийка</option><option value="sto">СТО</option></select><input id="ns-group" type="text" placeholder="Підгрупа" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><input id="ns-name" type="text" required placeholder="Назва послуги *" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><div class="grid grid-cols-2 gap-3"><input id="ns-price" type="number" min="0" required placeholder="Ціна (грн) *" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><input id="ns-duration" type="number" step="0.5" min="0.5" value="1" required placeholder="Годин (напр. 1.5)" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div><button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Зберегти</button></form>
+      <form id="form-new-service" class="space-y-3"><select id="ns-cat" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"><option value="tire">Шиномонтаж</option><option value="wash">Мийка</option><option value="sto">СТО</option></select><input id="ns-group" type="text" placeholder="Підгрупа" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><input id="ns-name" type="text" required placeholder="Назва послуги *" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><div class="grid grid-cols-3 gap-2"><input id="ns-price" type="number" min="0" required placeholder="Ціна (грн) *" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><div class="flex items-center gap-1"><input id="ns-dur-h" type="number" min="0" max="24" value="1" required class="w-full px-2.5 py-2 text-sm border border-slate-200 rounded-xl text-center" /><span class="text-xs text-slate-500">год</span></div><div class="flex items-center gap-1"><input id="ns-dur-m" type="number" min="0" max="59" step="5" value="0" required class="w-full px-2.5 py-2 text-sm border border-slate-200 rounded-xl text-center" /><span class="text-xs text-slate-500">хв</span></div></div><button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Зберегти</button></form>
     </div>
   </div>
 
@@ -862,7 +756,7 @@
           { id: 'nw2', type: 'news', title: 'Зимова олива на розлив в наявності', body: 'Castrol та Motul на розлив від 0.5 літра без переплати за каністру.', date: dates[0].iso }
         ],
         settings: {
-          name: 'СТО Авіцина', subtitle: 'Шиномонтаж · Мийка (2 пости) · СТО · Магазин',
+          name: 'СТО Авіцина', subtitle: 'Шиномонтаж · Мийка (2 пости) · СТО',
           phone: '+380 67 000 00 00', hours: 'Пн–Нд: 08:00 – 16:00',
           address: 'м. Нікополь, вул. Електрометалургів, 15', mapUrl: 'https://maps.google.com', social: '@sto_avitsyna',
           tgToken: '', tgChatId: '', tgBotName: 'Avitsyna_sto_bot',
@@ -994,12 +888,11 @@
 
     function switchClientTab(tab) {
       clientTab = tab;
-      ['book','shop','cabinet','pay','reviews','contacts'].forEach(t => document.getElementById('ctab-' + t).classList.toggle('hidden', t !== tab));
+      ['book','cabinet','pay','reviews','contacts'].forEach(t => document.getElementById('ctab-' + t).classList.toggle('hidden', t !== tab));
       document.querySelectorAll('.ctab-btn').forEach(b => {
         const act = b.dataset.ctab === tab;
         b.className = `ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1 ${act ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:text-white'}`;
       });
-      if (tab === 'shop') renderClientShop();
       if (tab === 'pay') renderClientInvoices();
       if (tab === 'reviews') renderClientReviews();
       if (tab === 'contacts') renderContactsPage();
@@ -1011,8 +904,11 @@
       return Math.max(1, cnt);
     }
     function formatHours(mins) {
-      const h = Number(((Number(mins) || 60) / 60).toFixed(1));
-      return `${h} год`;
+      const m = Math.max(0, Math.round(Number(mins) || 60));
+      const h = Math.floor(m / 60), rem = m % 60;
+      if (h > 0 && rem > 0) return `${h} год ${rem} хв`;
+      if (h > 0) return `${h} год`;
+      return `${rem} хв`;
     }
     function getBookingDurationSlots(b) {
       if (b.durationSlots && Number(b.durationSlots) > 0) return Math.ceil(Number(b.durationSlots));
@@ -1115,63 +1011,6 @@
       document.getElementById('summary-meta').textContent = `${cat.name} · ${selectedTime || 'Оберіть час'} · ${formatHours(totalMins)} · ${chosen.length} поз.${disc>0?` (-${disc}%)`:''}`;
       document.getElementById('summary-total').textContent = `${finalTotal.toLocaleString('uk-UA')} грн`;
     }
-
-    function renderClientShop() {
-      const subcats = ['Усі', ...(state.shopSubcats || [])];
-      if (!subcats.includes(shopCatFilter)) shopCatFilter = 'Усі';
-      document.getElementById('shop-cat-filters').innerHTML = subcats.map(c =>
-        `<button data-shopcat="${c}" class="shop-cat-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold border ${shopCatFilter===c?'bg-amber-500 text-slate-950 border-amber-500':'bg-slate-900 text-slate-300 border-white/10'}">${c}</button>`
-      ).join('');
-
-      const q = document.getElementById('shop-search').value.trim().toLowerCase();
-      const prods = (state.products || []).filter(p => (shopCatFilter==='Усі'||p.category===shopCatFilter) && (!q || `${p.name} ${p.category} ${p.description||''}`.toLowerCase().includes(q)));
-      document.getElementById('shop-products-grid').innerHTML = prods.map(p => {
-        const qty = Number(p.stockQty || 0), inStock = qty > 0, unit = p.unit || 'шт';
-        return `<div class="bg-slate-900 border border-white/10 rounded-2xl p-4 flex flex-col justify-between gap-3">
-          <div class="space-y-1.5">
-            <div class="flex items-center justify-between gap-2 text-[10px]">
-              <span class="px-2 py-0.5 rounded-full bg-white/10 text-slate-300">${p.category}</span>
-              <span class="${inStock?'text-emerald-400':'text-rose-400'} font-bold">${inStock ? `В наявності: ${qty} ${unit}` : 'Немає'}</span>
-            </div>
-            <h3 class="font-bold text-sm text-white">${p.name}</h3>
-            ${p.description ? `<p class="text-[11px] text-slate-400 leading-relaxed">${p.description}</p>` : ''}
-          </div>
-          <div class="flex items-center justify-between gap-2 pt-2 border-t border-white/10">
-            <span class="text-base font-extrabold text-amber-400">${Number(p.price).toLocaleString('uk-UA')} грн/${unit}</span>
-            <div class="flex items-center gap-1.5">
-              <input type="number" step="${unit==='л'?'0.5':'1'}" min="${unit==='л'?'0.5':'1'}" value="1" id="c-qty-${p.id}" class="w-14 px-1.5 py-1 text-xs text-center rounded-lg bg-slate-950 border border-white/15 text-white" />
-              <button data-add-cart="${p.id}" ${!inStock?'disabled':''} class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 disabled:opacity-40 text-slate-950 font-bold text-xs">+ В кошик</button>
-            </div>
-          </div>
-        </div>`;
-      }).join('');
-
-      const cartBox = document.getElementById('shop-cart-box');
-      if (!cart.length) { cartBox.classList.add('hidden'); return; }
-      cartBox.classList.remove('hidden');
-      const total = cart.reduce((s, it) => s + it.price * it.qty, 0);
-      document.getElementById('shop-cart-total').textContent = `${Math.round(total).toLocaleString('uk-UA')} грн`;
-      document.getElementById('shop-cart-items').innerHTML = cart.map((it, idx) => `
-        <div class="flex items-center justify-between bg-slate-950 p-2.5 rounded-xl">
-          <span>${it.name} × <strong>${it.qty} ${it.unit}</strong></span>
-          <div class="flex items-center gap-2"><span class="font-bold text-amber-400">${Math.round(it.price * it.qty).toLocaleString('uk-UA')} грн</span><button data-rm-cart="${idx}" class="text-rose-400 font-bold">✕</button></div>
-        </div>`).join('');
-    }
-
-    function renderClientChat() {
-      const phone = document.getElementById('chat-c-phone').value.trim(), key = normPhone(phone) || 'guest';
-      const thread = (state.chats && state.chats[key]) || { messages: [] };
-      const box = document.getElementById('client-chat-messages');
-      if (!thread.messages.length) { box.innerHTML = `<div class="text-center text-slate-500 py-8">Напишіть нам — адміністратор відповість одразу!</div>`; return; }
-      box.innerHTML = thread.messages.map(m => `
-        <div class="flex ${m.from==='client'?'justify-end':'justify-start'}">
-          <div class="max-w-[82%] px-3 py-2 rounded-2xl ${m.from==='client'?'bg-amber-500 text-slate-950 font-medium':'bg-slate-800 text-white'}">
-            <div>${m.text}</div><div class="text-[9px] opacity-70 mt-0.5 text-right">${m.time || ''}</div>
-          </div>
-        </div>`).join('');
-      box.scrollTop = box.scrollHeight;
-    }
-
     function renderContactsPage() {
       const s = state.settings;
       document.getElementById('contacts-card').innerHTML = `
@@ -1259,19 +1098,19 @@
         const act = b.dataset.admintab === adminTab;
         b.className = `admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 ${act ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'}`;
       });
-      ['bookings','invoices','shop','chat','slots','clients','prices','news','reviews','settings'].forEach(t => document.getElementById('admintab-' + t).classList.toggle('hidden', adminTab !== t));
+      ['bookings','invoices','chat','slots','clients','prices','news','reviews','staff','contacts'].forEach(t => document.getElementById('admintab-' + t).classList.toggle('hidden', adminTab !== t));
       document.getElementById('sound-label').textContent = state.soundEnabled ? 'Звук: Увімк.' : 'Звук: Вимк.';
 
       if (adminTab === 'bookings') renderAdminBookingsTab();
       if (adminTab === 'invoices') renderAdminInvoicesTab();
-      if (adminTab === 'shop') renderAdminShopTab();
       if (adminTab === 'chat') renderAdminChatTab();
       if (adminTab === 'slots') renderAdminSlotsTab();
       if (adminTab === 'clients') renderAdminClientsTab();
       if (adminTab === 'prices') renderAdminPricesTab();
       if (adminTab === 'news') renderAdminNewsTab();
       if (adminTab === 'reviews') renderAdminReviewsTab();
-      if (adminTab === 'settings') renderAdminSettingsTab();
+      if (adminTab === 'staff') renderAdminStaffTab();
+      if (adminTab === 'contacts') renderAdminContactsTab();
       renderNotificationsList();
       lucide.createIcons();
     }
@@ -1394,59 +1233,6 @@
         </div>`;
       }).join('');
     }
-
-    function renderAdminProductsList() {
-      const subcats = state.shopSubcats || [];
-      const q = (document.getElementById('admin-shop-search')?.value || '').trim().toLowerCase();
-      const cf = document.getElementById('admin-shop-cat-filter')?.value || 'Усі';
-      const prods = (state.products || []).filter(p => (cf === 'Усі' || p.category === cf) && (!q || `${p.name} ${p.category} ${p.description||''}`.toLowerCase().includes(q)));
-      document.getElementById('admin-products-list').innerHTML = prods.length ? prods.map(p => `
-        <div class="py-3 space-y-2 text-xs">
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <input type="text" value="${p.name.replace(/"/g,'&quot;')}" data-edit-pname="${p.id}" class="pname-inp flex-1 min-w-[170px] px-2.5 py-1.5 border border-slate-200 rounded-lg font-bold" />
-            <select data-edit-pcat="${p.id}" class="pcat-inp px-2 py-1.5 border border-slate-200 rounded-lg bg-white">${subcats.map(sc=>`<option value="${sc}" ${p.category===sc?'selected':''}>${sc}</option>`).join('')}</select>
-            <div class="flex items-center gap-1.5">
-              <input type="number" min="0" value="${p.price}" data-edit-pprice="${p.id}" class="pprice-inp w-20 px-2 py-1.5 border border-slate-200 rounded-lg text-right font-bold" /><span>грн</span>
-              <input type="number" step="0.5" min="0" value="${p.stockQty}" data-edit-pqty="${p.id}" class="pqty-inp w-16 px-2 py-1.5 border border-slate-200 rounded-lg text-right font-bold" />
-              <select data-edit-punit="${p.id}" class="punit-inp px-1.5 py-1.5 border border-slate-200 rounded-lg bg-white"><option value="шт" ${p.unit==='шт'?'selected':''}>шт</option><option value="л" ${p.unit==='л'?'selected':''}>л</option></select>
-              <button data-sell-prod="${p.id}" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white font-bold">Пробити</button>
-              <button data-del-prod="${p.id}" class="p-1.5 text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-            </div>
-          </div>
-          <input type="text" value="${(p.description || '').replace(/"/g,'&quot;')}" data-edit-pdesc="${p.id}" placeholder="Повний опис товару..." class="pdesc-inp w-full px-2.5 py-1.5 border border-slate-100 bg-slate-50 rounded-lg text-slate-600" />
-        </div>`).join('') : '<div class="py-6 text-center text-xs text-slate-400">Товар за вашим запитом не знайдено</div>';
-      lucide.createIcons();
-    }
-
-    function renderAdminShopTab() {
-      // Subcats
-      const subcats = state.shopSubcats || [];
-      document.getElementById('admin-subcats-list').innerHTML = subcats.map((sc, idx) => `
-        <div class="flex items-center gap-1 bg-slate-100 border border-slate-200 rounded-xl px-2.5 py-1 text-xs">
-          <input type="text" value="${sc.replace(/"/g,'&quot;')}" data-edit-subcat="${idx}" class="subcat-edit-inp bg-transparent font-bold text-slate-800 w-32 focus:outline-none" />
-          <button data-del-subcat="${idx}" class="text-rose-600 font-bold ml-1">✕</button>
-        </div>`).join('');
-      document.getElementById('prod-cat').innerHTML = subcats.map(sc => `<option value="${sc}">${sc}</option>`).join('');
-
-      // Shop Orders
-      document.getElementById('admin-shop-orders').innerHTML = (state.shopOrders || []).length
-        ? state.shopOrders.map(o => `<div class="border border-slate-200 rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs"><div><div class="font-bold text-slate-900">${o.type==='custom'?'🔍 Запит по VIN':'🛒 Замовлення'} · ${o.clientName} (${o.clientPhone})</div><div class="text-slate-600 mt-0.5">${o.details}</div></div><div class="flex items-center gap-2">${o.total?`<span class="font-extrabold text-sm">${o.total} грн</span>`:''}<select data-shop-order-st="${o.id}" class="shop-ost-sel border rounded-lg px-2 py-1 bg-slate-50 font-semibold">${['Нове','Замовлено','Готово','Видано'].map(st=>`<option value="${st}" ${o.status===st?'selected':''}>${st}</option>`).join('')}</select></div></div>`).join('')
-        : '<div class="text-xs text-slate-400">Онлайн-замовлень поки немає.</div>';
-
-      // Products + Stock + Sell button
-      const salesSum = (state.shopSales || []).reduce((s, x) => s + Number(x.total || 0), 0);
-      document.getElementById('admin-shop-sales-total').textContent = `Продано через касу: ${salesSum.toLocaleString('uk-UA')} грн`;
-
-      const catFilt = document.getElementById('admin-shop-cat-filter'), prevCat = catFilt.value || 'Усі';
-      catFilt.innerHTML = '<option value="Усі">Усі підкаталоги</option>' + subcats.map(sc => `<option value="${sc}">${sc}</option>`).join('');
-      if (['Усі', ...subcats].includes(prevCat)) catFilt.value = prevCat;
-      renderAdminProductsList();
-
-      document.getElementById('admin-shop-sales-log').innerHTML = (state.shopSales || []).slice(0, 15).map(s =>
-        `<div class="flex justify-between border-b border-slate-100 pb-1"><span>${s.time} · <strong>${s.name}</strong> (${s.qty} ${s.unit})</span><span class="font-bold text-emerald-700">+${s.total} грн</span></div>`
-      ).join('') || '<div class="text-slate-400">Через касу ще нічого не пробито</div>';
-    }
-
     function renderAdminChatTab() {
       const threads = Object.entries(state.chats || {});
       document.getElementById('admin-chat-threads').innerHTML = threads.length
@@ -1484,7 +1270,10 @@
     }
 
     function renderAdminPricesTab() {
-      document.getElementById('admin-prices-container').innerHTML = Object.values(state.categories).map(cat => `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2"><h3 class="font-extrabold text-sm text-slate-900 border-b border-slate-100 pb-2">${cat.name}</h3>${cat.services.map(srv => `<div class="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-50 last:border-0"><input type="text" value="${srv.name.replace(/"/g,'&quot;')}" data-edit-srvname="${cat.id}:${srv.id}" class="srvname-inp flex-1 px-2.5 py-1.5 text-xs font-semibold border border-slate-200 rounded-lg" /><div class="flex items-center gap-2 shrink-0"><input type="number" step="0.5" min="0.5" value="${Number(((srv.duration||60)/60).toFixed(1))}" data-edit-dur="${cat.id}:${srv.id}" class="dur-input w-16 px-2 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-xs text-slate-500">год</span><input type="number" min="0" value="${srv.price}" data-edit-price="${cat.id}:${srv.id}" class="price-input w-20 px-2 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-xs text-slate-500">грн</span><button data-del-price="${cat.id}:${srv.id}" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>`).join('')}</div>`).join('');
+      document.getElementById('admin-prices-container').innerHTML = Object.values(state.categories).map(cat => `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2"><h3 class="font-extrabold text-sm text-slate-900 border-b border-slate-100 pb-2">${cat.name}</h3>${cat.services.map(srv => {
+        const tot = Math.max(5, Number(srv.duration) || 60), hh = Math.floor(tot / 60), mm = tot % 60;
+        return `<div class="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-50 last:border-0"><input type="text" value="${srv.name.replace(/"/g,'&quot;')}" data-edit-srvname="${cat.id}:${srv.id}" class="srvname-inp flex-1 px-2.5 py-1.5 text-xs font-semibold border border-slate-200 rounded-lg" /><div class="flex flex-wrap items-center gap-1.5 shrink-0"><input type="number" min="0" max="24" value="${hh}" data-edit-durh="${cat.id}:${srv.id}" class="dur-h-input w-12 px-1.5 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">год</span><input type="number" min="0" max="59" step="5" value="${mm}" data-edit-durm="${cat.id}:${srv.id}" class="dur-m-input w-12 px-1.5 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">хв</span><input type="number" min="0" value="${srv.price}" data-edit-price="${cat.id}:${srv.id}" class="price-input w-20 px-2 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">грн</span><button data-del-price="${cat.id}:${srv.id}" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>`;
+      }).join('')}</div>`).join('');
     }
 
     function renderClientReviews() {
@@ -1553,15 +1342,15 @@
     });
 
     document.getElementById('admin-news-list').innerHTML = (state.news || []).map(n => `<div class="bg-white rounded-2xl border border-slate-200 p-4 flex items-start justify-between gap-3"><div class="space-y-1 text-xs"><span class="px-2 py-0.5 rounded-full font-bold ${n.type==='promo'?'bg-amber-100 text-amber-800':'bg-sky-100 text-sky-800'}">${n.type==='promo'?'Акція':'Новина'}</span><div class="text-sm font-bold text-slate-900">${n.title}</div><div class="text-slate-600">${n.body}</div></div><button data-del-news="${n.id}" class="p-2 text-rose-600 hover:bg-rose-50 rounded-xl"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`).join('');
-    }
-
-    function renderAdminSettingsTab() {
+    }    function renderAdminStaffTab() {
       const psEl = document.getElementById('admin-posts-summary');
       if (psEl) psEl.textContent = `Пости (за майстрами): СТО — ${getCategoryCapacity('sto')} · Шини — ${getCategoryCapacity('tire')} · Мийка — ${getCategoryCapacity('wash')}`;
       document.getElementById('admin-staff-list').innerHTML = (state.staff || []).map(m => {
         const rm = STAFF_ROLE_META[m.role] || STAFF_ROLE_META.sto;
         return `<div class="py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs"><div class="flex flex-wrap items-center gap-2"><span class="px-2 py-0.5 rounded-full font-bold bg-slate-100 text-slate-700">${rm.label}</span><input type="text" value="${m.name.replace(/"/g,'&quot;')}" data-edit-staff-name="${m.id}" class="staff-name-inp px-2 py-1 border border-slate-200 rounded-lg font-bold w-28" /><input type="text" value="${m.pin.replace(/"/g,'&quot;')}" data-edit-staff-pin="${m.id}" class="staff-pin-inp px-2 py-1 border border-slate-200 rounded-lg font-mono w-20" /><input type="number" min="0" max="100" value="${m.percent || 0}" data-edit-staff-pct="${m.id}" class="staff-pct-inp px-2 py-1 border border-slate-200 rounded-lg w-16 text-right" /><span>%</span></div><button data-del-staff="${m.id}" class="p-1.5 text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div>`;
       }).join('');
+    }
+    function renderAdminContactsTab() {
       const s = state.settings;
       document.getElementById('set-name').value = s.name; document.getElementById('set-sub').value = s.subtitle || '';
       document.getElementById('set-phone').value = s.phone; document.getElementById('set-hours').value = s.hours || '';
@@ -1606,7 +1395,7 @@
       const cashRev = (state.shopSales || []).reduce((s, o) => s + Number(o.total || 0), 0);
       const invRev = (state.invoices || []).filter(i => i.status === 'paid' && !i.bookingId).reduce((s, i) => s + Number(i.total || 0), 0);
       document.getElementById('director-kpis').innerHTML = [
-        { l: 'Виручка (Сервіс+Магазин)', v: (totalRev + shopRev + cashRev + invRev).toLocaleString('uk-UA') + ' грн', c: 'text-emerald-400' },
+        { l: 'Виручка (Сервіс + Чеки)', v: (totalRev + shopRev + cashRev + invRev).toLocaleString('uk-UA') + ' грн', c: 'text-emerald-400' },
         { l: 'Усього замовлень', v: valid.length, c: 'text-white' },
         { l: 'Виконано робіт', v: valid.filter(b => b.status === 'done').length, c: 'text-amber-400' },
         { l: 'Звітів адміна', v: (state.directorReports || []).length, c: 'text-sky-400' }
@@ -1726,38 +1515,6 @@
     document.getElementById('btn-succ-pay-now')?.addEventListener('click', () => { if (lastBookedInvoiceId) openOnlinePayModal(lastBookedInvoiceId); });
     document.getElementById('btn-book-another').addEventListener('click', () => { document.getElementById('booking-form').reset(); selectedTime = ''; document.getElementById('client-success-screen').classList.add('hidden'); document.getElementById('client-wizard-form').classList.remove('hidden'); renderClientAll(); });
     document.getElementById('cabinet-login-form').addEventListener('submit', e => { e.preventDefault(); renderCabinet(document.getElementById('cabinet-phone-input').value); });
-
-    // Shop Client Events
-    document.getElementById('shop-search').addEventListener('input', renderClientShop);
-    document.getElementById('shop-cat-filters').addEventListener('click', e => { const b = e.target.closest('.shop-cat-btn'); if (b) { shopCatFilter = b.dataset.shopcat; renderClientShop(); }});
-    document.getElementById('shop-products-grid').addEventListener('click', e => {
-      const btn = e.target.closest('[data-add-cart]'); if (!btn) return;
-      const p = (state.products || []).find(x => x.id === btn.dataset.addCart); if (!p) return;
-      const qtyInp = document.getElementById('c-qty-' + p.id), qty = Math.max(0.5, Number(qtyInp ? qtyInp.value : 1) || 1);
-      const ex = cart.find(x => x.id === p.id);
-      if (ex) ex.qty += qty; else cart.push({ id: p.id, name: p.name, price: p.price, unit: p.unit || 'шт', qty });
-      renderClientShop(); showToastMsg(`Додано: ${p.name} (${qty} ${p.unit||'шт'})`);
-    });
-    document.getElementById('shop-cart-items').addEventListener('click', e => { const rm = e.target.closest('[data-rm-cart]'); if (rm) { cart.splice(Number(rm.dataset.rmCart), 1); renderClientShop(); }});
-    document.getElementById('form-shop-checkout').addEventListener('submit', e => {
-      e.preventDefault(); if (!cart.length) return;
-      const total = Math.round(cart.reduce((s, it) => s + it.price * it.qty, 0));
-      const details = cart.map(it => `${it.name} × ${it.qty} ${it.unit}`).join(', ');
-      state.shopOrders = state.shopOrders || [];
-      state.shopOrders.unshift({ id: 'so_' + Date.now(), type: 'cart', clientName: document.getElementById('sc-name').value.trim(), clientPhone: document.getElementById('sc-phone').value.trim(), details, total, status: 'Нове' });
-      state.notifications.unshift({ id: 'ns_' + Date.now(), text: `Замовлення в магазині на ${total} грн`, read: false });
-      cart = []; saveState(); updateUnreadBadge(); playLoudAlert(); renderClientShop(); showToastMsg('Замовлення оформлено!');
-    });
-    document.getElementById('btn-open-custom-part').addEventListener('click', () => document.getElementById('modal-custom-part').classList.remove('hidden'));
-    document.getElementById('close-cp-modal').addEventListener('click', () => document.getElementById('modal-custom-part').classList.add('hidden'));
-    document.getElementById('form-custom-part').addEventListener('submit', e => {
-      e.preventDefault(); state.shopOrders = state.shopOrders || [];
-      const part = document.getElementById('cp-part').value.trim(), vin = document.getElementById('cp-vin').value.trim();
-      state.shopOrders.unshift({ id: 'so_' + Date.now(), type: 'custom', clientName: document.getElementById('cp-name').value.trim(), clientPhone: document.getElementById('cp-phone').value.trim(), details: `${part} (VIN/Авто: ${vin})`, total: 0, status: 'Нове' });
-      state.notifications.unshift({ id: 'nc_' + Date.now(), text: `Запит запчастини по VIN: ${part}`, read: false });
-      saveState(); updateUnreadBadge(); playLoudAlert(); e.target.reset(); document.getElementById('modal-custom-part').classList.add('hidden'); showToastMsg('Запит відправлено адміну!');
-    });
-
     // Client Chat
     document.getElementById('chat-c-phone').addEventListener('input', renderClientChat);
     document.getElementById('form-client-chat').addEventListener('submit', e => {
@@ -1804,12 +1561,11 @@
     });
     document.getElementById('btn-admin-logout').addEventListener('click', () => { adminUnlocked = false; renderAdminGate(); });
     document.querySelectorAll('.admin-tab-btn').forEach(b => b.addEventListener('click', () => { adminTab = b.dataset.admintab; renderAdmin(); }));
+    document.getElementById('btn-admin-quick-chat')?.addEventListener('click', () => { adminTab = 'chat'; renderAdmin(); });
     document.getElementById('btn-toggle-sound').addEventListener('click', () => { state.soundEnabled=!state.soundEnabled; saveState(); renderAdmin(); if(state.soundEnabled) playLoudAlert(); });
     document.getElementById('btn-notif-bell').addEventListener('click', () => document.getElementById('notif-dropdown').classList.toggle('hidden'));
     document.getElementById('btn-mark-all-read').addEventListener('click', () => { state.notifications.forEach(n=>n.read=true); saveState(); updateUnreadBadge(); renderNotificationsList(); });
     document.getElementById('admin-search').addEventListener('input', renderAdminBookingsTab);
-    document.getElementById('admin-shop-search').addEventListener('input', renderAdminProductsList);
-    document.getElementById('admin-shop-cat-filter').addEventListener('change', renderAdminProductsList);
     document.getElementById('admin-cat-filters').addEventListener('click', e => { const b = e.target.closest('.acat-btn'); if(b){ adminCatFilter=b.dataset.acat; renderAdmin(); }});
     document.getElementById('admin-bookings-list').addEventListener('change', e => {
       const sel = e.target.closest('.booking-status-sel'), msel = e.target.closest('.assign-master-sel');
@@ -1824,13 +1580,14 @@
     // Offline Booking
     function refreshOfflineTimes() {
       const cat = document.getElementById('off-cat').value, dt = document.getElementById('off-date').value;
-      const hrs = Number(document.getElementById('off-hours').value) || 1, slots = Math.max(1, Math.ceil(hrs));
+      const h = Number(document.getElementById('off-hours').value) || 0, m = Number(document.getElementById('off-mins').value) || 0;
+      const totalMins = Math.max(15, h * 60 + m), slots = Math.max(1, Math.ceil(totalMins / 60));
       document.getElementById('off-time').innerHTML = TIME_SLOTS.map(t => {
         const free = getFreePostsForWindow(cat, dt, t, slots);
         return `<option value="${t}" ${free===0?'disabled':''}>${t} ${free>0?`(вільно: ${free})`:'(зайнято)'}</option>`;
       }).join('');
     }
-    ['off-cat','off-date','off-hours'].forEach(id => document.getElementById(id).addEventListener('change', refreshOfflineTimes));
+    ['off-cat','off-date','off-hours','off-mins'].forEach(id => document.getElementById(id).addEventListener('change', refreshOfflineTimes));
     document.getElementById('btn-admin-add-offline').addEventListener('click', () => {
       document.getElementById('off-date').innerHTML = upcomingDates.map(d => `<option value="${d.iso}">${d.label} (${d.shortDate})</option>`).join('');
       refreshOfflineTimes();
@@ -1840,86 +1597,12 @@
     document.getElementById('close-off-modal').addEventListener('click', () => document.getElementById('modal-offline-booking').classList.add('hidden'));
     document.getElementById('form-offline-booking').addEventListener('submit', e => {
       e.preventDefault(); const phone = document.getElementById('off-phone').value.trim(), pk = normPhone(phone);
-      const hrs = Number(document.getElementById('off-hours').value) || 1, slots = Math.max(1, Math.ceil(hrs)), mins = Math.round(hrs * 60);
+      const h = Number(document.getElementById('off-hours').value) || 0, m = Number(document.getElementById('off-mins').value) || 0, mins = Math.max(15, h * 60 + m), slots = Math.max(1, Math.ceil(mins / 60));
       const booking = { id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: document.getElementById('off-cat').value, date: document.getElementById('off-date').value, time: document.getElementById('off-time').value, durationSlots: slots, durationMinutes: mins, clientName: document.getElementById('off-name').value.trim(), clientPhone: phone, carModel: document.getElementById('off-car').value.trim(), carPlate: document.getElementById('off-plate').value.trim().toUpperCase(), notes: 'Офлайн / телефон', status: 'confirmed', assignedMaster: document.getElementById('off-worker').value, services: [{ name: document.getElementById('off-work').value.trim(), price: Number(document.getElementById('off-price').value)||0, duration: mins }] };
       state.bookings.unshift(booking);
       if (pk && !state.clientBooks[pk]) state.clientBooks[pk] = { name: booking.clientName, phone, car: booking.carModel, plate: booking.carPlate, discount: 0, tgChatId: '', extraWorks: [] };
       saveState(); e.target.reset(); document.getElementById('modal-offline-booking').classList.add('hidden'); renderAdmin(); showToastMsg(`Додано офлайн-запис ${booking.ticket}`);
     });
-
-    // Admin Shop Subcats, Products & Cash Sell
-    document.getElementById('form-add-subcat').addEventListener('submit', e => {
-      e.preventDefault(); const nm = document.getElementById('new-subcat-name').value.trim();
-      if (!nm) return; state.shopSubcats = state.shopSubcats || [];
-      if (!state.shopSubcats.includes(nm)) state.shopSubcats.push(nm);
-      saveState(); e.target.reset(); renderAdminShopTab(); showToastMsg('Підкаталог додано!');
-    });
-    document.getElementById('admin-subcats-list').addEventListener('change', e => {
-      const inp = e.target.closest('.subcat-edit-inp'); if (!inp) return;
-      const idx = Number(inp.dataset.editSubcat), oldName = state.shopSubcats[idx], newName = inp.value.trim();
-      if (newName && oldName) {
-        state.shopSubcats[idx] = newName;
-        (state.products || []).forEach(p => { if (p.category === oldName) p.category = newName; });
-        saveState(); renderAdminShopTab(); showToastMsg('Підкаталог оновлено');
-      }
-    });
-    document.getElementById('admin-subcats-list').addEventListener('click', e => {
-      const d = e.target.closest('[data-del-subcat]'); if (!d) return;
-      state.shopSubcats.splice(Number(d.dataset.delSubcat), 1); saveState(); renderAdminShopTab();
-    });
-
-    document.getElementById('admin-shop-orders').addEventListener('change', e => {
-      const s = e.target.closest('.shop-ost-sel'); if (!s) return;
-      const o = (state.shopOrders || []).find(x => x.id === s.dataset.shopOrderSt);
-      if (o) { o.status = s.value; saveState(); showToastMsg('Статус оновлено'); }
-    });
-    document.getElementById('form-add-product').addEventListener('submit', e => {
-      e.preventDefault(); state.products = state.products || [];
-      state.products.unshift({ id: 'p_' + Date.now(), name: document.getElementById('prod-name').value.trim(), category: document.getElementById('prod-cat').value, description: document.getElementById('prod-desc').value.trim(), price: Number(document.getElementById('prod-price').value)||0, stockQty: Number(document.getElementById('prod-qty').value)||0, unit: document.getElementById('prod-unit').value });
-      saveState(); e.target.reset(); renderAdminShopTab(); showToastMsg('Товар додано!');
-    });
-    document.getElementById('admin-products-list').addEventListener('change', e => {
-      const pn = e.target.closest('.pname-inp'), pp = e.target.closest('.pprice-inp'), pq = e.target.closest('.pqty-inp'), pu = e.target.closest('.punit-inp'), pc = e.target.closest('.pcat-inp'), pd = e.target.closest('.pdesc-inp');
-      if (pn) { const p = state.products.find(x=>x.id===pn.dataset.editPname); if(p){ p.name=pn.value.trim(); saveState(); } }
-      if (pp) { const p = state.products.find(x=>x.id===pp.dataset.editPprice); if(p){ p.price=Number(pp.value)||0; saveState(); } }
-      if (pq) { const p = state.products.find(x=>x.id===pq.dataset.editPqty); if(p){ p.stockQty=Math.max(0, Number(pq.value)||0); saveState(); } }
-      if (pu) { const p = state.products.find(x=>x.id===pu.dataset.editPunit); if(p){ p.unit=pu.value; saveState(); } }
-      if (pc) { const p = state.products.find(x=>x.id===pc.dataset.editPcat); if(p){ p.category=pc.value; saveState(); } }
-      if (pd) { const p = state.products.find(x=>x.id===pd.dataset.editPdesc); if(p){ p.description=pd.value.trim(); saveState(); } }
-    });
-    document.getElementById('admin-products-list').addEventListener('click', e => {
-      const sell = e.target.closest('[data-sell-prod]'), d = e.target.closest('[data-del-prod]');
-      if (sell) {
-        const p = state.products.find(x => x.id === sell.dataset.sellProd); if (!p) return;
-        document.getElementById('sell-prod-id').value = p.id;
-        document.getElementById('sell-prod-info').textContent = `${p.name} (Залишок: ${p.stockQty} ${p.unit} · Ціна: ${p.price} грн/${p.unit})`;
-        document.getElementById('sell-unit-lbl').textContent = p.unit;
-        document.getElementById('sell-qty').value = 1;
-        document.getElementById('sell-total-lbl').textContent = `${p.price} грн`;
-        document.getElementById('modal-sell-product').classList.remove('hidden');
-        return;
-      }
-      if (d) { state.products = state.products.filter(x=>x.id!==d.dataset.delProd); saveState(); renderAdminShopTab(); }
-    });
-    document.getElementById('sell-qty').addEventListener('input', () => {
-      const p = state.products.find(x => x.id === document.getElementById('sell-prod-id').value);
-      const q = Number(document.getElementById('sell-qty').value) || 0;
-      if (p) document.getElementById('sell-total-lbl').textContent = `${Math.round(p.price * q).toLocaleString('uk-UA')} грн`;
-    });
-    document.getElementById('close-sell-modal').addEventListener('click', () => document.getElementById('modal-sell-product').classList.add('hidden'));
-    document.getElementById('form-sell-product').addEventListener('submit', e => {
-      e.preventDefault();
-      const p = state.products.find(x => x.id === document.getElementById('sell-prod-id').value);
-      const q = Number(document.getElementById('sell-qty').value) || 0;
-      if (!p || q <= 0) return;
-      p.stockQty = Math.max(0, Number((p.stockQty - q).toFixed(2)));
-      const total = Math.round(p.price * q);
-      state.shopSales = state.shopSales || [];
-      state.shopSales.unshift({ id: 'ss_' + Date.now(), name: p.name, qty: q, unit: p.unit, total, time: new Date().toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' }) });
-      saveState(); document.getElementById('modal-sell-product').classList.add('hidden');
-      renderAdminShopTab(); showToastMsg(`Пробито: ${p.name} (${q} ${p.unit}) на ${total} грн`);
-    });
-
     // Admin Chat
     document.getElementById('admin-chat-threads').addEventListener('click', e => { const b = e.target.closest('[data-chat-key]'); if (!b) return; activeAdminChatKey = b.dataset.chatKey; renderAdminChatTab(); });
     document.getElementById('form-admin-chat').addEventListener('submit', e => {
@@ -2009,7 +1692,8 @@
       state.settings.liqpayPriv = document.getElementById('inv-set-liqpay-priv').value.trim();
       state.settings.payCard = document.getElementById('inv-set-pay-card').value.trim();
       saveState();
-      if (adminTab === 'settings') renderAdminSettingsTab();
+      if (adminTab === 'staff') renderAdminStaffTab();
+      if (adminTab === 'contacts') renderAdminContactsTab();
       showToastMsg('Налаштування онлайн-оплати (G Pay / Банк) збережено!');
     });
     document.getElementById('btn-gpay-checkout')?.addEventListener('click', () => {
@@ -2160,17 +1844,17 @@
     document.getElementById('form-client-book').addEventListener('submit', e => { e.preventDefault(); const key = document.getElementById('cb-phone-key').value; state.clientBooks[key] = { ...(state.clientBooks[key]||{}), discount:Math.min(90,Math.max(0,Number(document.getElementById('cb-discount').value)||0)), tgChatId:document.getElementById('cb-tg-id').value.trim(), oil:document.getElementById('cb-oil').value.trim(), oilDate:document.getElementById('cb-oil-date').value, mileage:Number(document.getElementById('cb-mileage').value)||0, nextTo:document.getElementById('cb-next-to').value.trim() }; saveState(); document.getElementById('modal-client-book').classList.add('hidden'); renderAdminClientsTab(); showToastMsg('Збережено!'); });
     document.getElementById('close-cb-modal').addEventListener('click', () => document.getElementById('modal-client-book').classList.add('hidden'));
 
-    document.getElementById('admin-prices-container').addEventListener('change', e => { const p = e.target.closest('.price-input'), n = e.target.closest('.srvname-inp'), d = e.target.closest('.dur-input'); if (p) { const [c,s] = p.dataset.editPrice.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.price=Math.max(0,Number(p.value)||0); saveState(); } } if (n) { const [c,s] = n.dataset.editSrvname.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.name=n.value.trim(); saveState(); } } if (d) { const [c,s] = d.dataset.editDur.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.duration=Math.max(30, Math.round((Number(d.value)||1)*60)); saveState(); showToastMsg('Тривалість оновлено'); } } });
+    document.getElementById('admin-prices-container').addEventListener('change', e => { const p = e.target.closest('.price-input'), n = e.target.closest('.srvname-inp'), dh = e.target.closest('.dur-h-input'), dm = e.target.closest('.dur-m-input'); if (p) { const [c,s] = p.dataset.editPrice.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.price=Math.max(0,Number(p.value)||0); saveState(); } } if (n) { const [c,s] = n.dataset.editSrvname.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.name=n.value.trim(); saveState(); } } if (dh || dm) { const key = (dh ? dh.dataset.editDurh : dm.dataset.editDurm), [c,s] = key.split(':'), srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ const hEl = document.querySelector(`[data-edit-durh="${key}"]`), mEl = document.querySelector(`[data-edit-durm="${key}"]`), mins = Math.max(5, (Number(hEl?.value)||0)*60 + (Number(mEl?.value)||0)); srv.duration = mins; saveState(); showToastMsg('Тривалість оновлено'); } } });
     document.getElementById('admin-prices-container').addEventListener('click', e => { const d = e.target.closest('[data-del-price]'); if (!d) return; const [c,s] = d.dataset.delPrice.split(':'); state.categories[c].services = state.categories[c].services.filter(x=>x.id!==s); saveState(); renderAdmin(); });
     document.getElementById('btn-add-price-item').addEventListener('click', () => { document.getElementById('form-new-service').reset(); document.getElementById('modal-new-service').classList.remove('hidden'); });
     document.getElementById('close-new-srv').addEventListener('click', () => document.getElementById('modal-new-service').classList.add('hidden'));
-    document.getElementById('form-new-service').addEventListener('submit', e => { e.preventDefault(); const c = document.getElementById('ns-cat').value; state.categories[c].services.push({ id:'srv_'+Date.now(), group:document.getElementById('ns-group').value.trim()||state.categories[c].name, name:document.getElementById('ns-name').value.trim(), price:Number(document.getElementById('ns-price').value)||0, duration:Math.max(30, Math.round((Number(document.getElementById('ns-duration').value)||1)*60)) }); saveState(); document.getElementById('modal-new-service').classList.add('hidden'); renderAdmin(); });
+    document.getElementById('form-new-service').addEventListener('submit', e => { e.preventDefault(); const c = document.getElementById('ns-cat').value; state.categories[c].services.push({ id:'srv_'+Date.now(), group:document.getElementById('ns-group').value.trim()||state.categories[c].name, name:document.getElementById('ns-name').value.trim(), price:Number(document.getElementById('ns-price').value)||0, duration:Math.max(5, (Number(document.getElementById('ns-dur-h').value)||0)*60 + (Number(document.getElementById('ns-dur-m').value)||0)) }); saveState(); document.getElementById('modal-new-service').classList.add('hidden'); renderAdmin(); });
     document.getElementById('form-add-news').addEventListener('submit', e => { e.preventDefault(); state.news = state.news || []; const title = document.getElementById('news-title').value.trim(), body = document.getElementById('news-body').value.trim(), sendTg = document.getElementById('news-send-tg').checked; state.news.unshift({ id:'nw_'+Date.now(), type:document.getElementById('news-type').value, title, body, date:upcomingDates[0].iso }); saveState(); if (sendTg) { const chatIds = Object.values(state.clientBooks || {}).map(c => c.tgChatId).filter(Boolean); if (chatIds.length && window.sendTgBroadcast) window.sendTgBroadcast(chatIds, `🔥 ${title}\n${body}`); } e.target.reset(); renderAdminNewsTab(); showToastMsg('Опубліковано!'); });
     document.getElementById('admin-news-list').addEventListener('click', e => { const d = e.target.closest('[data-del-news]'); if (!d) return; state.news = state.news.filter(x=>x.id!==d.dataset.delNews); saveState(); renderAdminNewsTab(); });
 
-    document.getElementById('form-add-staff').addEventListener('submit', e => { e.preventDefault(); state.staff = state.staff || []; state.staff.push({ id:'st_'+Date.now(), role:document.getElementById('new-staff-role').value, name:document.getElementById('new-staff-name').value.trim(), pin:document.getElementById('new-staff-pin').value.trim(), percent:Number(document.getElementById('new-staff-pct').value)||0 }); saveState(); e.target.reset(); renderAdminSettingsTab(); showToastMsg('Працівника додано!'); });
+    document.getElementById('form-add-staff').addEventListener('submit', e => { e.preventDefault(); state.staff = state.staff || []; state.staff.push({ id:'st_'+Date.now(), role:document.getElementById('new-staff-role').value, name:document.getElementById('new-staff-name').value.trim(), pin:document.getElementById('new-staff-pin').value.trim(), percent:Number(document.getElementById('new-staff-pct').value)||0 }); saveState(); e.target.reset(); renderAdminStaffTab(); showToastMsg('Працівника додано!'); });
     document.getElementById('admin-staff-list').addEventListener('change', e => { const nm = e.target.closest('.staff-name-inp'), pn = e.target.closest('.staff-pin-inp'), pc = e.target.closest('.staff-pct-inp'); if (nm) { const m = state.staff.find(x=>x.id===nm.dataset.editStaffName); if(m){ m.name=nm.value.trim(); saveState(); showToastMsg('Ім\'я оновлено'); } } if (pn) { const m = state.staff.find(x=>x.id===pn.dataset.editStaffPin); if(m){ m.pin=pn.value.trim(); saveState(); showToastMsg('Пароль оновлено'); } } if (pc) { const m = state.staff.find(x=>x.id===pc.dataset.editStaffPct); if(m){ m.percent=Number(pc.value)||0; saveState(); showToastMsg('% зарплати оновлено'); } } });
-    document.getElementById('admin-staff-list').addEventListener('click', e => { const d = e.target.closest('[data-del-staff]'); if (!d) return; state.staff = state.staff.filter(x=>x.id!==d.dataset.delStaff); saveState(); renderAdminSettingsTab(); });
+    document.getElementById('admin-staff-list').addEventListener('click', e => { const d = e.target.closest('[data-del-staff]'); if (!d) return; state.staff = state.staff.filter(x=>x.id!==d.dataset.delStaff); saveState(); renderAdminStaffTab(); });
     document.getElementById('form-admin-pass').addEventListener('submit', e => { e.preventDefault(); state.adminPassword = document.getElementById('new-admin-pass').value.trim(); saveState(); e.target.reset(); showToastMsg('Пароль адміна оновлено!'); });
     document.getElementById('form-director-pass').addEventListener('submit', e => { e.preventDefault(); state.directorPassword = document.getElementById('new-director-pass').value.trim(); saveState(); e.target.reset(); showToastMsg('Пароль директора оновлено!'); });
     document.getElementById('form-sto-settings').addEventListener('submit', e => { e.preventDefault(); state.settings = { name:document.getElementById('set-name').value.trim(), subtitle:document.getElementById('set-sub').value.trim(), phone:document.getElementById('set-phone').value.trim(), hours:document.getElementById('set-hours').value.trim(), address:document.getElementById('set-address').value.trim(), mapUrl:document.getElementById('set-map').value.trim(), social:document.getElementById('set-social').value.trim(), tgToken:document.getElementById('set-tg-token').value.trim(), tgChatId:document.getElementById('set-tg-chat').value.trim(), tgBotName:document.getElementById('set-tg-botname').value.trim().replace(/^@/,'') || 'Avitsyna_sto_bot', payCard:document.getElementById('set-pay-card').value.trim(), payReceiver:document.getElementById('set-pay-receiver').value.trim(), payUrl:document.getElementById('set-pay-url').value.trim(), monoToken:document.getElementById('set-mono-token').value.trim(), liqpayPub:document.getElementById('set-liqpay-pub').value.trim(), liqpayPriv:document.getElementById('set-liqpay-priv').value.trim() }; saveState(); applyBranding(); showToastMsg('Налаштування збережено'); });
