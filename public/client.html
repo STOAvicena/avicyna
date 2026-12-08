@@ -70,6 +70,7 @@
           <button data-ctab="book" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i><span>Запис</span></button>
           <button data-ctab="shop" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="shopping-bag" class="w-3.5 h-3.5"></i><span>Магазин</span></button>
           <button data-ctab="cabinet" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="user-check" class="w-3.5 h-3.5"></i><span>Кабінет</span></button>
+          <button data-ctab="pay" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="credit-card" class="w-3.5 h-3.5"></i><span>Оплата</span></button>
           <button data-ctab="reviews" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="star" class="w-3.5 h-3.5"></i><span>Відгуки</span></button>
           <button data-ctab="contacts" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span>Контакти</span></button>
         </nav>
@@ -218,6 +219,19 @@
       <div id="cabinet-content" class="space-y-4"></div>
     </section>
 
+    <!-- CLIENT TAB: ONLINE PAYMENT BY RECEIPT -->
+    <section id="ctab-pay" class="hidden flex-1 max-w-3xl w-full mx-auto px-3 sm:px-5 py-6 pb-24 space-y-5">
+      <div>
+        <h1 class="text-xl sm:text-2xl font-extrabold text-white">Онлайн-оплата по чеку</h1>
+        <p class="text-xs text-slate-400">Введіть номер чеку (наприклад, #ЧК-101) або ваш номер телефону, щоб переглянути та оплатити рахунок</p>
+      </div>
+      <form id="form-find-invoice" class="bg-slate-900 border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row gap-2.5">
+        <input id="pay-search-inp" type="text" required placeholder="Номер чеку (#ЧК-101) або телефон (+380...)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
+        <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shrink-0">Знайти чек</button>
+      </form>
+      <div id="client-invoices-list" class="space-y-3"></div>
+    </section>
+
     <!-- CLIENT TAB: REVIEWS (КНИГА ВІДГУКІВ) -->
     <section id="ctab-reviews" class="hidden flex-1 max-w-3xl w-full mx-auto px-3 sm:px-5 py-6 pb-24 space-y-5">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -339,6 +353,7 @@
 
         <div class="flex gap-1.5 overflow-x-auto border-t border-slate-100 pt-3">
           <button data-admintab="bookings" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="clipboard-list" class="w-4 h-4"></i> Записи</button>
+          <button data-admintab="invoices" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="credit-card" class="w-4 h-4"></i> Чеки / Оплата</button>
           <button data-admintab="shop" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="shopping-bag" class="w-4 h-4"></i> Магазин / Продаж</button>
           <button data-admintab="chat" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="message-circle" class="w-4 h-4"></i> Чат</button>
           <button data-admintab="slots" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="calendar-off" class="w-4 h-4"></i> Закрити час</button>
@@ -363,6 +378,41 @@
           <div class="flex flex-wrap gap-1.5" id="admin-cat-filters"></div>
         </div>
         <div id="admin-bookings-list" class="space-y-3"></div>
+      </div>
+
+      <!-- ADMIN TAB: INVOICES / CREATE PAYMENT RECEIPT -->
+      <div id="admintab-invoices" class="hidden space-y-5 max-w-4xl">
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-4">
+          <div>
+            <h2 class="text-base font-bold text-slate-900">Створити чек на онлайн-оплату</h2>
+            <p class="text-xs text-slate-500">Виставте рахунок клієнту — він зможе оплатити його в розділі «Оплата» або за прямим посиланням.</p>
+          </div>
+          <form id="form-create-invoice" class="space-y-3 text-xs bg-slate-50 p-4 rounded-xl border border-slate-200">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <input id="inv-name" type="text" required placeholder="Ім'я клієнта *" class="px-3 py-2 bg-white border border-slate-200 rounded-lg" />
+              <input id="inv-phone" type="tel" required placeholder="Телефон (+380...) *" class="px-3 py-2 bg-white border border-slate-200 rounded-lg" />
+              <input id="inv-car" type="text" placeholder="Авто / Держномер" class="px-3 py-2 bg-white border border-slate-200 rounded-lg" />
+            </div>
+            <div class="space-y-2">
+              <div class="font-bold text-slate-700">Позиції в чеку (послуги / запчастини):</div>
+              <div id="inv-draft-items" class="space-y-1.5"></div>
+              <div class="grid grid-cols-12 gap-2">
+                <input id="inv-item-name" type="text" placeholder="Назва роботи або деталі" class="col-span-7 px-3 py-2 bg-white border border-slate-200 rounded-lg" />
+                <input id="inv-item-price" type="number" min="0" placeholder="Сума (грн)" class="col-span-3 px-3 py-2 bg-white border border-slate-200 rounded-lg" />
+                <button id="btn-inv-add-item" type="button" class="col-span-2 py-2 rounded-lg bg-slate-900 text-white font-bold">+ Дод.</button>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200">
+              <div class="text-sm font-extrabold text-slate-900">Разом до сплати: <span id="inv-draft-total" class="text-emerald-700">0 грн</span></div>
+              <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">Створити чек на оплату</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-xs space-y-3">
+          <h3 class="text-sm font-bold text-slate-900">Виставлені чеки на оплату</h3>
+          <div id="admin-invoices-list" class="space-y-2.5"></div>
+        </div>
       </div>
 
       <!-- ADMIN TAB: SHOP SUBCATS + PRODUCTS + SELL (LITERS/PCS) -->
@@ -511,6 +561,14 @@
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Google Maps URL</label><input id="set-map" type="url" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
             <div><label class="block text-xs font-semibold text-slate-600 mb-1">Instagram / Telegram</label><input id="set-social" type="text" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /></div>
           </div>
+          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3 space-y-2">
+            <div class="text-xs font-bold text-emerald-900">Реквізити для онлайн-оплати по чеку</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div><label class="block text-[11px] font-bold text-emerald-900 mb-1">Картка або IBAN</label><input id="set-pay-card" type="text" placeholder="5168 74... або UA..." class="w-full px-3 py-2 text-xs bg-white border border-emerald-200 rounded-lg" /></div>
+              <div><label class="block text-[11px] font-bold text-emerald-900 mb-1">Отримувач (ФОП / ПІБ)</label><input id="set-pay-receiver" type="text" placeholder="ФОП Авіцина" class="w-full px-3 py-2 text-xs bg-white border border-emerald-200 rounded-lg" /></div>
+              <div><label class="block text-[11px] font-bold text-emerald-900 mb-1">Посилання Monobank / LiqPay (опц.)</label><input id="set-pay-url" type="url" placeholder="https://send.monobank.ua/..." class="w-full px-3 py-2 text-xs bg-white border border-emerald-200 rounded-lg" /></div>
+            </div>
+          </div>
           <div class="bg-sky-50 border border-sky-200 rounded-xl p-3 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div><label class="block text-xs font-bold text-sky-900 mb-1">Telegram Bot Token</label><input id="set-tg-token" type="text" class="w-full px-3 py-2 text-xs bg-white border border-sky-200 rounded-lg" /></div>
             <div><label class="block text-xs font-bold text-sky-900 mb-1">Chat ID адміна/групи</label><input id="set-tg-chat" type="text" class="w-full px-3 py-2 text-xs bg-white border border-sky-200 rounded-lg" /></div>
@@ -570,6 +628,24 @@
   </div>
 
   <!-- MODALS -->
+  <div id="modal-online-pay" class="fixed inset-0 z-50 hidden bg-slate-950/80 flex items-center justify-center p-3">
+    <div class="bg-slate-900 text-white border border-white/15 rounded-2xl shadow-2xl w-full max-w-md p-5 space-y-4">
+      <div class="flex items-center justify-between"><h3 class="font-bold text-base flex items-center gap-2"><i data-lucide="credit-card" class="w-5 h-5 text-emerald-400"></i> Оплата чеку <span id="op-ticket" class="text-amber-400 font-mono"></span></h3><button id="close-op-modal" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+      <div id="op-details" class="bg-slate-950 border border-white/10 rounded-xl p-3 text-xs space-y-1.5"></div>
+      <div id="op-card-box" class="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-3 space-y-2 text-xs">
+        <div class="font-bold text-emerald-300">Реквізити для оплати:</div>
+        <div class="flex items-center justify-between gap-2 bg-slate-950 rounded-lg px-3 py-2 border border-white/10">
+          <div><div class="font-mono font-extrabold text-sm text-white" id="op-card-num">Не вказано</div><div class="text-[11px] text-slate-400" id="op-receiver"></div></div>
+          <button id="btn-copy-pay-card" type="button" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-[11px] font-bold">Копіювати</button>
+        </div>
+      </div>
+      <div class="space-y-2">
+        <a id="op-ext-link" href="#" target="_blank" rel="noopener" class="hidden w-full py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-sm text-center flex items-center justify-center gap-2"><i data-lucide="external-link" class="w-4 h-4"></i> Оплатити карткою / Apple Pay</a>
+        <button id="btn-confirm-client-paid" type="button" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2"><i data-lucide="check-circle-2" class="w-4 h-4"></i> Підтвердити оплату (Я оплатив)</button>
+      </div>
+    </div>
+  </div>
+
   <div id="modal-sell-product" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-3">
     <div class="bg-white text-slate-900 rounded-2xl shadow-2xl w-full max-w-sm p-5 space-y-4">
       <div class="flex items-center justify-between"><h3 class="font-bold text-base">Пробити продаж через касу</h3><button id="close-sell-modal" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
@@ -624,7 +700,7 @@
 
   <div id="modal-receipt" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-2 sm:p-4">
     <div class="bg-white text-slate-900 rounded-2xl shadow-2xl w-full max-w-2xl max-h-[94vh] flex flex-col overflow-hidden">
-      <div class="px-4 py-3 border-b flex items-center justify-between bg-slate-50 no-print"><h3 class="font-bold text-sm">Чек / Акт робіт</h3><div class="flex gap-2"><button id="btn-print-now" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> Друк</button><button id="close-receipt-modal" class="p-1.5 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div></div>
+      <div class="px-4 py-3 border-b flex items-center justify-between bg-slate-50 no-print"><h3 class="font-bold text-sm">Чек / Акт робіт</h3><div class="flex gap-2"><button id="btn-rec-make-invoice" type="button" class="px-3.5 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="credit-card" class="w-4 h-4"></i> Виставити на оплату</button><button id="btn-print-now" class="px-3.5 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="printer" class="w-4 h-4"></i> Друк</button><button id="close-receipt-modal" class="p-1.5 text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div></div>
       <div class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
         <div class="bg-amber-50 border border-amber-200 rounded-xl p-3 space-y-2 no-print">
           <div class="text-xs font-bold text-amber-900">Додати роботу або запчастину до чеку:</div>
@@ -727,6 +803,8 @@
         ],
         shopOrders: [],
         shopSales: [],
+        invoices: [],
+        nextInvoice: 101,
         chats: {
           '675123344': { name: 'Олег Сидоренко', phone: '+380 67 512 33 44', messages: [{ from: 'client', text: 'Добрий день, чи є олива 5W-30 на розлив?', time: '10:15' }] }
         },
@@ -749,7 +827,8 @@
           name: 'СТО Авіцина', subtitle: 'Шиномонтаж · Мийка (2 пости) · СТО · Магазин',
           phone: '+380 67 000 00 00', hours: 'Пн–Нд: 08:00 – 16:00',
           address: 'м. Нікополь, вул. Електрометалургів, 15', mapUrl: 'https://maps.google.com', social: '@sto_avitsyna',
-          tgToken: '', tgChatId: '', tgBotName: 'Avitsyna_sto_bot'
+          tgToken: '', tgChatId: '', tgBotName: 'Avitsyna_sto_bot',
+          payCard: '5168 7400 0000 0000', payReceiver: 'ФОП Авіцина', payUrl: ''
         },
         categories: {
           tire: { id: 'tire', name: 'Шиномонтаж', icon: 'disc', capacity: 1, services: [
@@ -808,7 +887,7 @@
     const upcomingDates = getUpcomingDates(7);
     let selectedDate = upcomingDates[0].iso, selectedTime = '', adminCatFilter = 'all';
     let shopCatFilter = 'Усі', cart = [], activeAdminChatKey = '675123344', viberPopupKey = '', dirWorkerFilter = 'all';
-    let selectedClientPhones = new Set(), activeReceiptOrderId = null, deleteTargetId = null;
+    let selectedClientPhones = new Set(), activeReceiptOrderId = null, deleteTargetId = null, invDraftItems = [], activePayInvoiceId = null;
 
     function bookingTotal(b) {
       const sub = (b.services || []).reduce((s, x) => s + (Number(x.price) || 0), 0);
@@ -877,12 +956,13 @@
 
     function switchClientTab(tab) {
       clientTab = tab;
-      ['book','shop','cabinet','reviews','contacts'].forEach(t => document.getElementById('ctab-' + t).classList.toggle('hidden', t !== tab));
+      ['book','shop','cabinet','pay','reviews','contacts'].forEach(t => document.getElementById('ctab-' + t).classList.toggle('hidden', t !== tab));
       document.querySelectorAll('.ctab-btn').forEach(b => {
         const act = b.dataset.ctab === tab;
         b.className = `ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1 ${act ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:text-white'}`;
       });
       if (tab === 'shop') renderClientShop();
+      if (tab === 'pay') renderClientInvoices();
       if (tab === 'reviews') renderClientReviews();
       if (tab === 'contacts') renderContactsPage();
       lucide.createIcons();
@@ -1141,10 +1221,11 @@
         const act = b.dataset.admintab === adminTab;
         b.className = `admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 ${act ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600'}`;
       });
-      ['bookings','shop','chat','slots','clients','prices','news','reviews','settings'].forEach(t => document.getElementById('admintab-' + t).classList.toggle('hidden', adminTab !== t));
+      ['bookings','invoices','shop','chat','slots','clients','prices','news','reviews','settings'].forEach(t => document.getElementById('admintab-' + t).classList.toggle('hidden', adminTab !== t));
       document.getElementById('sound-label').textContent = state.soundEnabled ? 'Звук: Увімк.' : 'Звук: Вимк.';
 
       if (adminTab === 'bookings') renderAdminBookingsTab();
+      if (adminTab === 'invoices') renderAdminInvoicesTab();
       if (adminTab === 'shop') renderAdminShopTab();
       if (adminTab === 'chat') renderAdminChatTab();
       if (adminTab === 'slots') renderAdminSlotsTab();
@@ -1155,6 +1236,86 @@
       if (adminTab === 'settings') renderAdminSettingsTab();
       renderNotificationsList();
       lucide.createIcons();
+    }
+
+    const INV_STATUS_META = {
+      pending: { label: 'Очікує оплати', cls: 'bg-amber-100 text-amber-800' },
+      checking: { label: 'Клієнт оплатив (перевірка)', cls: 'bg-sky-100 text-sky-800' },
+      paid: { label: 'Оплачено ✓', cls: 'bg-emerald-100 text-emerald-800' }
+    };
+
+    function renderClientInvoices(queryOverride) {
+      const rawQ = (queryOverride !== undefined ? queryOverride : (document.getElementById('pay-search-inp')?.value || '')).trim();
+      const q = rawQ.toLowerCase(), pk = normPhone(rawQ);
+      const list = (state.invoices || []).filter(inv => {
+        if (!q) return inv.status !== 'paid';
+        return inv.ticket.toLowerCase().includes(q) || (pk && normPhone(inv.clientPhone) === pk) || (inv.clientName || '').toLowerCase().includes(q);
+      });
+      const box = document.getElementById('client-invoices-list');
+      if (!list.length) {
+        box.innerHTML = '<div class="bg-slate-900 border border-white/10 rounded-2xl p-6 text-center text-xs text-slate-400">Активних чеків на оплату не знайдено. Введіть номер чеку або ваш телефон.</div>';
+        return;
+      }
+      box.innerHTML = list.map(inv => {
+        const st = INV_STATUS_META[inv.status] || INV_STATUS_META.pending;
+        return `<div class="bg-slate-900 border border-white/10 rounded-2xl p-4 space-y-2.5 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div><span class="font-mono font-extrabold text-amber-400 text-sm">${inv.ticket}</span> · <strong class="text-white">${inv.clientName}</strong> ${inv.carModel ? `(${inv.carModel})` : ''}</div>
+            <span class="px-2.5 py-0.5 rounded-full font-bold text-[10px] ${st.cls}">${st.label}</span>
+          </div>
+          <div class="bg-slate-950 rounded-xl p-2.5 space-y-1 text-slate-300">${(inv.items||[]).map(it=>`<div class="flex justify-between"><span>${it.name}</span><span class="font-bold text-white">${Number(it.price).toLocaleString('uk-UA')} грн</span></div>`).join('')}</div>
+          <div class="flex items-center justify-between pt-1">
+            <div class="text-base font-extrabold text-emerald-400">До сплати: ${Number(inv.total).toLocaleString('uk-UA')} грн</div>
+            ${inv.status !== 'paid' ? `<button data-open-pay="${inv.id}" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">Оплатити онлайн</button>` : '<span class="text-emerald-400 font-bold">Сплачено</span>'}
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function openOnlinePayModal(invId) {
+      const inv = (state.invoices || []).find(x => x.id === invId); if (!inv) return;
+      activePayInvoiceId = inv.id;
+      document.getElementById('op-ticket').textContent = inv.ticket;
+      document.getElementById('op-details').innerHTML = `<div>Клієнт: <strong>${inv.clientName}</strong></div>${inv.carModel?`<div>Авто: ${inv.carModel}</div>`:''}<div class="pt-1 border-t border-white/10 space-y-1">${(inv.items||[]).map(it=>`<div class="flex justify-between"><span>${it.name}</span><span>${it.price} грн</span></div>`).join('')}</div><div class="pt-1 border-t border-white/10 font-extrabold text-sm text-emerald-400 flex justify-between"><span>РАЗОМ:</span><span>${Number(inv.total).toLocaleString('uk-UA')} грн</span></div>`;
+      const s = state.settings || {};
+      document.getElementById('op-card-num').textContent = s.payCard || 'Реквізити уточнюйте у адміна';
+      document.getElementById('op-receiver').textContent = s.payReceiver ? `Отримувач: ${s.payReceiver}` : '';
+      const ext = document.getElementById('op-ext-link');
+      if (s.payUrl) { ext.href = s.payUrl; ext.classList.remove('hidden'); } else { ext.classList.add('hidden'); }
+      document.getElementById('modal-online-pay').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function renderInvoiceDraftItems() {
+      const tot = invDraftItems.reduce((s, x) => s + Number(x.price || 0), 0);
+      document.getElementById('inv-draft-total').textContent = `${tot.toLocaleString('uk-UA')} грн`;
+      document.getElementById('inv-draft-items').innerHTML = invDraftItems.map((it, idx) =>
+        `<div class="flex items-center justify-between bg-white border border-slate-200 rounded-lg px-3 py-1.5"><span>${it.name} — <strong>${it.price} грн</strong></span><button type="button" data-rm-inv-draft="${idx}" class="text-rose-600 font-bold">✕</button></div>`
+      ).join('');
+    }
+
+    function renderAdminInvoicesTab() {
+      renderInvoiceDraftItems();
+      const list = state.invoices || [];
+      document.getElementById('admin-invoices-list').innerHTML = list.length ? list.map(inv => {
+        const st = INV_STATUS_META[inv.status] || INV_STATUS_META.pending;
+        return `<div class="border border-slate-200 rounded-xl p-3 space-y-2 text-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div><span class="font-mono font-extrabold text-slate-900">${inv.ticket}</span> · <strong>${inv.clientName}</strong> (${inv.clientPhone}) ${inv.carModel ? `· ${inv.carModel}` : ''}</div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${st.cls}">${st.label}</span>
+              <span class="font-extrabold text-sm text-emerald-700">${Number(inv.total).toLocaleString('uk-UA')} грн</span>
+            </div>
+          </div>
+          <div class="text-slate-600">${(inv.items||[]).map(it=>`${it.name} (${it.price} грн)`).join(', ')}</div>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${inv.status !== 'paid' ? `<button data-mark-inv-paid="${inv.id}" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">Підтвердити оплату</button>` : ''}
+            <button data-copy-inv-link="${inv.ticket}" class="px-3 py-1 rounded-lg bg-slate-900 text-white font-bold">Копіювати посилання</button>
+            <button data-tg-inv="${inv.id}" class="px-3 py-1 rounded-lg bg-sky-500 text-slate-950 font-bold">Надіслати в Telegram</button>
+            <button data-del-inv="${inv.id}" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Видалити</button>
+          </div>
+        </div>`;
+      }).join('') : '<div class="text-xs text-slate-400">Чеків на оплату ще не створено.</div>';
     }
 
     function renderAdminBookingsTab() {
@@ -1357,6 +1518,9 @@
       document.getElementById('set-social').value = s.social || '';
       document.getElementById('set-tg-token').value = s.tgToken || ''; document.getElementById('set-tg-chat').value = s.tgChatId || '';
       document.getElementById('set-tg-botname').value = s.tgBotName || 'Avitsyna_sto_bot';
+      document.getElementById('set-pay-card').value = s.payCard || '';
+      document.getElementById('set-pay-receiver').value = s.payReceiver || '';
+      document.getElementById('set-pay-url').value = s.payUrl || '';
     }
 
     function renderNotificationsList() {
@@ -1386,8 +1550,9 @@
       const totalRev = valid.reduce((s, b) => s + bookingTotal(b), 0);
       const shopRev = (state.shopOrders || []).filter(o => o.total).reduce((s, o) => s + Number(o.total || 0), 0);
       const cashRev = (state.shopSales || []).reduce((s, o) => s + Number(o.total || 0), 0);
+      const invRev = (state.invoices || []).filter(i => i.status === 'paid' && !i.bookingId).reduce((s, i) => s + Number(i.total || 0), 0);
       document.getElementById('director-kpis').innerHTML = [
-        { l: 'Виручка (Сервіс+Магазин)', v: (totalRev + shopRev + cashRev).toLocaleString('uk-UA') + ' грн', c: 'text-emerald-400' },
+        { l: 'Виручка (Сервіс+Магазин)', v: (totalRev + shopRev + cashRev + invRev).toLocaleString('uk-UA') + ' грн', c: 'text-emerald-400' },
         { l: 'Усього замовлень', v: valid.length, c: 'text-white' },
         { l: 'Виконано робіт', v: valid.filter(b => b.status === 'done').length, c: 'text-amber-400' },
         { l: 'Звітів адміна', v: (state.directorReports || []).length, c: 'text-sky-400' }
@@ -1752,6 +1917,96 @@
       document.getElementById('dir-rep-comment').value = ''; saveState(); document.getElementById('modal-director-report').classList.add('hidden'); showToastMsg('Детальний звіт відправлено директору!');
     });
 
+    // Online Payment & Admin Invoices Events
+    document.getElementById('form-find-invoice').addEventListener('submit', e => { e.preventDefault(); renderClientInvoices(); });
+    document.getElementById('client-invoices-list').addEventListener('click', e => { const b = e.target.closest('[data-open-pay]'); if (b) openOnlinePayModal(b.dataset.openPay); });
+    document.getElementById('close-op-modal').addEventListener('click', () => document.getElementById('modal-online-pay').classList.add('hidden'));
+    document.getElementById('btn-copy-pay-card').addEventListener('click', () => {
+      const txt = document.getElementById('op-card-num').textContent;
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
+      showToastMsg('Реквізити скопійовано!');
+    });
+    document.getElementById('btn-confirm-client-paid').addEventListener('click', () => {
+      const inv = (state.invoices || []).find(x => x.id === activePayInvoiceId); if (!inv) return;
+      inv.status = 'checking';
+      state.notifications.unshift({ id: 'npay_' + Date.now(), text: `💳 Клієнт підтвердив оплату чеку ${inv.ticket} (${inv.total} грн)`, read: false });
+      saveState(); updateUnreadBadge(); playLoudAlert();
+      document.getElementById('modal-online-pay').classList.add('hidden');
+      renderClientInvoices();
+      showToastMsg('Оплату надіслано на перевірку адміністратору!');
+    });
+
+    document.getElementById('btn-inv-add-item').addEventListener('click', () => {
+      const nm = document.getElementById('inv-item-name').value.trim(), pr = Number(document.getElementById('inv-item-price').value) || 0;
+      if (!nm) return;
+      invDraftItems.push({ name: nm, price: pr });
+      document.getElementById('inv-item-name').value = ''; document.getElementById('inv-item-price').value = '';
+      renderInvoiceDraftItems();
+    });
+    document.getElementById('inv-draft-items').addEventListener('click', e => {
+      const rm = e.target.closest('[data-rm-inv-draft]');
+      if (rm) { invDraftItems.splice(Number(rm.dataset.rmInvDraft), 1); renderInvoiceDraftItems(); }
+    });
+    document.getElementById('form-create-invoice').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!invDraftItems.length) { showToastMsg('Додайте хоча б одну позицію в чек!'); return; }
+      const total = invDraftItems.reduce((s, x) => s + Number(x.price || 0), 0);
+      state.invoices = state.invoices || [];
+      state.nextInvoice = state.nextInvoice || 101;
+      const inv = {
+        id: 'inv_' + Date.now(),
+        ticket: '#ЧК-' + state.nextInvoice++,
+        clientName: document.getElementById('inv-name').value.trim(),
+        clientPhone: document.getElementById('inv-phone').value.trim(),
+        carModel: document.getElementById('inv-car').value.trim(),
+        items: [...invDraftItems],
+        total,
+        status: 'pending',
+        createdAt: new Date().toLocaleString('uk-UA')
+      };
+      state.invoices.unshift(inv);
+      invDraftItems = []; e.target.reset();
+      saveState(); renderAdminInvoicesTab(); showToastMsg(`Чек ${inv.ticket} створено!`);
+    });
+    document.getElementById('admin-invoices-list').addEventListener('click', e => {
+      const paid = e.target.closest('[data-mark-inv-paid]'), cpy = e.target.closest('[data-copy-inv-link]'), tg = e.target.closest('[data-tg-inv]'), del = e.target.closest('[data-del-inv]');
+      if (paid) { const inv = state.invoices.find(x=>x.id===paid.dataset.markInvPaid); if(inv){ inv.status='paid'; saveState(); renderAdminInvoicesTab(); showToastMsg('Оплату підтверджено!'); } }
+      if (cpy) { const url = `${window.location.origin}/?pay=${encodeURIComponent(cpy.dataset.copyInvLink)}`; if(navigator.clipboard) navigator.clipboard.writeText(url).catch(()=>{}); showToastMsg(`Посилання скопійовано (${cpy.dataset.copyInvLink})`); }
+      if (tg) {
+        const inv = state.invoices.find(x=>x.id===tg.dataset.tgInv);
+        if (!inv) return;
+        const pk = normPhone(inv.clientPhone), cid = state.clientBooks[pk]?.tgChatId;
+        const msg = `💳 Чек на оплату ${inv.ticket} від ${state.settings.name}\nСума: ${inv.total} грн\nОплатити онлайн: ${window.location.origin}/?pay=${encodeURIComponent(inv.ticket)}`;
+        if (cid && window.sendTgBroadcast) { window.sendTgBroadcast([cid], msg); }
+        else { showToastMsg(cid ? 'У серверній версії надіслано в Telegram' : 'У клієнта не підключено Telegram-бот'); }
+      }
+      if (del) { state.invoices = state.invoices.filter(x=>x.id!==del.dataset.delInv); saveState(); renderAdminInvoicesTab(); }
+    });
+    document.getElementById('btn-rec-make-invoice')?.addEventListener('click', () => {
+      const b = state.bookings.find(x => x.id === activeReceiptOrderId); if (!b) return;
+      state.invoices = state.invoices || [];
+      const existing = state.invoices.find(x => x.bookingId === b.id);
+      if (existing) { showToastMsg(`Чек ${existing.ticket} вже виставлено!`); return; }
+      state.nextInvoice = state.nextInvoice || 101;
+      const inv = {
+        id: 'inv_' + Date.now(),
+        bookingId: b.id,
+        ticket: '#ЧК-' + state.nextInvoice++,
+        clientName: b.clientName,
+        clientPhone: b.clientPhone,
+        carModel: `${b.carModel} (${b.carPlate})`,
+        items: (b.services || []).map(s => ({ name: s.name, price: s.price })),
+        total: bookingTotal(b),
+        status: 'pending',
+        createdAt: new Date().toLocaleString('uk-UA')
+      };
+      state.invoices.unshift(inv);
+      saveState();
+      document.getElementById('modal-receipt').classList.add('hidden');
+      adminTab = 'invoices'; renderAdmin();
+      showToastMsg(`Створено чек на оплату ${inv.ticket}!`);
+    });
+
     document.getElementById('btn-rec-add').addEventListener('click', () => { const b = state.bookings.find(x => x.id === activeReceiptOrderId), nm = document.getElementById('rec-add-name').value.trim(), pr = Number(document.getElementById('rec-add-price').value)||0; if (b && nm) { b.services.push({name:nm, price:pr}); document.getElementById('rec-add-name').value=''; document.getElementById('rec-add-price').value=''; saveState(); renderReceiptModal(); renderAdmin(); } });
     document.getElementById('print-receipt-area').addEventListener('click', e => { const rm = e.target.closest('[data-rec-rm]'); if (!rm) return; const b = state.bookings.find(x => x.id === activeReceiptOrderId); if (b) { b.services.splice(Number(rm.dataset.recRm),1); saveState(); renderReceiptModal(); renderAdmin(); } });
     document.getElementById('btn-print-now').addEventListener('click', () => window.print());
@@ -1798,7 +2053,7 @@
     document.getElementById('admin-staff-list').addEventListener('click', e => { const d = e.target.closest('[data-del-staff]'); if (!d) return; state.staff = state.staff.filter(x=>x.id!==d.dataset.delStaff); saveState(); renderAdminSettingsTab(); });
     document.getElementById('form-admin-pass').addEventListener('submit', e => { e.preventDefault(); state.adminPassword = document.getElementById('new-admin-pass').value.trim(); saveState(); e.target.reset(); showToastMsg('Пароль адміна оновлено!'); });
     document.getElementById('form-director-pass').addEventListener('submit', e => { e.preventDefault(); state.directorPassword = document.getElementById('new-director-pass').value.trim(); saveState(); e.target.reset(); showToastMsg('Пароль директора оновлено!'); });
-    document.getElementById('form-sto-settings').addEventListener('submit', e => { e.preventDefault(); state.settings = { name:document.getElementById('set-name').value.trim(), subtitle:document.getElementById('set-sub').value.trim(), phone:document.getElementById('set-phone').value.trim(), hours:document.getElementById('set-hours').value.trim(), address:document.getElementById('set-address').value.trim(), mapUrl:document.getElementById('set-map').value.trim(), social:document.getElementById('set-social').value.trim(), tgToken:document.getElementById('set-tg-token').value.trim(), tgChatId:document.getElementById('set-tg-chat').value.trim(), tgBotName:document.getElementById('set-tg-botname').value.trim().replace(/^@/,'') || 'Avitsyna_sto_bot' }; saveState(); applyBranding(); showToastMsg('Налаштування збережено'); });
+    document.getElementById('form-sto-settings').addEventListener('submit', e => { e.preventDefault(); state.settings = { name:document.getElementById('set-name').value.trim(), subtitle:document.getElementById('set-sub').value.trim(), phone:document.getElementById('set-phone').value.trim(), hours:document.getElementById('set-hours').value.trim(), address:document.getElementById('set-address').value.trim(), mapUrl:document.getElementById('set-map').value.trim(), social:document.getElementById('set-social').value.trim(), tgToken:document.getElementById('set-tg-token').value.trim(), tgChatId:document.getElementById('set-tg-chat').value.trim(), tgBotName:document.getElementById('set-tg-botname').value.trim().replace(/^@/,'') || 'Avitsyna_sto_bot', payCard:document.getElementById('set-pay-card').value.trim(), payReceiver:document.getElementById('set-pay-receiver').value.trim(), payUrl:document.getElementById('set-pay-url').value.trim() }; saveState(); applyBranding(); showToastMsg('Налаштування збережено'); });
 
     document.getElementById('director-login-form').addEventListener('submit', e => { e.preventDefault(); if (document.getElementById('director-pass-input').value.trim() === (state.directorPassword || '7777')) { directorUnlocked = true; document.getElementById('director-login-err').classList.add('hidden'); renderDirectorGate(); } else { document.getElementById('director-login-err').classList.remove('hidden'); } });
     document.getElementById('btn-director-logout').addEventListener('click', () => { directorUnlocked = false; renderDirectorGate(); });
@@ -1809,6 +2064,7 @@
 
     document.getElementById('btn-download-apk')?.addEventListener('click', () => { if (window.location.protocol.startsWith('http') && window.location.pathname === '/') { window.location.href = '/STO_Avicina.apk'; } else { showToastMsg('Завантаження STO_Avicina.apk працює на вашому сайті Render!'); } });
     switchRole('client');
+    try { const qp = new URLSearchParams(window.location.search).get('pay'); if (qp) { switchClientTab('pay'); document.getElementById('pay-search-inp').value = qp; renderClientInvoices(qp); } } catch(e){}
     updateUnreadBadge();
   </script>
 <script>
@@ -1834,6 +2090,7 @@
         staff: state.staff,
         news: state.news,
         reviews: state.reviews,
+        invoices: state.invoices,
         blockedSlots: state.blockedSlots,
         directorReports: state.directorReports,
         shopSubcats: state.shopSubcats,
@@ -1853,6 +2110,7 @@
     if (Array.isArray(db.staff)) state.staff = db.staff;
     if (Array.isArray(db.news)) state.news = db.news;
     if (Array.isArray(db.reviews)) state.reviews = db.reviews;
+    if (Array.isArray(db.invoices)) state.invoices = db.invoices;
     if (Array.isArray(db.blockedSlots)) state.blockedSlots = db.blockedSlots;
     if (Array.isArray(db.directorReports)) state.directorReports = db.directorReports;
     if (Array.isArray(db.shopSubcats)) state.shopSubcats = db.shopSubcats;
@@ -1911,6 +2169,7 @@
   });
 })();
 </script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
