@@ -1133,14 +1133,39 @@
       paid: { label: 'Оплачено ✓', cls: 'bg-emerald-100 text-emerald-800' }
     };
 
+    function normTicketStr(s) {
+      return String(s || '').toLowerCase().replace(/^#/, '').replace(/а/g,'a').replace(/в/g,'b').replace(/к/g,'k').replace(/с/g,'c').replace(/е/g,'e').replace(/о/g,'o').replace(/р/g,'p').replace(/х/g,'x').trim();
+    }
+    function getAllPayableInvoices() {
+      const invs = [...(state.invoices || [])];
+      const coveredBookingIds = new Set(invs.map(x => x.bookingId).filter(Boolean));
+      const coveredTickets = new Set(invs.map(x => normTicketStr(x.ticket)));
+      (state.bookings || []).forEach(b => {
+        if (b.status === 'cancelled') return;
+        if (coveredBookingIds.has(b.id) || coveredTickets.has(normTicketStr(b.ticket))) return;
+        invs.push({
+          id: 'bk_inv_' + b.id,
+          bookingId: b.id,
+          isVirtualBooking: true,
+          ticket: b.ticket,
+          clientName: b.clientName,
+          clientPhone: b.clientPhone,
+          carModel: `${b.carModel || ''} ${b.carPlate ? '(' + b.carPlate + ')' : ''}`.trim(),
+          items: (b.services || []).map(s => ({ name: s.name, price: s.price })),
+          total: bookingTotal(b),
+          status: 'pending'
+        });
+      });
+      return invs;
+    }
     function renderClientInvoices(queryOverride) {
       const rawQ = (queryOverride !== undefined ? queryOverride : (document.getElementById('pay-search-inp')?.value || '')).trim();
-      const q = rawQ.toLowerCase(), pk = normPhone(rawQ);
-      const qClean = q.replace(/^#/, '');
-      const list = (state.invoices || []).filter(inv => {
+      const q = rawQ.toLowerCase(), pk = normPhone(rawQ), qNorm = normTicketStr(rawQ);
+      const all = getAllPayableInvoices();
+      const list = all.filter(inv => {
         if (!q) return inv.status !== 'paid';
-        const tClean = (inv.ticket || '').toLowerCase().replace(/^#/, '');
-        return (inv.ticket || '').toLowerCase().includes(q) || (qClean && tClean.includes(qClean)) || (pk.length >= 6 && normPhone(inv.clientPhone) === pk) || (inv.clientName || '').toLowerCase().includes(q);
+        const tNorm = normTicketStr(inv.ticket);
+        return (qNorm && tNorm.includes(qNorm)) || (pk.length >= 6 && normPhone(inv.clientPhone) === pk) || (inv.clientName || '').toLowerCase().includes(q);
       });
       const box = document.getElementById('client-invoices-list');
       if (!list.length) {
@@ -1164,7 +1189,15 @@
     }
 
     function openOnlinePayModal(invId) {
-      const inv = (state.invoices || []).find(x => x.id === invId); if (!inv) return;
+      let inv = (state.invoices || []).find(x => x.id === invId);
+      if (!inv) {
+        const virt = getAllPayableInvoices().find(x => x.id === invId);
+        if (!virt) return;
+        inv = { ...virt, id: 'inv_' + Date.now(), isVirtualBooking: false, createdAt: new Date().toLocaleString('uk-UA') };
+        state.invoices = state.invoices || [];
+        state.invoices.unshift(inv);
+        saveState();
+      }
       activePayInvoiceId = inv.id;
       document.getElementById('op-ticket').textContent = inv.ticket;
       document.getElementById('op-details').innerHTML = `<div>Клієнт: <strong>${inv.clientName}</strong></div>${inv.carModel?`<div>Авто: ${inv.carModel}</div>`:''}<div class="pt-1 border-t border-white/10 space-y-1">${(inv.items||[]).map(it=>`<div class="flex justify-between"><span>${it.name}</span><span>${it.price} грн</span></div>`).join('')}</div><div class="pt-1 border-t border-white/10 font-extrabold text-sm text-emerald-400 flex justify-between"><span>РАЗОМ:</span><span>${Number(inv.total).toLocaleString('uk-UA')} грн</span></div>`;
@@ -1499,6 +1532,14 @@
       const phoneVal = document.getElementById('bk-phone').value.trim(), disc = getClientDiscountByPhone(phoneVal), pk = normPhone(phoneVal);
       const booking = { id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: selectedCategory, date: selectedDate, time: selectedTime, durationSlots: slotsNeeded, durationMinutes: totalMins, clientName: document.getElementById('bk-name').value.trim(), clientPhone: phoneVal, carModel: document.getElementById('bk-car').value.trim(), carPlate: document.getElementById('bk-plate').value.trim().toUpperCase(), notes: document.getElementById('bk-notes').value.trim(), discountApplied: disc, status: 'new', services: chosen.map(s => ({ name: s.name, price: s.price, duration: s.duration || 60 })) };
       state.bookings.unshift(booking);
+      state.invoices = state.invoices || [];
+      state.invoices.unshift({
+        id: 'inv_' + Date.now(), bookingId: booking.id, ticket: booking.ticket,
+        clientName: booking.clientName, clientPhone: booking.clientPhone,
+        carModel: `${booking.carModel} (${booking.carPlate})`,
+        items: booking.services.map(s => ({ name: s.name, price: s.price })),
+        total: bookingTotal(booking), status: 'pending', createdAt: new Date().toLocaleString('uk-UA')
+      });
       state.invoices = state.invoices || [];
       const bkInv = {
         id: 'inv_' + Date.now(),
