@@ -33,7 +33,7 @@
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
 
   <!-- Preview Switcher (hidden automatically in standalone apps) -->
-  <div id="preview-role-bar" class="bg-slate-900 border-b border-white/10 px-3 py-1.5 no-print">
+  <div id="preview-role-bar" style="display:none" class="bg-slate-900 border-b border-white/10 px-3 py-1.5 no-print">
     <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px]">
       <span class="text-slate-400 hidden lg:inline">Прев'ю (<code class="text-amber-400">/</code>, <code class="text-amber-400">/master</code>, <code class="text-amber-400">/tire</code>, <code class="text-amber-400">/wash</code>, <code class="text-amber-400">/admin</code>, <code class="text-amber-400">/director</code>):</span>
       <div class="flex items-center gap-1 overflow-x-auto">
@@ -1270,9 +1270,11 @@
     function renderClientInvoices(queryOverride) {
       const rawQ = (queryOverride !== undefined ? queryOverride : (document.getElementById('pay-search-inp')?.value || '')).trim();
       const q = rawQ.toLowerCase(), pk = normPhone(rawQ);
+      const qClean = q.replace(/^#/, '');
       const list = (state.invoices || []).filter(inv => {
         if (!q) return inv.status !== 'paid';
-        return inv.ticket.toLowerCase().includes(q) || (pk && normPhone(inv.clientPhone) === pk) || (inv.clientName || '').toLowerCase().includes(q);
+        const tClean = (inv.ticket || '').toLowerCase().replace(/^#/, '');
+        return (inv.ticket || '').toLowerCase().includes(q) || (qClean && tClean.includes(qClean)) || (pk.length >= 6 && normPhone(inv.clientPhone) === pk) || (inv.clientName || '').toLowerCase().includes(q);
       });
       const box = document.getElementById('client-invoices-list');
       if (!list.length) {
@@ -2156,30 +2158,20 @@
     try { const qp = new URLSearchParams(window.location.search).get('pay'); if (qp) { switchClientTab('pay'); document.getElementById('pay-search-inp').value = qp; renderClientInvoices(qp); } } catch(e){}
     updateUnreadBadge();
   </script>
-<script>
-(function(){
-  const origOpen = window.openOnlinePayModal;
-  if (origOpen) {
-    window.openOnlinePayModal = function(invId) {
-      origOpen(invId);
-      fetch('/api/pay/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ invoiceId: invId }) })
-        .then(r => r.json()).then(d => {
-          const ext = document.getElementById('op-ext-link');
-          if (d && d.url && ext) { ext.href = d.url; ext.classList.remove('hidden'); }
-        }).catch(()=>{});
-    };
-  }
-})();
-</script>
-<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
-<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 
 <script>
 (function(){
-  const origOpen = window.openOnlinePayModal;
-  if (origOpen) {
+  window.sendTgBroadcast = function(chatIds, text) {
+    fetch('/api/broadcast-tg', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ chatIds, text })
+    }).then(r => r.json()).then(d => showToastMsg(`Надіслано в Telegram: ${d.sent || 0} клієнтам`)).catch(()=>{});
+  };
+  const origOpenPay = window.openOnlinePayModal;
+  if (origOpenPay) {
     window.openOnlinePayModal = function(invId) {
-      origOpen(invId);
+      origOpenPay(invId);
       fetch('/api/pay/create', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ invoiceId: invId }) })
         .then(r => r.json()).then(d => {
           const ext = document.getElementById('op-ext-link');
@@ -2187,6 +2179,112 @@
         }).catch(()=>{});
     };
   }
+  const origSave = window.saveState;
+  window.saveState = function() {
+    if (origSave) origSave();
+    fetch('/api/state', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        nextTicket: state.nextTicket,
+        nextInvoice: state.nextInvoice,
+        bookings: state.bookings,
+        categories: state.categories,
+        settings: state.settings,
+        clientBooks: state.clientBooks,
+        staff: state.staff,
+        news: state.news,
+        reviews: state.reviews,
+        invoices: state.invoices,
+        blockedSlots: state.blockedSlots,
+        directorReports: state.directorReports,
+        shopSubcats: state.shopSubcats,
+        products: state.products,
+        shopOrders: state.shopOrders,
+        shopSales: state.shopSales,
+        chats: state.chats,
+        adminPassword: state.adminPassword,
+        directorPassword: state.directorPassword
+      })
+    }).catch(()=>{});
+  };
+  function applyDB(db) {
+    if (!db) return;
+    if (db.nextTicket) state.nextTicket = db.nextTicket;
+    if (db.nextInvoice) state.nextInvoice = db.nextInvoice;
+    if (db.categories) state.categories = db.categories;
+    if (db.settings) state.settings = db.settings;
+    if (db.clientBooks) state.clientBooks = db.clientBooks;
+    if (Array.isArray(db.staff)) state.staff = db.staff;
+    if (Array.isArray(db.news)) state.news = db.news;
+    if (Array.isArray(db.reviews)) state.reviews = db.reviews;
+    if (Array.isArray(db.invoices)) state.invoices = db.invoices;
+    if (Array.isArray(db.blockedSlots)) state.blockedSlots = db.blockedSlots;
+    if (Array.isArray(db.directorReports)) state.directorReports = db.directorReports;
+    if (Array.isArray(db.shopSubcats)) state.shopSubcats = db.shopSubcats;
+    if (Array.isArray(db.products)) state.products = db.products;
+    if (Array.isArray(db.shopOrders)) state.shopOrders = db.shopOrders;
+    if (Array.isArray(db.shopSales)) state.shopSales = db.shopSales;
+    if (db.chats) state.chats = db.chats;
+    if (db.adminPassword) state.adminPassword = db.adminPassword;
+    if (db.directorPassword) state.directorPassword = db.directorPassword;
+    if (Array.isArray(db.bookings) && db.bookings.length) state.bookings = db.bookings;
+  }
+  function countAllChatMsgs(chats) {
+    return Object.values(chats || {}).reduce((s, c) => s + (c.messages || []).length, 0);
+  }
+  function refreshAfterSync() {
+    switchRole(activeRole);
+    try {
+      const qp = new URLSearchParams(window.location.search).get('pay');
+      if (qp && activeRole === 'client') {
+        const inp = document.getElementById('pay-search-inp');
+        if (inp && !inp.value) inp.value = qp;
+        if (clientTab === 'pay') renderClientInvoices(inp ? inp.value : qp);
+      }
+    } catch(e){}
+  }
+  async function pullState(){
+    try {
+      const r = await fetch('/api/state');
+      if (!r.ok) return;
+      applyDB(await r.json());
+      refreshAfterSync();
+    } catch(e){}
+  }
+  window.addEventListener('DOMContentLoaded', () => {
+    pullState();
+    if (window.EventSource) {
+      const es = new EventSource('/api/events');
+      es.addEventListener('sync', e => {
+        const db = JSON.parse(e.data);
+        const prevCount = state.bookings.length;
+        const prevShop = (state.shopOrders || []).length;
+        const prevReps = (state.directorReports || []).length;
+        const prevChats = countAllChatMsgs(state.chats);
+        applyDB(db);
+        if (activeRole === 'admin') {
+          if (state.bookings.length > prevCount || (state.shopOrders || []).length > prevShop) {
+            playLoudAlert();
+            showToastMsg('Нова заявка або замовлення запчастин!');
+          }
+          if (countAllChatMsgs(state.chats) > prevChats) {
+            const keys = Object.keys(state.chats || {});
+            const lastKey = keys.find(k => (state.chats[k].messages || []).slice(-1)[0]?.from === 'client') || keys[0];
+            if (lastKey) {
+              const lastMsg = (state.chats[lastKey].messages || []).slice(-1)[0];
+              if (lastMsg) showViberPopup(lastKey, state.chats[lastKey].name || lastKey, lastMsg.text);
+            }
+          }
+        }
+        if (activeRole === 'director' && (state.directorReports || []).length > prevReps) {
+          playLoudAlert();
+          showToastMsg('Отримано новий звіт від адміністратора!');
+        }
+        refreshAfterSync();
+      });
+    }
+  });
 })();
 </script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
