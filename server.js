@@ -181,7 +181,7 @@ const server = http.createServer((req, res) => {
         }
         if (s.liqpayPub && s.liqpayPriv) {
           const lpData = Buffer.from(JSON.stringify({
-            public_key: s.liqpayPub, version: '3', action: 'pay',
+            public_key: s.liqpayPub, version: '3', action: 'pay', paytypes: 'gpay,apay,card,privat24',
             amount: Number(inv.total || 0), currency: 'UAH',
             description: `Оплата чеку ${inv.ticket} (${s.name || 'СТО Авіцина'})`,
             order_id: inv.id,
