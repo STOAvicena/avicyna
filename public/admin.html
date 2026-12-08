@@ -1011,6 +1011,18 @@
       document.getElementById('summary-meta').textContent = `${cat.name} · ${selectedTime || 'Оберіть час'} · ${formatHours(totalMins)} · ${chosen.length} поз.${disc>0?` (-${disc}%)`:''}`;
       document.getElementById('summary-total').textContent = `${finalTotal.toLocaleString('uk-UA')} грн`;
     }
+    function renderClientChat() {
+      const phone = document.getElementById('chat-c-phone')?.value || '';
+      const key = normPhone(phone) || 'guest';
+      const thread = (state.chats && state.chats[key]) || { messages: [] };
+      const box = document.getElementById('client-chat-messages');
+      if (!box) return;
+      box.innerHTML = thread.messages.length
+        ? thread.messages.map(m => `<div class="flex ${m.from==='client'?'justify-end':'justify-start'}"><div class="max-w-[80%] px-3 py-2 rounded-xl ${m.from==='client'?'bg-amber-500 text-slate-950 font-semibold':'bg-slate-800 text-white border border-white/10'}"><div>${m.text}</div><div class="text-[9px] opacity-60 mt-0.5 text-right">${m.time || ''}</div></div></div>`).join('')
+        : '<div class="text-center text-slate-500 py-8">Напишіть нам — адміністратор відповість найближчим часом!</div>';
+      box.scrollTop = box.scrollHeight;
+    }
+
     function renderContactsPage() {
       const s = state.settings;
       document.getElementById('contacts-card').innerHTML = `
