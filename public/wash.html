@@ -116,6 +116,7 @@
           <h2 class="text-xl font-extrabold text-white">Запис підтверджено, <span id="succ-name"></span>!</h2>
           <div id="succ-ticket" class="bg-slate-950 border border-white/10 rounded-2xl p-4 text-left space-y-2 text-xs sm:text-sm"></div>
           <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+            <button id="btn-succ-pay-now" type="button" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm flex items-center justify-center gap-2"><i data-lucide="credit-card" class="w-4 h-4"></i> Оплатити послугу</button>
             <a id="succ-tg-link" href="https://t.me/Avitsyna_sto_bot" target="_blank" rel="noopener" class="px-5 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm flex items-center justify-center gap-2"><i data-lucide="send" class="w-4 h-4"></i> Нагадування в Telegram</a>
             <button id="btn-book-another" class="px-6 py-3 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Записати ще авто</button>
           </div>
@@ -774,6 +775,7 @@
     };
 
     function normPhone(p) { return String(p || '').replace(/\D/g, '').slice(-9); }
+    function formatIntlPhone(p) { const d = String(p || '').replace(/\D/g, ''); if (!d) return ''; if (d.length === 9) return '+380' + d; if (d.length === 10 && d.startsWith('0')) return '+38' + d; if (d.length === 11 && d.startsWith('80')) return '+3' + d; if (d.length === 12 && d.startsWith('380')) return '+' + d; return '+' + d; }
 
     function getUpcomingDates(days = 7) {
       const res = [], dn = ['Нд','Пн','Вт','Ср','Чт','Пт','Сб'], base = new Date();
@@ -887,7 +889,7 @@
     const upcomingDates = getUpcomingDates(7);
     let selectedDate = upcomingDates[0].iso, selectedTime = '', adminCatFilter = 'all';
     let shopCatFilter = 'Усі', cart = [], activeAdminChatKey = '675123344', viberPopupKey = '', dirWorkerFilter = 'all';
-    let selectedClientPhones = new Set(), activeReceiptOrderId = null, deleteTargetId = null, invDraftItems = [], activePayInvoiceId = null;
+    let selectedClientPhones = new Set(), activeReceiptOrderId = null, deleteTargetId = null, invDraftItems = [], activePayInvoiceId = null, lastBookedInvoiceId = null;
 
     function bookingTotal(b) {
       const sub = (b.services || []).reduce((s, x) => s + (Number(x.price) || 0), 0);
@@ -1311,7 +1313,7 @@
           <div class="flex flex-wrap gap-1.5 pt-1">
             ${inv.status !== 'paid' ? `<button data-mark-inv-paid="${inv.id}" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">Підтвердити оплату</button>` : ''}
             <button data-copy-inv-link="${inv.ticket}" class="px-3 py-1 rounded-lg bg-slate-900 text-white font-bold">Копіювати посилання</button>
-            <button data-tg-inv="${inv.id}" class="px-3 py-1 rounded-lg bg-sky-500 text-slate-950 font-bold">Надіслати в Telegram</button>
+            <button data-viber-inv="${inv.id}" class="px-3 py-1 rounded-lg bg-[#7360f2] text-white font-bold">Надіслати у Viber</button>
             <button data-del-inv="${inv.id}" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">Видалити</button>
           </div>
         </div>`;
@@ -1644,6 +1646,21 @@
       const phoneVal = document.getElementById('bk-phone').value.trim(), disc = getClientDiscountByPhone(phoneVal), pk = normPhone(phoneVal);
       const booking = { id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: selectedCategory, date: selectedDate, time: selectedTime, durationSlots: slotsNeeded, durationMinutes: totalMins, clientName: document.getElementById('bk-name').value.trim(), clientPhone: phoneVal, carModel: document.getElementById('bk-car').value.trim(), carPlate: document.getElementById('bk-plate').value.trim().toUpperCase(), notes: document.getElementById('bk-notes').value.trim(), discountApplied: disc, status: 'new', services: chosen.map(s => ({ name: s.name, price: s.price, duration: s.duration || 60 })) };
       state.bookings.unshift(booking);
+      state.invoices = state.invoices || [];
+      const bkInv = {
+        id: 'inv_' + Date.now(),
+        bookingId: booking.id,
+        ticket: booking.ticket,
+        clientName: booking.clientName,
+        clientPhone: booking.clientPhone,
+        carModel: `${booking.carModel} (${booking.carPlate})`,
+        items: booking.services.map(s => ({ name: s.name, price: s.price })),
+        total: bookingTotal(booking),
+        status: 'pending',
+        createdAt: new Date().toLocaleString('uk-UA')
+      };
+      state.invoices.unshift(bkInv);
+      lastBookedInvoiceId = bkInv.id;
       if (pk && !state.clientBooks[pk]) state.clientBooks[pk] = { name: booking.clientName, phone: phoneVal, car: booking.carModel, plate: booking.carPlate, discount: 0, tgChatId: '', extraWorks: [] };
       state.notifications.unshift({ id: 'n_' + Date.now(), text: `Новий запис ${booking.ticket}: ${booking.clientName} (${cat.name}) ${booking.date} ${booking.time}`, read: false });
       saveState(); updateUnreadBadge(); playLoudAlert(); showToastMsg(`Запис ${booking.ticket} оформлено!`);
@@ -1654,6 +1671,7 @@
       document.getElementById('client-wizard-form').classList.add('hidden'); document.getElementById('client-success-screen').classList.remove('hidden');
     });
 
+    document.getElementById('btn-succ-pay-now')?.addEventListener('click', () => { if (lastBookedInvoiceId) openOnlinePayModal(lastBookedInvoiceId); });
     document.getElementById('btn-book-another').addEventListener('click', () => { document.getElementById('booking-form').reset(); selectedTime = ''; document.getElementById('client-success-screen').classList.add('hidden'); document.getElementById('client-wizard-form').classList.remove('hidden'); renderClientAll(); });
     document.getElementById('cabinet-login-form').addEventListener('submit', e => { e.preventDefault(); renderCabinet(document.getElementById('cabinet-phone-input').value); });
 
@@ -1969,16 +1987,23 @@
       saveState(); renderAdminInvoicesTab(); showToastMsg(`Чек ${inv.ticket} створено!`);
     });
     document.getElementById('admin-invoices-list').addEventListener('click', e => {
-      const paid = e.target.closest('[data-mark-inv-paid]'), cpy = e.target.closest('[data-copy-inv-link]'), tg = e.target.closest('[data-tg-inv]'), del = e.target.closest('[data-del-inv]');
+      const paid = e.target.closest('[data-mark-inv-paid]'), cpy = e.target.closest('[data-copy-inv-link]'), vb = e.target.closest('[data-viber-inv]'), del = e.target.closest('[data-del-inv]');
       if (paid) { const inv = state.invoices.find(x=>x.id===paid.dataset.markInvPaid); if(inv){ inv.status='paid'; saveState(); renderAdminInvoicesTab(); showToastMsg('Оплату підтверджено!'); } }
       if (cpy) { const url = `${window.location.origin}/?pay=${encodeURIComponent(cpy.dataset.copyInvLink)}`; if(navigator.clipboard) navigator.clipboard.writeText(url).catch(()=>{}); showToastMsg(`Посилання скопійовано (${cpy.dataset.copyInvLink})`); }
-      if (tg) {
-        const inv = state.invoices.find(x=>x.id===tg.dataset.tgInv);
+      if (vb) {
+        const inv = state.invoices.find(x=>x.id===vb.dataset.viberInv);
         if (!inv) return;
-        const pk = normPhone(inv.clientPhone), cid = state.clientBooks[pk]?.tgChatId;
-        const msg = `💳 Чек на оплату ${inv.ticket} від ${state.settings.name}\nСума: ${inv.total} грн\nОплатити онлайн: ${window.location.origin}/?pay=${encodeURIComponent(inv.ticket)}`;
-        if (cid && window.sendTgBroadcast) { window.sendTgBroadcast([cid], msg); }
-        else { showToastMsg(cid ? 'У серверній версії надіслано в Telegram' : 'У клієнта не підключено Telegram-бот'); }
+        const intl = formatIntlPhone(inv.clientPhone);
+        if (!intl) { showToastMsg('Не вказано номер телефону клієнта!'); return; }
+        const s = state.settings || {};
+        const cardLine = s.payCard ? `\nРеквізити: ${s.payCard}${s.payReceiver ? ' (' + s.payReceiver + ')' : ''}` : '';
+        const payLink = `${window.location.origin}/?pay=${encodeURIComponent(inv.ticket)}`;
+        const msg = `💳 Чек на оплату ${inv.ticket} від ${s.name || 'СТО Авіцина'}${inv.carModel ? `\nАвто: ${inv.carModel}` : ''}\nСума до сплати: ${inv.total} грн${cardLine}\nОплатити онлайн: ${payLink}`;
+        if (navigator.clipboard) navigator.clipboard.writeText(msg).catch(()=>{});
+        const a = document.createElement('a');
+        a.href = `viber://chat?number=${encodeURIComponent(intl)}`;
+        document.body.appendChild(a); a.click(); a.remove();
+        showToastMsg(`Текст чеку скопійовано! Відкрито Viber (${intl}) — натисніть «Вставити»`);
       }
       if (del) { state.invoices = state.invoices.filter(x=>x.id!==del.dataset.delInv); saveState(); renderAdminInvoicesTab(); }
     });
@@ -2169,6 +2194,8 @@
   });
 })();
 </script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
+<script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
 <script>if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
