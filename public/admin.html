@@ -180,11 +180,34 @@
 
     <!-- CLIENT TAB 3: CABINET -->
     <section id="ctab-cabinet" class="hidden flex-1 max-w-3xl w-full mx-auto px-3 sm:px-5 py-6 pb-24 space-y-5">
-      <div class="bg-slate-900 border border-white/10 rounded-2xl p-5 space-y-4">
-        <div><h2 class="text-lg sm:text-xl font-extrabold text-white">Особистий кабінет клієнта</h2><p class="text-xs text-slate-400 mt-1">Введіть номер телефону, щоб побачити знижку, масло, наступне ТО та Telegram</p></div>
-        <form id="cabinet-login-form" class="flex flex-col sm:flex-row gap-2.5">
-          <input id="cabinet-phone-input" type="tel" required placeholder="Ваш телефон (напр. 067 512 33 44)" class="flex-1 px-4 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-sm shrink-0">Увійти</button>
+      <div id="cabinet-login-box" class="bg-slate-900 border border-white/10 rounded-2xl p-5 sm:p-6 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold text-white">Особистий кабінет клієнта</h2>
+            <p class="text-xs text-slate-400 mt-1">Сервісна книжка авто, історія робіт, оплачені й активні чеки</p>
+          </div>
+          <div class="flex bg-slate-950 p-1 rounded-xl border border-white/10 text-xs font-bold">
+            <button type="button" id="cab-tab-login" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950">Вхід</button>
+            <button type="button" id="cab-tab-reg" class="px-3 py-1.5 rounded-lg text-slate-300">Реєстрація</button>
+          </div>
+        </div>
+        <form id="cabinet-login-form" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="cabinet-phone-input" type="tel" required placeholder="Ваш телефон (напр. 067 512 33 44)" class="px-4 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
+            <input id="cabinet-pass-input" type="password" required placeholder="Пароль або PIN (мін. 4 символи)" class="px-4 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
+          </div>
+          <p id="cabinet-auth-err" class="hidden text-xs font-semibold text-rose-400"></p>
+          <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm">Увійти в кабінет</button>
+        </form>
+        <form id="cabinet-reg-form" class="hidden space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <input id="cab-reg-phone" type="tel" required placeholder="Телефон (+380...) *" class="px-4 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
+            <input id="cab-reg-name" type="text" required placeholder="Ваше ім'я *" class="px-4 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
+            <input id="cab-reg-car" type="text" placeholder="Марка/модель авто (опц.)" class="px-4 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
+            <input id="cab-reg-pass" type="password" required minlength="4" placeholder="Придумайте пароль / PIN (мін. 4) *" class="px-4 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
+          </div>
+          <p id="cabinet-reg-err" class="hidden text-xs font-semibold text-rose-400"></p>
+          <button type="submit" class="w-full sm:w-auto px-6 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm">Зареєструватися та увійти</button>
         </form>
       </div>
       <div id="cabinet-content" class="space-y-4"></div>
@@ -194,10 +217,10 @@
     <section id="ctab-pay" class="hidden flex-1 max-w-3xl w-full mx-auto px-3 sm:px-5 py-6 pb-24 space-y-5">
       <div>
         <h1 class="text-xl sm:text-2xl font-extrabold text-white">Онлайн-оплата по чеку</h1>
-        <p class="text-xs text-slate-400">Введіть номер чеку (наприклад, #ЧК-101) або ваш номер телефону, щоб переглянути та оплатити рахунок</p>
+        <p class="text-xs text-slate-400">Введіть точний номер чеку з повідомлення (наприклад, #ЧК-101) або увійдіть у «Кабінет», щоб бачити свої чеки</p>
       </div>
       <form id="form-find-invoice" class="bg-slate-900 border border-white/10 rounded-2xl p-4 flex flex-col sm:flex-row gap-2.5">
-        <input id="pay-search-inp" type="text" required placeholder="Номер чеку (#ЧК-101) або телефон (+380...)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
+        <input id="pay-search-inp" type="text" required placeholder="Номер чеку (напр. #ЧК-101)" class="flex-1 px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/15 text-sm text-white" />
         <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shrink-0">Знайти чек</button>
       </form>
       <div id="client-invoices-list" class="space-y-3"></div>
@@ -771,6 +794,7 @@
       <form id="form-client-book" class="p-5 overflow-y-auto space-y-3 text-sm">
         <input type="hidden" id="cb-phone-key" />
         <div class="grid grid-cols-2 gap-3"><div class="bg-emerald-50 border border-emerald-200 rounded-xl p-2.5"><label class="block text-[11px] font-bold text-emerald-900 mb-1">Знижка клієнта (%)</label><input id="cb-discount" type="number" min="0" max="90" value="0" class="w-full px-2.5 py-1.5 text-sm font-extrabold border border-emerald-300 rounded-lg bg-white" /></div><div class="bg-sky-50 border border-sky-200 rounded-xl p-2.5"><label class="block text-[11px] font-bold text-sky-900 mb-1">Telegram Chat ID</label><input id="cb-tg-id" type="text" placeholder="Авто або вручну" class="w-full px-2.5 py-1.5 text-xs border border-sky-300 rounded-lg bg-white" /></div></div>
+        <div class="bg-amber-50 border border-amber-200 rounded-xl p-2.5"><label class="block text-[11px] font-bold text-amber-900 mb-1">Пароль / PIN кабінету клієнта (для входу)</label><input id="cb-password" type="text" placeholder="Залиште порожнім або задайте новий (мін. 4 символи)" class="w-full px-2.5 py-1.5 text-xs border border-amber-300 rounded-lg bg-white" /></div>
         <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-semibold text-slate-600 mb-1">Яке масло залито</label><input id="cb-oil" type="text" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" /></div><div><label class="block text-xs font-semibold text-slate-600 mb-1">Дата заміни</label><input id="cb-oil-date" type="date" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" /></div></div>
         <div class="grid grid-cols-2 gap-3"><div><label class="block text-xs font-semibold text-slate-600 mb-1">Пробіг (км)</label><input id="cb-mileage" type="number" min="0" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" /></div><div><label class="block text-xs font-semibold text-slate-600 mb-1">Наступне ТО</label><input id="cb-next-to" type="text" class="w-full px-3 py-2 text-xs border border-slate-200 rounded-xl" /></div></div>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Зберегти</button>
@@ -935,6 +959,7 @@
 
     let state = loadState();
     let activeRole = 'client', clientTab = 'book', adminTab = 'bookings';
+    let loggedClientPhone = ''; try { loggedClientPhone = localStorage.getItem('sto_avitsyna_client_phone') || ''; } catch(e){}
     let adminUnlocked = false, directorUnlocked = false;
     let loggedStaff = { sto: '', tire: '', wash: '' };
     let staffFilter = 'all';
@@ -1016,6 +1041,7 @@
         const act = b.dataset.ctab === tab;
         b.className = `ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1 ${act ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:text-white'}`;
       });
+      if (tab === 'cabinet') renderCabinet(loggedClientPhone);
       if (tab === 'pay') renderClientInvoices();
       if (tab === 'reviews') renderClientReviews();
       if (tab === 'contacts') renderContactsPage();
@@ -1161,27 +1187,102 @@
     }
 
     function renderCabinet(phoneRaw) {
-      const key = normPhone(phoneRaw), book = state.clientBooks[key];
-      const history = state.bookings.filter(b => normPhone(b.clientPhone) === key), extraWorks = (book && book.extraWorks) || [];
+      const loginBox = document.getElementById('cabinet-login-box');
       const box = document.getElementById('cabinet-content');
-      if (!book && !history.length) { box.innerHTML = `<div class="bg-slate-900 border border-white/10 rounded-2xl p-6 text-center text-sm text-slate-400">За цим номером візитів не знайдено.</div>`; return; }
-      const disc = Number((book && book.discount) || 0), botName = (state.settings && state.settings.tgBotName) || 'Avitsyna_sto_bot', hasTg = !!(book && book.tgChatId);
+      const key = normPhone(phoneRaw || loggedClientPhone);
+      if (!key || !loggedClientPhone || key !== loggedClientPhone) {
+        if (loginBox) loginBox.classList.remove('hidden');
+        if (box) box.innerHTML = '';
+        return;
+      }
+      if (loginBox) loginBox.classList.add('hidden');
+      const book = state.clientBooks[key] || {};
+      const history = state.bookings.filter(b => normPhone(b.clientPhone) === key);
+      const extraWorks = book.extraWorks || [];
+      const myInvoices = (typeof getAllPayableInvoices === 'function' ? getAllPayableInvoices() : []).filter(inv => normPhone(inv.clientPhone) === key);
+      const unpaidInvs = myInvoices.filter(inv => inv.status !== 'paid');
+      const paidInvs = myInvoices.filter(inv => inv.status === 'paid');
+      const disc = Number(book.discount || 0), botName = (state.settings && state.settings.tgBotName) || 'Avitsyna_sto_bot', hasTg = !!book.tgChatId;
+      const pct = typeof getOnlineDiscountPct === 'function' ? getOnlineDiscountPct() : 10;
+      const displayName = book.name || (history[0] && history[0].clientName) || 'Клієнт';
+      const displayPlate = book.plate || (history[0] && history[0].carPlate) || 'Авто не вказано';
+      const displayCar = book.car || (history[0] && history[0].carModel) || '';
+
       box.innerHTML = `
         <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
-            <div><div class="text-xs text-amber-400 font-bold uppercase">Кабінет клієнта</div><h3 class="text-lg font-extrabold text-white">${(book && book.name) || history[0].clientName}</h3></div>
-            <div class="flex items-center gap-2"><span class="px-3 py-1 rounded-full text-xs font-extrabold ${disc>0?'bg-emerald-500 text-slate-950':'bg-slate-800 text-slate-300'}">Ваша знижка: ${disc}%</span><span class="font-mono text-xs bg-slate-950 border border-white/10 px-2.5 py-1 rounded-lg">${(book && book.plate) || history[0].carPlate}</span></div>
+            <div>
+              <div class="text-xs text-amber-400 font-bold uppercase">Авторизований кабінет</div>
+              <h3 class="text-lg font-extrabold text-white">${displayName} ${displayCar ? `<span class="text-sm font-normal text-slate-300">· ${displayCar}</span>` : ''}</h3>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${disc>0?'bg-emerald-500 text-slate-950':'bg-slate-800 text-slate-300'}">Персональна знижка: ${disc}%</span>
+              <span class="font-mono text-xs bg-slate-950 border border-white/10 px-2.5 py-1 rounded-lg">${displayPlate}</span>
+              <button type="button" id="btn-client-logout" class="px-3 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold">Вийти</button>
+            </div>
           </div>
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-            <div class="bg-slate-950 rounded-xl p-3"><div class="text-slate-400">Залите масло</div><div class="font-bold text-white mt-0.5">${(book && book.oil) || 'Не вказано'}</div></div>
-            <div class="bg-slate-950 rounded-xl p-3"><div class="text-slate-400">Дата заміни</div><div class="font-bold text-white mt-0.5">${(book && book.oilDate) || '—'}</div></div>
-            <div class="bg-slate-950 rounded-xl p-3"><div class="text-slate-400">Пробіг при ТО</div><div class="font-bold text-white mt-0.5">${book && book.mileage ? Number(book.mileage).toLocaleString('uk-UA') + ' км' : '—'}</div></div>
-            <div class="bg-slate-950 rounded-xl p-3 border border-amber-500/30"><div class="text-amber-400">Наступне ТО</div><div class="font-bold text-white mt-0.5">${(book && book.nextTo) || 'Уточнюйте на СТО'}</div></div>
+            <div class="bg-slate-950 rounded-xl p-3"><div class="text-slate-400">Залите масло</div><div class="font-bold text-white mt-0.5">${book.oil || 'Не вказано'}</div></div>
+            <div class="bg-slate-950 rounded-xl p-3"><div class="text-slate-400">Дата заміни</div><div class="font-bold text-white mt-0.5">${book.oilDate || '—'}</div></div>
+            <div class="bg-slate-950 rounded-xl p-3"><div class="text-slate-400">Пробіг при ТО</div><div class="font-bold text-white mt-0.5">${book.mileage ? Number(book.mileage).toLocaleString('uk-UA') + ' км' : '—'}</div></div>
+            <div class="bg-slate-950 rounded-xl p-3 border border-amber-500/30"><div class="text-amber-400">Наступне ТО</div><div class="font-bold text-white mt-0.5">${book.nextTo || 'Уточнюйте на СТО'}</div></div>
           </div>
           <div class="pt-1">${hasTg ? '<div class="text-xs font-bold text-emerald-400">✅ Telegram-сповіщення підключено</div>' : `<a href="https://t.me/${botName}?start=${key}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs"><i data-lucide="send" class="w-4 h-4"></i> Підключити нагадування в Telegram</a>`}</div>
         </div>
-        ${extraWorks.length ? `<div class="bg-slate-900 border border-white/10 rounded-2xl p-4 space-y-2 text-xs"><div class="font-bold text-amber-400">Додаткові роботи:</div>${extraWorks.map(w=>`<div class="flex justify-between border-b border-white/5 pb-1"><span>${w.date} · ${w.name}</span><span class="font-bold">${w.price} грн</span></div>`).join('')}</div>` : ''}
-        <div class="space-y-3"><h3 class="text-sm font-bold text-slate-300">Історія візитів (${history.length})</h3>${history.map(b => `<div class="bg-slate-900 border border-white/10 rounded-2xl p-4 space-y-2 text-xs"><div class="flex justify-between font-bold text-white"><span>${b.ticket} · ${b.date} (${b.carModel})</span><span class="text-amber-400">${bookingTotal(b).toLocaleString('uk-UA')} грн</span></div><div class="flex flex-wrap gap-1.5">${(b.services||[]).map(s => `<span class="bg-slate-950 border border-white/10 px-2 py-0.5 rounded">${s.name} — ${s.price} грн</span>`).join('')}</div>${b.masterReport ? `<div class="text-sky-300">Виконавець (${b.masterName || 'Сервіс'}): ${b.masterReport}</div>` : ''}</div>`).join('')}</div>`;
+
+        <div class="bg-slate-900 border border-white/10 rounded-2xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2"><i data-lucide="receipt" class="w-4 h-4 text-emerald-400"></i> Мої чеки та оплати</h3>
+            <span class="text-[11px] text-slate-400">До сплати: <strong class="text-amber-400">${unpaidInvs.length}</strong> · Сплачено: <strong class="text-emerald-400">${paidInvs.length}</strong></span>
+          </div>
+          <div class="space-y-2.5">
+            <div class="text-xs font-bold uppercase tracking-wider text-amber-400">Потрібно оплатити (${unpaidInvs.length})</div>
+            ${unpaidInvs.length ? unpaidInvs.map(inv => {
+              const st = INV_STATUS_META[inv.status] || INV_STATUS_META.pending;
+              const discTot = typeof calcOnlineDiscountTotal === 'function' ? calcOnlineDiscountTotal(inv.total) : inv.total;
+              return `<div class="bg-slate-950 border border-amber-500/30 rounded-xl p-3.5 space-y-2 text-xs">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <div><span class="font-mono font-extrabold text-amber-400">${inv.ticket}</span> · <span class="text-slate-400">${inv.createdAt || ''}</span></div>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${st.cls}">${st.label}</span>
+                </div>
+                <div class="text-slate-300">${(inv.items||[]).map(it => `${it.name} (${it.price} грн)`).join(', ')}</div>
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+                  <div>${pct > 0 ? `<span class="text-slate-500 line-through mr-1.5">${Number(inv.total).toLocaleString('uk-UA')} грн</span>` : ''}<strong class="text-emerald-400 text-sm">${discTot.toLocaleString('uk-UA')} грн</strong></div>
+                  <button type="button" data-cab-pay="${inv.id}" class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">${pct > 0 ? `Оплатити (-${pct}%)` : 'Оплатити онлайн'}</button>
+                </div>
+              </div>`;
+            }).join('') : '<div class="text-xs text-slate-500 bg-slate-950 rounded-xl p-3">Немає неоплачених чеків.</div>'}
+          </div>
+          <div class="space-y-2.5 pt-2 border-t border-white/10">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Оплачені чеки (${paidInvs.length})</div>
+            ${paidInvs.length ? paidInvs.map(inv => `
+              <div class="bg-slate-950 border border-emerald-500/25 rounded-xl p-3.5 space-y-1.5 text-xs">
+                <div class="flex items-center justify-between">
+                  <div><span class="font-mono font-bold text-white">${inv.ticket}</span> · <span class="text-slate-400">${inv.createdAt || ''}</span></div>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">Сплачено · ${Number(inv.total).toLocaleString('uk-UA')} грн</span>
+                </div>
+                <div class="text-slate-300">${(inv.items||[]).map(it => `${it.name} (${it.price} грн)`).join(', ')}</div>
+              </div>
+            `).join('') : '<div class="text-xs text-slate-500 bg-slate-950 rounded-xl p-3">Оплачених чеків поки немає.</div>'}
+          </div>
+        </div>
+
+        <div class="bg-slate-900 border border-white/10 rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i> Сервісна книжка авто — що робили (${extraWorks.length + history.length})</h3>
+          ${extraWorks.length ? `<div class="space-y-1.5 text-xs"><div class="font-bold text-amber-400">Записи сервісної книжки (додаткові роботи):</div>${extraWorks.map(w=>`<div class="flex justify-between bg-slate-950 border border-white/10 rounded-xl px-3 py-2"><span><strong>${w.date}</strong> · ${w.name}</span><span class="font-bold text-amber-300">${Number(w.price||0).toLocaleString('uk-UA')} грн</span></div>`).join('')}</div>` : ''}
+          ${history.length ? `<div class="space-y-2.5">${history.map(b => {
+            const st = STATUS_META[b.status] || STATUS_META.new;
+            const catName = (state.categories[b.category] && state.categories[b.category].name) || 'СТО';
+            return `<div class="bg-slate-950 border border-white/10 rounded-xl p-3.5 space-y-2 text-xs">
+              <div class="flex flex-wrap justify-between items-center gap-2 font-bold text-white">
+                <span>${b.ticket} · ${b.date} · ${catName} (${b.carModel})</span>
+                <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-full text-[10px] border ${st.cls}">${st.label}</span><span class="text-amber-400">${bookingTotal(b).toLocaleString('uk-UA')} грн</span></div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">${(b.services||[]).map(s => `<span class="bg-slate-900 border border-white/10 px-2 py-0.5 rounded">${s.name} — ${s.price} грн</span>`).join('')}</div>
+              ${b.masterReport ? `<div class="text-sky-300 bg-sky-500/10 border border-sky-500/20 rounded-lg p-2"><strong>Виконано (${b.masterName || 'Сервіс'}):</strong> ${b.masterReport}</div>` : ''}
+            </div>`;
+          }).join('')}</div>` : '<div class="text-xs text-slate-500">Історія візитів на СТО поки порожня.</div>'}
+        </div>`;
       lucide.createIcons();
     }
 
@@ -1305,13 +1406,22 @@
       const q = rawQ.toLowerCase(), pk = normPhone(rawQ), qNorm = normTicketStr(rawQ);
       const all = getAllPayableInvoices();
       const list = all.filter(inv => {
-        if (!q) return inv.status !== 'paid';
+        if (!q) {
+          return !!loggedClientPhone && normPhone(inv.clientPhone) === loggedClientPhone && inv.status !== 'paid';
+        }
         const tNorm = normTicketStr(inv.ticket);
-        return (qNorm && tNorm.includes(qNorm)) || (pk.length >= 6 && normPhone(inv.clientPhone) === pk) || (inv.clientName || '').toLowerCase().includes(q);
+        const exactTicket = qNorm.length >= 4 && tNorm === qNorm;
+        if (loggedClientPhone && normPhone(inv.clientPhone) === loggedClientPhone) {
+          return exactTicket || (qNorm && tNorm.includes(qNorm)) || (pk.length >= 6 && normPhone(inv.clientPhone) === pk);
+        }
+        return exactTicket;
       });
       const box = document.getElementById('client-invoices-list');
       if (!list.length) {
-        box.innerHTML = '<div class="bg-slate-900 border border-white/10 rounded-2xl p-6 text-center text-xs text-slate-400">Активних чеків на оплату не знайдено. Введіть номер чеку або ваш телефон.</div>';
+        const msg = !q && !loggedClientPhone
+          ? 'Для конфіденційності чеки інших клієнтів приховані. Введіть точний номер чеку з повідомлення (наприклад, #ЧК-101) або увійдіть у «Кабінет».'
+          : 'Чек з таким номером не знайдено або він належить іншому клієнту. Перевірте номер чеку (напр. #ЧК-101) або увійдіть у «Кабінет».';
+        box.innerHTML = `<div class="bg-slate-900 border border-white/10 rounded-2xl p-6 text-center text-xs text-slate-400">${msg}</div>`;
         return;
       }
       box.innerHTML = list.map(inv => {
@@ -1717,7 +1827,77 @@
 
     document.getElementById('btn-succ-pay-now')?.addEventListener('click', () => { if (lastBookedInvoiceId) openOnlinePayModal(lastBookedInvoiceId); });
     document.getElementById('btn-book-another').addEventListener('click', () => { document.getElementById('booking-form').reset(); selectedTime = ''; document.getElementById('client-success-screen').classList.add('hidden'); document.getElementById('client-wizard-form').classList.remove('hidden'); renderClientAll(); });
-    document.getElementById('cabinet-login-form').addEventListener('submit', e => { e.preventDefault(); renderCabinet(document.getElementById('cabinet-phone-input').value); });
+    function switchCabAuthMode(mode) {
+      document.getElementById('cabinet-login-form').classList.toggle('hidden', mode !== 'login');
+      document.getElementById('cabinet-reg-form').classList.toggle('hidden', mode !== 'reg');
+      document.getElementById('cab-tab-login').className = `px-3 py-1.5 rounded-lg ${mode==='login'?'bg-amber-500 text-slate-950':'text-slate-300'}`;
+      document.getElementById('cab-tab-reg').className = `px-3 py-1.5 rounded-lg ${mode==='reg'?'bg-amber-500 text-slate-950':'text-slate-300'}`;
+      document.getElementById('cabinet-auth-err').classList.add('hidden');
+      document.getElementById('cabinet-reg-err').classList.add('hidden');
+    }
+    document.getElementById('cab-tab-login').addEventListener('click', () => switchCabAuthMode('login'));
+    document.getElementById('cab-tab-reg').addEventListener('click', () => switchCabAuthMode('reg'));
+    document.getElementById('cabinet-login-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const errEl = document.getElementById('cabinet-auth-err');
+      errEl.classList.add('hidden');
+      const key = normPhone(document.getElementById('cabinet-phone-input').value);
+      const pass = document.getElementById('cabinet-pass-input').value.trim();
+      if (key.length < 7) { errEl.textContent = 'Введіть коректний номер телефону'; errEl.classList.remove('hidden'); return; }
+      const book = state.clientBooks[key];
+      const hasHistory = state.bookings.some(b => normPhone(b.clientPhone) === key);
+      if (!book && !hasHistory) {
+        errEl.textContent = 'Номер не знайдено. Натисніть «Реєстрація», щоб створити кабінет.';
+        errEl.classList.remove('hidden'); return;
+      }
+      if (!book || !book.password) {
+        if (pass.length < 4) { errEl.textContent = 'Для першого входу придумайте пароль від 4 символів'; errEl.classList.remove('hidden'); return; }
+        state.clientBooks[key] = { ...(book || { name: 'Клієнт', phone: document.getElementById('cabinet-phone-input').value.trim(), discount: 0, extraWorks: [] }), password: pass };
+        saveState();
+      } else if (book.password !== pass) {
+        errEl.textContent = 'Невірний пароль. Якщо забули — зверніться до адміністратора СТО.';
+        errEl.classList.remove('hidden'); return;
+      }
+      loggedClientPhone = key;
+      try { localStorage.setItem('sto_avitsyna_client_phone', key); } catch(e){}
+      renderCabinet(key);
+      showToastMsg('Ви увійшли в кабінет!');
+    });
+    document.getElementById('cabinet-reg-form').addEventListener('submit', e => {
+      e.preventDefault();
+      const errEl = document.getElementById('cabinet-reg-err');
+      errEl.classList.add('hidden');
+      const phoneRaw = document.getElementById('cab-reg-phone').value.trim();
+      const key = normPhone(phoneRaw);
+      const name = document.getElementById('cab-reg-name').value.trim();
+      const car = document.getElementById('cab-reg-car').value.trim();
+      const pass = document.getElementById('cab-reg-pass').value.trim();
+      if (key.length < 7) { errEl.textContent = 'Введіть коректний номер телефону'; errEl.classList.remove('hidden'); return; }
+      if (pass.length < 4) { errEl.textContent = 'Пароль має містити мінімум 4 символи'; errEl.classList.remove('hidden'); return; }
+      const existing = state.clientBooks[key];
+      if (existing && existing.password) {
+        errEl.textContent = 'Цей номер уже зареєстрований! Увійдіть через вкладку «Вхід».';
+        errEl.classList.remove('hidden'); return;
+      }
+      state.clientBooks[key] = { ...(existing || { discount: 0, extraWorks: [] }), name: name || existing?.name || 'Клієнт', phone: phoneRaw, car: car || existing?.car || '', password: pass };
+      saveState();
+      loggedClientPhone = key;
+      try { localStorage.setItem('sto_avitsyna_client_phone', key); } catch(e){}
+      e.target.reset();
+      renderCabinet(key);
+      showToastMsg('Кабінет створено! Ласкаво просимо.');
+    });
+    document.getElementById('cabinet-content').addEventListener('click', e => {
+      if (e.target.closest('#btn-client-logout')) {
+        loggedClientPhone = '';
+        try { localStorage.removeItem('sto_avitsyna_client_phone'); } catch(e){}
+        renderCabinet('');
+        showToastMsg('Ви вийшли з кабінету');
+        return;
+      }
+      const payBtn = e.target.closest('[data-cab-pay]');
+      if (payBtn) openOnlinePayModal(payBtn.dataset.cabPay);
+    });
     // Client Chat
     document.getElementById('chat-c-phone').addEventListener('input', renderClientChat);
     document.getElementById('form-client-chat').addEventListener('submit', e => {
@@ -2040,13 +2220,13 @@
       const btn = e.target.closest('[data-open-cbook]'); if (!btn) return;
       const key = btn.dataset.openCbook, book = state.clientBooks[key] || {}, visits = state.bookings.filter(b => normPhone(b.clientPhone) === key);
       document.getElementById('cb-phone-key').value = key; document.getElementById('cb-title').textContent = `Картка: ${book.name || (visits[0] && visits[0].clientName) || key}`;
-      document.getElementById('cb-discount').value = book.discount || 0; document.getElementById('cb-tg-id').value = book.tgChatId || '';
+      document.getElementById('cb-discount').value = book.discount || 0; document.getElementById('cb-tg-id').value = book.tgChatId || ''; document.getElementById('cb-password').value = book.password || '';
       document.getElementById('cb-oil').value = book.oil || ''; document.getElementById('cb-oil-date').value = book.oilDate || '';
       document.getElementById('cb-mileage').value = book.mileage || ''; document.getElementById('cb-next-to').value = book.nextTo || '';
       refreshClientBookModal(key); document.getElementById('modal-client-book').classList.remove('hidden');
     });
     document.getElementById('btn-cb-add-work').addEventListener('click', () => { const key = document.getElementById('cb-phone-key').value, nm = document.getElementById('cb-add-work-name').value.trim(), pr = Number(document.getElementById('cb-add-work-price').value) || 0; if (!key || !nm) return; state.clientBooks[key] = state.clientBooks[key] || {}; state.clientBooks[key].extraWorks = state.clientBooks[key].extraWorks || []; state.clientBooks[key].extraWorks.unshift({ date: upcomingDates[0].iso, name: nm, price: pr }); document.getElementById('cb-add-work-name').value = ''; document.getElementById('cb-add-work-price').value = ''; saveState(); refreshClientBookModal(key); showToastMsg('Роботу додано!'); });
-    document.getElementById('form-client-book').addEventListener('submit', e => { e.preventDefault(); const key = document.getElementById('cb-phone-key').value; state.clientBooks[key] = { ...(state.clientBooks[key]||{}), discount:Math.min(90,Math.max(0,Number(document.getElementById('cb-discount').value)||0)), tgChatId:document.getElementById('cb-tg-id').value.trim(), oil:document.getElementById('cb-oil').value.trim(), oilDate:document.getElementById('cb-oil-date').value, mileage:Number(document.getElementById('cb-mileage').value)||0, nextTo:document.getElementById('cb-next-to').value.trim() }; saveState(); document.getElementById('modal-client-book').classList.add('hidden'); renderAdminClientsTab(); showToastMsg('Збережено!'); });
+    document.getElementById('form-client-book').addEventListener('submit', e => { e.preventDefault(); const key = document.getElementById('cb-phone-key').value; state.clientBooks[key] = { ...(state.clientBooks[key]||{}), discount:Math.min(90,Math.max(0,Number(document.getElementById('cb-discount').value)||0)), tgChatId:document.getElementById('cb-tg-id').value.trim(), password:document.getElementById('cb-password').value.trim(), oil:document.getElementById('cb-oil').value.trim(), oilDate:document.getElementById('cb-oil-date').value, mileage:Number(document.getElementById('cb-mileage').value)||0, nextTo:document.getElementById('cb-next-to').value.trim() }; saveState(); document.getElementById('modal-client-book').classList.add('hidden'); renderAdminClientsTab(); showToastMsg('Збережено!'); });
     document.getElementById('close-cb-modal').addEventListener('click', () => document.getElementById('modal-client-book').classList.add('hidden'));
 
     document.getElementById('admin-prices-container').addEventListener('change', e => { const p = e.target.closest('.price-input'), n = e.target.closest('.srvname-inp'), dh = e.target.closest('.dur-h-input'), dm = e.target.closest('.dur-m-input'); if (p) { const [c,s] = p.dataset.editPrice.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.price=Math.max(0,Number(p.value)||0); saveState(); } } if (n) { const [c,s] = n.dataset.editSrvname.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.name=n.value.trim(); saveState(); } } if (dh || dm) { const key = (dh ? dh.dataset.editDurh : dm.dataset.editDurm), [c,s] = key.split(':'), srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ const hEl = document.querySelector(`[data-edit-durh="${key}"]`), mEl = document.querySelector(`[data-edit-durm="${key}"]`), mins = Math.max(5, (Number(hEl?.value)||0)*60 + (Number(mEl?.value)||0)); srv.duration = mins; saveState(); showToastMsg('Тривалість оновлено'); } } });
