@@ -68,23 +68,6 @@
 <body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col selection:bg-amber-500 selection:text-slate-950">
 
   <!-- Preview Switcher (hidden automatically in standalone apps) -->
-  <div id="preview-role-bar" class="bg-slate-900 border-b border-white/10 px-3 py-1.5 no-print">
-    <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-2 text-[11px]">
-      <span class="text-slate-400 hidden lg:inline">Прев'ю (<code class="text-amber-400">/</code>, <code class="text-amber-400">/master</code>, <code class="text-amber-400">/tire</code>, <code class="text-amber-400">/wash</code>, <code class="text-amber-400">/admin</code>, <code class="text-amber-400">/director</code>):</span>
-      <div class="flex items-center gap-1 overflow-x-auto">
-        <button data-role="client" class="role-btn px-2.5 py-1 rounded-lg font-bold shrink-0">Клієнт</button>
-        <button data-role="sto" class="role-btn px-2.5 py-1 rounded-lg font-bold shrink-0">Майстер СТО</button>
-        <button data-role="tire" class="role-btn px-2.5 py-1 rounded-lg font-bold shrink-0">Шиномонтажник</button>
-        <button data-role="wash" class="role-btn px-2.5 py-1 rounded-lg font-bold shrink-0">Мийник</button>
-        <button data-role="admin" class="role-btn relative px-2.5 py-1 rounded-lg font-bold flex items-center gap-1 shrink-0">
-          <span>Адмін</span>
-          <span id="admin-unread-badge" class="hidden min-w-[16px] h-4 px-1 rounded-full bg-rose-500 text-white text-[10px] flex items-center justify-center">0</span>
-        </button>
-        <button data-role="director" class="role-btn px-2.5 py-1 rounded-lg font-bold shrink-0">Директор</button>
-      </div>
-    </div>
-  </div>
-
   <!-- ==================== 1. CLIENT APP (/) ==================== -->
   <div id="view-client" class="flex-1 flex flex-col">
     <header class="sticky top-0 z-30 border-b border-white/10 bg-slate-950/95 backdrop-blur-md">
@@ -407,6 +390,7 @@
         </form>
       </div>
     </div>
+    
     <!-- LIVE SITE EDITOR FLOATING TOOLBAR -->
     <div id="live-editor-bar" class="hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-50 w-[96vw] max-w-4xl bg-slate-900/95 backdrop-blur-md text-white border-2 border-amber-500 rounded-2xl shadow-2xl p-3 space-y-2.5 no-print">
       <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2437,13 +2421,14 @@
     });
     function initRedEditorGate() {
       if (!redUnlocked) {
-        switchRole('director');
+        switchRole('client');
         document.getElementById('red-login-box')?.classList.remove('hidden');
         lucide.createIcons();
       } else {
         setSiteEditMode(true);
       }
     }
+
     let siteEditMode = false, activeCustomPageId = '';
     const SITE_THEMES = [
       { id: 'dark', name: 'Темний Преміум', swatch: 'bg-slate-950 border-amber-500 text-amber-400' },
@@ -2518,7 +2503,7 @@
         el.contentEditable = siteEditMode ? 'true' : 'false';
       });
       if (siteEditMode) {
-        switchRole('director');
+        switchRole('client');
         applySiteBuilder();
         showToastMsg('Увімкнено режим редактора сайту!');
       }
