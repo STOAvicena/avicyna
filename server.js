@@ -304,6 +304,57 @@ const server = http.createServer((req, res) => {
   });
 });
 
+
+function getKyivNowMs() {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    timeZone: 'Europe/Kyiv',
+    year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hour12: false
+  }).formatToParts(new Date());
+  const map = {};
+  parts.forEach(p => { if (p.type !== 'literal') map[p.type] = Number(p.value); });
+  return Date.UTC(map.year, map.month - 1, map.day, map.hour === 24 ? 0 : map.hour, map.minute);
+}
+
+async function checkVisitReminders() {
+  try {
+    const db = readDB();
+    const token = db.settings && db.settings.tgToken;
+    if (!token || !Array.isArray(db.bookings) || !db.clientBooks) return;
+    const nowMs = getKyivNowMs();
+    let changed = false;
+    for (const b of db.bookings) {
+      if (!b || b.status === 'cancelled' || b.status === 'done' || b.tgReminder30Sent) continue;
+      if (!b.date || !b.time) continue;
+      const [y, m, d] = b.date.split('-').map(Number);
+      const [hh, mm] = b.time.split(':').map(Number);
+      if (!y || !m || !d || Number.isNaN(hh) || Number.isNaN(mm)) continue;
+      const visitMs = Date.UTC(y, m - 1, d, hh, mm);
+      const diffMins = (visitMs - nowMs) / 60000;
+      if (diffMins > 0 && diffMins <= 35) {
+        const phoneKey = String(b.clientPhone || '').replace(/\D/g, '').slice(-9);
+        const book = phoneKey ? db.clientBooks[phoneKey] : null;
+        if (book && book.tgChatId) {
+          const srvs = (b.services || []).map(x => x.name).filter(Boolean).join(', ');
+          const addr = (db.settings && db.settings.address) || 'м. Нікополь';
+          sendTelegram(
+            token,
+            book.tgChatId,
+            `⏰ Нагадування про візит у СТО Авіцина!\nЧерез ${Math.max(1, Math.round(diffMins))} хв (о ${b.time}) чекаємо на вас.\nТалон: ${b.ticket}\nАвто: ${b.carModel || ''} (${b.carPlate || ''})\nПослуги: ${srvs || 'За записом'}\nАдреса: ${addr}`
+          );
+          b.tgReminder30Sent = true;
+          changed = true;
+        }
+      }
+    }
+    if (changed) { await writeDB(db); broadcast('sync', db); }
+  } catch {}
+}
+setInterval(checkVisitReminders, 60000);
+
 initDB().then(() => {
-  server.listen(PORT, () => console.log(`СТО Авіцина сервер запущено на порту ${PORT} (${pgReady ? 'PostgreSQL' : 'db.json'})`));
+  server.listen(PORT, () => {
+    setTimeout(checkVisitReminders, 5000);
+    console.log(`СТО Авіцина сервер запущено на порту ${PORT} (${pgReady ? 'PostgreSQL' : 'db.json'})`);
+  });
 });

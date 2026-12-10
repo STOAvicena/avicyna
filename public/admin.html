@@ -960,6 +960,7 @@
     let state = loadState();
     let activeRole = 'client', clientTab = 'book', adminTab = 'bookings';
     let loggedClientPhone = ''; try { loggedClientPhone = localStorage.getItem('sto_avitsyna_client_phone') || ''; } catch(e){}
+    let cabSubTab = 'profile';
     let adminUnlocked = false, directorUnlocked = false;
     let loggedStaff = { sto: '', tire: '', wash: '' };
     let staffFilter = 'all';
@@ -1209,28 +1210,41 @@
       const displayCar = book.car || (history[0] && history[0].carModel) || '';
 
       box.innerHTML = `
-        <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-5 space-y-4">
+        <div class="bg-slate-900 border border-amber-500/30 rounded-2xl p-4 sm:p-5 space-y-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="text-xs text-amber-400 font-bold uppercase">Авторизований кабінет</div>
               <h3 class="text-lg font-extrabold text-white">${displayName} ${displayCar ? `<span class="text-sm font-normal text-slate-300">· ${displayCar}</span>` : ''}</h3>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${disc>0?'bg-emerald-500 text-slate-950':'bg-slate-800 text-slate-300'}">Персональна знижка: ${disc}%</span>
+              <span class="px-3 py-1 rounded-full text-xs font-extrabold ${disc>0?'bg-emerald-500 text-slate-950':'bg-slate-800 text-slate-300'}">Знижка: ${disc}%</span>
               <span class="font-mono text-xs bg-slate-950 border border-white/10 px-2.5 py-1 rounded-lg">${displayPlate}</span>
               <button type="button" id="btn-client-logout" class="px-3 py-1 rounded-lg bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 text-xs font-bold">Вийти</button>
             </div>
           </div>
+          <div class="grid grid-cols-3 gap-1.5 bg-slate-950 p-1.5 rounded-xl border border-white/10 text-xs font-bold">
+            <button type="button" data-cab-sub="profile" class="py-2 px-2 rounded-lg flex items-center justify-center gap-1.5 ${cabSubTab==='profile'?'bg-amber-500 text-slate-950':'text-slate-300 hover:text-white'}"><i data-lucide="user" class="w-3.5 h-3.5"></i><span>Профіль</span></button>
+            <button type="button" data-cab-sub="invoices" class="py-2 px-2 rounded-lg flex items-center justify-center gap-1.5 ${cabSubTab==='invoices'?'bg-emerald-500 text-slate-950':'text-slate-300 hover:text-white'}"><i data-lucide="receipt" class="w-3.5 h-3.5"></i><span>Мої чеки</span>${unpaidInvs.length?`<span class="px-1.5 py-0.2 rounded-full text-[10px] ${cabSubTab==='invoices'?'bg-slate-950 text-emerald-400':'bg-amber-500 text-slate-950'}">${unpaidInvs.length}</span>`:''}</button>
+            <button type="button" data-cab-sub="servicebook" class="py-2 px-2 rounded-lg flex items-center justify-center gap-1.5 ${cabSubTab==='servicebook'?'bg-sky-500 text-slate-950':'text-slate-300 hover:text-white'}"><i data-lucide="book-open" class="w-3.5 h-3.5"></i><span>Сервісна книжка</span></button>
+          </div>
+        </div>
+
+        <div id="cab-panel-profile" class="${cabSubTab==='profile'?'':'hidden'} bg-slate-900 border border-white/10 rounded-2xl p-5 space-y-4">
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
             <div class="bg-slate-950 rounded-xl p-3"><div class="text-slate-400">Залите масло</div><div class="font-bold text-white mt-0.5">${book.oil || 'Не вказано'}</div></div>
             <div class="bg-slate-950 rounded-xl p-3"><div class="text-slate-400">Дата заміни</div><div class="font-bold text-white mt-0.5">${book.oilDate || '—'}</div></div>
             <div class="bg-slate-950 rounded-xl p-3"><div class="text-slate-400">Пробіг при ТО</div><div class="font-bold text-white mt-0.5">${book.mileage ? Number(book.mileage).toLocaleString('uk-UA') + ' км' : '—'}</div></div>
             <div class="bg-slate-950 rounded-xl p-3 border border-amber-500/30"><div class="text-amber-400">Наступне ТО</div><div class="font-bold text-white mt-0.5">${book.nextTo || 'Уточнюйте на СТО'}</div></div>
           </div>
-          <div class="pt-1">${hasTg ? '<div class="text-xs font-bold text-emerald-400">✅ Telegram-сповіщення підключено</div>' : `<a href="https://t.me/${botName}?start=${key}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 text-slate-950 font-bold text-xs"><i data-lucide="send" class="w-4 h-4"></i> Підключити нагадування в Telegram</a>`}</div>
+          <div class="bg-slate-950 border border-white/10 rounded-xl p-4 space-y-2">
+            <div class="text-xs font-bold text-white">Telegram-сповіщення та нагадування за 30 хв до візиту</div>
+            ${hasTg
+              ? '<div class="text-xs font-bold text-emerald-400">✅ Telegram підключено — ви отримаєте нагадування за 30 хв до кожного візиту, а також акції та ТО.</div>'
+              : `<a href="https://t.me/${botName}?start=${key}" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs"><i data-lucide="send" class="w-4 h-4"></i> Підключити нагадування в Telegram</a>`}
+          </div>
         </div>
 
-        <div class="bg-slate-900 border border-white/10 rounded-2xl p-5 space-y-4">
+        <div id="cab-panel-invoices" class="${cabSubTab==='invoices'?'':'hidden'} bg-slate-900 border border-white/10 rounded-2xl p-5 space-y-4">
           <div class="flex items-center justify-between">
             <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2"><i data-lucide="receipt" class="w-4 h-4 text-emerald-400"></i> Мої чеки та оплати</h3>
             <span class="text-[11px] text-slate-400">До сплати: <strong class="text-amber-400">${unpaidInvs.length}</strong> · Сплачено: <strong class="text-emerald-400">${paidInvs.length}</strong></span>
@@ -1267,15 +1281,15 @@
           </div>
         </div>
 
-        <div class="bg-slate-900 border border-white/10 rounded-2xl p-5 space-y-3">
-          <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i> Сервісна книжка авто — що робили (${extraWorks.length + history.length})</h3>
+        <div id="cab-panel-servicebook" class="${cabSubTab==='servicebook'?'':'hidden'} bg-slate-900 border border-white/10 rounded-2xl p-5 space-y-3">
+          <h3 class="text-sm sm:text-base font-extrabold text-white flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4 text-sky-400"></i> Сервісна книжка авто — що робили (${extraWorks.length + history.length})</h3>
           ${extraWorks.length ? `<div class="space-y-1.5 text-xs"><div class="font-bold text-amber-400">Записи сервісної книжки (додаткові роботи):</div>${extraWorks.map(w=>`<div class="flex justify-between bg-slate-950 border border-white/10 rounded-xl px-3 py-2"><span><strong>${w.date}</strong> · ${w.name}</span><span class="font-bold text-amber-300">${Number(w.price||0).toLocaleString('uk-UA')} грн</span></div>`).join('')}</div>` : ''}
           ${history.length ? `<div class="space-y-2.5">${history.map(b => {
             const st = STATUS_META[b.status] || STATUS_META.new;
             const catName = (state.categories[b.category] && state.categories[b.category].name) || 'СТО';
             return `<div class="bg-slate-950 border border-white/10 rounded-xl p-3.5 space-y-2 text-xs">
               <div class="flex flex-wrap justify-between items-center gap-2 font-bold text-white">
-                <span>${b.ticket} · ${b.date} · ${catName} (${b.carModel})</span>
+                <span>${b.ticket} · ${b.date} ${b.time || ''} · ${catName} (${b.carModel})</span>
                 <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded-full text-[10px] border ${st.cls}">${st.label}</span><span class="text-amber-400">${bookingTotal(b).toLocaleString('uk-UA')} грн</span></div>
               </div>
               <div class="flex flex-wrap gap-1.5">${(b.services||[]).map(s => `<span class="bg-slate-900 border border-white/10 px-2 py-0.5 rounded">${s.name} — ${s.price} грн</span>`).join('')}</div>
@@ -1895,6 +1909,8 @@
         showToastMsg('Ви вийшли з кабінету');
         return;
       }
+      const subBtn = e.target.closest('[data-cab-sub]');
+      if (subBtn) { cabSubTab = subBtn.dataset.cabSub; renderCabinet(loggedClientPhone); return; }
       const payBtn = e.target.closest('[data-cab-pay]');
       if (payBtn) openOnlinePayModal(payBtn.dataset.cabPay);
     });
