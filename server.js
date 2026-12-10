@@ -159,6 +159,7 @@ const server = http.createServer((req, res) => {
   if (req.method === 'GET' && url === '/wash') return serveFile(res, 'wash.html', 'text/html; charset=utf-8');
   if (req.method === 'GET' && url === '/admin') return serveFile(res, 'admin.html', 'text/html; charset=utf-8');
   if (req.method === 'GET' && url === '/director') return serveFile(res, 'director.html', 'text/html; charset=utf-8');
+  if (req.method === 'GET' && url === '/red') return serveFile(res, 'red.html', 'text/html; charset=utf-8');
 
   if (req.method === 'GET' && url === '/manifest-client.json') return serveFile(res, 'manifest-client.json', 'application/json');
   if (req.method === 'GET' && url === '/manifest-admin.json') return serveFile(res, 'manifest-admin.json', 'application/json');
@@ -207,16 +208,20 @@ const server = http.createServer((req, res) => {
         const sourceRole = incoming.sourceRole || 'client';
         delete incoming.sourceRole;
 
-        const next = { ...prev, ...incoming };
-        if (sourceRole !== 'admin') {
+        let next = { ...prev, ...incoming };
+        if (sourceRole === 'red') {
+          next = { ...prev, siteBuilder: incoming.siteBuilder || prev.siteBuilder };
+        } else if (sourceRole !== 'admin') {
           if (prev.settings) next.settings = prev.settings;
+          if (prev.siteBuilder) next.siteBuilder = prev.siteBuilder;
           if (Array.isArray(prev.staff) && prev.staff.length) next.staff = prev.staff;
           if (prev.categories) next.categories = prev.categories;
           if (Array.isArray(prev.news) && prev.news.length) next.news = prev.news;
           if (prev.adminPassword) next.adminPassword = prev.adminPassword;
           if (prev.directorPassword) next.directorPassword = prev.directorPassword;
-        } else if (prev.settings && incoming.settings) {
-          next.settings = { ...prev.settings, ...incoming.settings };
+        } else {
+          if (prev.siteBuilder) next.siteBuilder = prev.siteBuilder;
+          if (prev.settings && incoming.settings) next.settings = { ...prev.settings, ...incoming.settings };
         }
 
         if (Array.isArray(next.bookings) && next.bookings.length > (prev.bookings || []).length) {
