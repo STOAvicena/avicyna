@@ -58,8 +58,98 @@
     body.theme-cyber #view-client .bg-amber-500 { background-color: #06b6d4 !important; color: #0f0728 !important; }
     body.theme-cyber #view-client .text-amber-400 { color: #22d3ee !important; }
 
-    .site-editable-active [data-edit-key] { outline: 2px dashed rgba(245,158,11,0.7); outline-offset: 3px; border-radius: 6px; cursor: text; transition: outline-color .15s; }
-    .site-editable-active [data-edit-key]:hover, .site-editable-active [data-edit-key]:focus { outline-color: #10b981; background: rgba(16,185,129,0.08); }
+
+    /* 3D THEMES */
+    body.theme-3d-chrome #view-client {
+      background: radial-gradient(circle at 20% 10%, #0f2942 0%, #050a14 55%, #02040a 100%) !important;
+      perspective: 1200px;
+    }
+    body.theme-3d-chrome #view-client header {
+      background: linear-gradient(180deg, rgba(15,23,42,0.92), rgba(7,12,24,0.88)) !important;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.65), inset 0 1px 0 rgba(255,255,255,0.15) !important;
+      border-bottom: 1px solid rgba(56,189,248,0.28) !important;
+    }
+    body.theme-3d-chrome #view-client .bg-slate-900 {
+      background: linear-gradient(145deg, rgba(22,33,58,0.92), rgba(10,16,32,0.96)) !important;
+      border: 1px solid rgba(56,189,248,0.28) !important;
+      box-shadow: 0 22px 45px -12px rgba(0,0,0,0.85), inset 0 1px 1px rgba(255,255,255,0.2), 0 0 25px rgba(14,165,233,0.08) !important;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    body.theme-3d-chrome #view-client .bg-slate-900:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 28px 55px -12px rgba(0,0,0,0.95), inset 0 1px 1px rgba(255,255,255,0.28), 0 0 32px rgba(56,189,248,0.18) !important;
+    }
+    body.theme-3d-chrome #view-client .bg-amber-500 {
+      background: linear-gradient(180deg, #38bdf8, #0284c7) !important;
+      color: #020617 !important;
+      box-shadow: 0 5px 0 #0369a1, 0 12px 24px rgba(56,189,248,0.4) !important;
+      transform: translateY(-1px);
+    }
+    body.theme-3d-chrome #view-client .bg-amber-500:active { transform: translateY(3px); box-shadow: 0 2px 0 #0369a1 !important; }
+    body.theme-3d-chrome #view-client .text-amber-400 { color: #38bdf8 !important; text-shadow: 0 0 16px rgba(56,189,248,0.35); }
+
+    body.theme-3d-gold #view-client {
+      background: radial-gradient(circle at 80% 0%, #2a1f0a 0%, #09080c 50%, #040406 100%) !important;
+      perspective: 1200px;
+    }
+    body.theme-3d-gold #view-client header {
+      background: linear-gradient(180deg, rgba(20,17,12,0.95), rgba(10,9,7,0.9)) !important;
+      box-shadow: 0 14px 36px rgba(0,0,0,0.8), inset 0 1px 0 rgba(251,191,36,0.25) !important;
+      border-bottom: 1px solid rgba(251,191,36,0.3) !important;
+    }
+    body.theme-3d-gold #view-client .bg-slate-900 {
+      background: linear-gradient(145deg, #1b1711, #0d0b08) !important;
+      border: 1px solid rgba(251,191,36,0.32) !important;
+      box-shadow: 0 24px 48px -12px rgba(0,0,0,0.9), inset 0 1px 1px rgba(253,224,71,0.22), 0 0 28px rgba(245,158,11,0.08) !important;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    body.theme-3d-gold #view-client .bg-slate-900:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 30px 60px -12px rgba(0,0,0,0.95), inset 0 1px 1px rgba(253,224,71,0.35), 0 0 36px rgba(245,158,11,0.18) !important;
+    }
+    body.theme-3d-gold #view-client .bg-amber-500 {
+      background: linear-gradient(180deg, #fde047, #d97706) !important;
+      color: #09080c !important;
+      box-shadow: 0 5px 0 #92400e, 0 14px 28px rgba(245,158,11,0.4) !important;
+    }
+    body.theme-3d-gold #view-client .bg-amber-500:active { transform: translateY(3px); box-shadow: 0 2px 0 #92400e !important; }
+
+    body.theme-3d-ice { background-color: #e6edf7 !important; color: #0f172a !important; }
+    body.theme-3d-ice #view-client { background: linear-gradient(135deg, #eef3fb 0%, #dce6f5 100%) !important; color: #0f172a !important; }
+    body.theme-3d-ice #view-client header {
+      background: rgba(240,245,252,0.92) !important;
+      border-bottom: 1px solid #cbd5e1 !important;
+      box-shadow: 0 10px 25px rgba(148,163,184,0.3), inset 0 1px 0 #ffffff !important;
+    }
+    body.theme-3d-ice #hdr-sto-name, body.theme-3d-ice #view-client h1, body.theme-3d-ice #view-client h2, body.theme-3d-ice #view-client h3 { color: #0f172a !important; }
+    body.theme-3d-ice #view-client .bg-slate-900 {
+      background: linear-gradient(145deg, #f8fbff, #e2ebf8) !important;
+      border: 1px solid rgba(255,255,255,0.85) !important;
+      box-shadow: 12px 12px 28px rgba(148,163,184,0.45), -10px -10px 24px rgba(255,255,255,0.95), inset 0 1px 1px #ffffff !important;
+      color: #0f172a !important;
+      transition: transform 0.25s ease;
+    }
+    body.theme-3d-ice #view-client .bg-slate-900:hover { transform: translateY(-3px); }
+    body.theme-3d-ice #view-client .bg-slate-950, body.theme-3d-ice #view-client .bg-slate-950\/60, body.theme-3d-ice #view-client .bg-slate-950\/90 {
+      background: #e8effa !important; border-color: #cbd5e1 !important; color: #0f172a !important;
+      box-shadow: inset 3px 3px 7px rgba(148,163,184,0.35), inset -3px -3px 7px rgba(255,255,255,0.85) !important;
+    }
+    body.theme-3d-ice #view-client .text-white { color: #0f172a !important; }
+    body.theme-3d-ice #view-client .text-slate-300, body.theme-3d-ice #view-client .text-slate-400 { color: #475569 !important; }
+    body.theme-3d-ice #view-client nav { background: #dce6f5 !important; border-color: #cbd5e1 !important; box-shadow: inset 2px 2px 5px rgba(148,163,184,0.35), inset -2px -2px 5px #fff !important; }
+    body.theme-3d-ice #view-client .ctab-btn.text-slate-300 { color: #334155 !important; }
+    body.theme-3d-ice #view-client .bg-amber-500 {
+      background: linear-gradient(180deg, #3b82f6, #1d4ed8) !important;
+      color: #ffffff !important;
+      box-shadow: 0 5px 0 #1e3a8a, 0 12px 22px rgba(37,99,235,0.35) !important;
+    }
+    body.theme-3d-ice #view-client .text-amber-400 { color: #2563eb !important; }
+    body.theme-3d-ice #view-client input, body.theme-3d-ice #view-client textarea, body.theme-3d-ice #view-client select { background: #ffffff !important; color: #0f172a !important; border-color: #cbd5e1 !important; }
+    body.theme-3d-ice #view-client footer { background: #eef3fb !important; border-color: #cbd5e1 !important; color: #475569 !important; }
+
+    .site-editable-active [data-edit-key], .site-editable-active [data-edit-auto] { outline: 2px dashed rgba(245,158,11,0.75); outline-offset: 2px; border-radius: 6px; cursor: text; }
+    .site-editable-active [data-edit-key]:hover, .site-editable-active [data-edit-auto]:hover,
+    .site-editable-active [data-edit-key]:focus, .site-editable-active [data-edit-auto]:focus { outline-color: #10b981; background: rgba(16,185,129,0.12); }
   </style>
   <link rel="manifest" href="/manifest-director.json" />
   <link rel="apple-touch-icon" href="/icon-admin-192.png" />
@@ -401,16 +491,27 @@
         <div class="flex flex-wrap items-center gap-1.5">
           <select id="live-theme-select" class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-white/20 text-xs font-bold text-white">
             <option value="dark">🌙 Темний Преміум</option>
+            <option value="3d-chrome">💎 3D Хром & Неон</option>
+            <option value="3d-gold">🏆 3D Преміум Золото</option>
+            <option value="3d-ice">🧊 3D Скло & Неоморфізм</option>
             <option value="light">☀️ Світлий Автосервіс</option>
             <option value="sport">🔥 Спорт Карбон</option>
             <option value="emerald">🌲 Еко Смарагд</option>
             <option value="cyber">⚡ Неон Кібер</option>
           </select>
-          <button type="button" id="btn-live-hero-bg" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 font-bold text-xs">🖼 Фон банера</button>
+          <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-950 border border-white/20 text-[11px] font-bold cursor-pointer" title="Колір акценту">🎨<input id="live-accent-color" type="color" value="#f59e0b" class="w-5 h-5 bg-transparent border-0 cursor-pointer" /></label>
+          <button type="button" id="btn-live-hero-bg" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 font-bold text-xs">🖼 Фон</button>
+          <button type="button" id="btn-live-blocks" class="px-2.5 py-1.5 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-300 font-bold text-xs">👁 Блоки</button>
           <button type="button" id="btn-live-new-page" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs">+ Нова сторінка</button>
           <button type="button" id="btn-live-save-all" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs">💾 Зберегти</button>
           <button type="button" id="btn-live-exit" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 font-bold text-xs">✖ Вийти</button>
         </div>
+      </div>
+      <div id="live-blocks-panel" class="hidden flex flex-wrap items-center gap-3 bg-slate-950 border border-white/10 rounded-xl px-3 py-2 text-[11px]">
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-vis-block="news" checked /> Показувати Новини/Акції</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-vis-block="apk" checked /> Кнопка Android APK</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-vis-block="reviewsBtn" checked /> Кнопка Відгуків</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-vis-block="chat" checked /> Онлайн-чат справа</label>
       </div>
       <div id="live-pages-pills" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
     </div>
@@ -2443,19 +2544,48 @@
       state.siteBuilder.pages = state.siteBuilder.pages || [];
       return state.siteBuilder;
     }
+    function tagAllEditableElements() {
+      let idx = 0;
+      document.querySelectorAll('#view-client h1, #view-client h2, #view-client h3, #view-client p, #view-client span, #view-client button, #view-client a').forEach(el => {
+        if (el.closest('#live-editor-bar') || el.closest('#red-login-box') || el.closest('#floating-chat-wrap') || el.closest('#custom-nav-links')) return;
+        if (el.dataset.editKey) return;
+        const hasBlockKids = el.querySelector('div, section, form, input, select, textarea, ul, ol, h1, h2, h3, p, button');
+        if (hasBlockKids) return;
+        const txt = (el.textContent || '').trim();
+        if (!txt || txt.length < 2) return;
+        if (el.children.length > 0 && !el.matches('h1,h2,h3,p,button,a')) return;
+        idx++;
+        if (!el.dataset.editAuto) el.dataset.editAuto = 'auto_' + idx;
+      });
+    }
     function applySiteBuilder() {
       const sb = ensureSiteBuilder();
-      document.body.classList.remove('theme-dark','theme-light','theme-sport','theme-emerald','theme-cyber');
+      tagAllEditableElements();
+      document.body.classList.remove('theme-dark','theme-3d-chrome','theme-3d-gold','theme-3d-ice','theme-light','theme-sport','theme-emerald','theme-cyber');
       document.body.classList.add('theme-' + (sb.theme || 'dark'));
       const sel = document.getElementById('live-theme-select');
       if (sel) sel.value = sb.theme || 'dark';
-      document.querySelectorAll('[data-edit-key]').forEach(el => {
-        const k = el.dataset.editKey;
-        if (sb.texts[k] !== undefined && !siteEditMode) el.textContent = sb.texts[k];
-        else if (sb.texts[k] !== undefined && siteEditMode && document.activeElement !== el) el.textContent = sb.texts[k];
+      const accInp = document.getElementById('live-accent-color');
+      if (accInp && sb.accentColor) accInp.value = sb.accentColor;
+      let styleTag = document.getElementById('sb-custom-accent-css');
+      if (!styleTag) { styleTag = document.createElement('style'); styleTag.id = 'sb-custom-accent-css'; document.head.appendChild(styleTag); }
+      styleTag.textContent = sb.accentColor ? `#view-client .bg-amber-500 { background-color: ${sb.accentColor} !important; } #view-client .text-amber-400 { color: ${sb.accentColor} !important; }` : '';
+
+      document.querySelectorAll('[data-edit-key], [data-edit-auto]').forEach(el => {
+        const k = el.dataset.editKey || el.dataset.editAuto;
+        if (!k || sb.texts[k] === undefined) return;
+        if (document.activeElement === el) return;
+        if (el.children.length === 0) el.textContent = sb.texts[k];
       });
       const heroImg = document.getElementById('hero-bg-img');
       if (heroImg && sb.heroBg) heroImg.src = sb.heroBg;
+
+      const hid = sb.hiddenBlocks || {};
+      document.getElementById('client-news-section')?.classList.toggle('hidden', !!hid.news || !(state.news && state.news.length));
+      document.getElementById('btn-download-apk')?.classList.toggle('hidden', !!hid.apk);
+      document.querySelector('[onclick*="switchClientTab(\'reviews\')"]')?.classList.toggle('hidden', !!hid.reviewsBtn);
+      document.getElementById('floating-chat-wrap')?.classList.toggle('hidden', !!hid.chat);
+      document.querySelectorAll('[data-vis-block]').forEach(cb => { cb.checked = !hid[cb.dataset.visBlock]; });
 
       const navWrap = document.getElementById('custom-nav-links');
       if (navWrap) {
@@ -2499,7 +2629,8 @@
       siteEditMode = !!on;
       document.body.classList.toggle('site-editable-active', siteEditMode);
       document.getElementById('live-editor-bar')?.classList.toggle('hidden', !siteEditMode);
-      document.querySelectorAll('[data-edit-key]').forEach(el => {
+      tagAllEditableElements();
+      document.querySelectorAll('[data-edit-key], [data-edit-auto]').forEach(el => {
         el.contentEditable = siteEditMode ? 'true' : 'false';
       });
       if (siteEditMode) {
@@ -2589,7 +2720,24 @@
     });
     document.getElementById('live-theme-select')?.addEventListener('change', e => {
       ensureSiteBuilder().theme = e.target.value;
-      saveState(); applySiteBuilder(); showToastMsg('Тему застосовано!');
+      ensureSiteBuilder().accentColor = '';
+      saveState(); applySiteBuilder(); showToastMsg('3D / Дизайн тему застосовано!');
+    });
+    document.getElementById('live-accent-color')?.addEventListener('input', e => {
+      ensureSiteBuilder().accentColor = e.target.value;
+      applySiteBuilder();
+    });
+    document.getElementById('live-accent-color')?.addEventListener('change', () => { saveState(); showToastMsg('Колір акценту збережено!'); });
+    document.getElementById('btn-live-blocks')?.addEventListener('click', () => {
+      document.getElementById('live-blocks-panel')?.classList.toggle('hidden');
+    });
+    document.getElementById('live-blocks-panel')?.addEventListener('change', e => {
+      const cb = e.target.closest('[data-vis-block]');
+      if (!cb) return;
+      const sb = ensureSiteBuilder();
+      sb.hiddenBlocks = sb.hiddenBlocks || {};
+      sb.hiddenBlocks[cb.dataset.visBlock] = !cb.checked;
+      saveState(); applySiteBuilder(); showToastMsg('Видимість блоку оновлено!');
     });
     document.getElementById('btn-live-hero-bg')?.addEventListener('click', () => {
       const url = prompt('Вставте URL зображення для фону банера (або залиште порожнім для стандартного):', ensureSiteBuilder().heroBg || '');
@@ -2600,7 +2748,8 @@
     document.getElementById('btn-live-new-page')?.addEventListener('click', () => openCustomPageModal(''));
     document.getElementById('btn-live-save-all')?.addEventListener('click', () => {
       const sb = ensureSiteBuilder();
-      document.querySelectorAll('[data-edit-key]').forEach(el => {
+      tagAllEditableElements();
+      document.querySelectorAll('[data-edit-key], [data-edit-auto]').forEach(el => {
         sb.texts[el.dataset.editKey] = el.textContent.trim();
       });
       saveState(); applySiteBuilder(); showToastMsg('Усі зміни на сайті збережено!');
@@ -2613,8 +2762,8 @@
     });
     document.addEventListener('input', e => {
       if (!siteEditMode) return;
-      const el = e.target.closest('[data-edit-key]');
-      if (el) ensureSiteBuilder().texts[el.dataset.editKey] = el.textContent;
+      const el = e.target.closest('[data-edit-key], [data-edit-auto]');
+      if (el && el.children.length === 0) ensureSiteBuilder().texts[el.dataset.editKey || el.dataset.editAuto] = el.textContent;
     });
 
     applySiteBuilder();
