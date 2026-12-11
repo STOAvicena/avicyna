@@ -161,7 +161,7 @@
   <!-- ==================== 1. CLIENT APP (/) ==================== -->
   <div id="view-client" class="flex-1 flex flex-col">
     <header class="sticky top-0 z-30 border-b border-white/10 bg-slate-950/95 backdrop-blur-md">
-      <div class="max-w-4xl mx-auto px-2.5 sm:px-5 h-14 flex items-center justify-between gap-2">
+      <div class="max-w-4xl mx-auto px-3 sm:px-5 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
         <div class="flex items-center gap-2 min-w-0">
           <div class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 flex items-center justify-center shrink-0 shadow-md shadow-amber-500/20">
             <i data-lucide="snowflake" class="w-4 h-4 sm:w-5 sm:h-5"></i>
@@ -174,11 +174,11 @@
             <div id="hdr-sto-sub" class="text-[9px] sm:text-[10px] text-slate-400 truncate hidden sm:block">Шиномонтаж · Мийка (2 пости) · СТО</div>
           </div>
         </div>
-        <nav class="flex items-center gap-0.5 sm:gap-1 bg-slate-900 p-1 rounded-xl border border-white/10 shrink-0 overflow-x-auto">
-          <button data-ctab="book" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i><span>Запис</span></button>
-          <button data-ctab="cabinet" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="user-check" class="w-3.5 h-3.5"></i><span>Кабінет</span></button>
-          <button data-ctab="pay" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="credit-card" class="w-3.5 h-3.5"></i><span>Оплата</span></button>
-          <button data-ctab="contacts" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span>Контакти</span></button>
+        <nav class="flex flex-wrap items-center gap-2">
+          <button data-ctab="book" class="ctab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs backdrop-blur-md transition"><i data-lucide="calendar-plus" class="w-3.5 h-3.5"></i><span>Запис</span></button>
+          <button data-ctab="cabinet" class="ctab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs backdrop-blur-md transition"><i data-lucide="user-check" class="w-3.5 h-3.5"></i><span>Кабінет</span></button>
+          <button data-ctab="pay" class="ctab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs backdrop-blur-md transition"><i data-lucide="credit-card" class="w-3.5 h-3.5"></i><span>Оплата</span></button>
+          <button data-ctab="contacts" class="ctab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-bold text-xs backdrop-blur-md transition"><i data-lucide="map-pin" class="w-3.5 h-3.5"></i><span>Контакти</span></button>
           <span id="custom-nav-links" class="contents"></span>
         </nav>
       </div>
@@ -1305,9 +1305,9 @@
 
     function applyBranding() {
       const st = state.settings;
-      document.getElementById('hdr-sto-name').textContent = st.name;
-      document.getElementById('hdr-sto-sub').textContent = st.subtitle || '';
-      document.getElementById('hero-sto-name').textContent = st.name;
+      const hn = document.getElementById('hdr-sto-name'); if (hn) hn.textContent = st.name;
+      const hs = document.getElementById('hdr-sto-sub'); if (hs) hs.textContent = st.subtitle || '';
+      const heroN = document.getElementById('hero-sto-name'); if (heroN) heroN.textContent = st.name;
       document.querySelectorAll('.sto-name-span').forEach(el => el.textContent = st.name);
       document.title = st.name;
       if (typeof applySiteBuilder === 'function' && !window._inApplySB) { window._inApplySB = true; try { applySiteBuilder(); } finally { window._inApplySB = false; } }
@@ -1337,7 +1337,7 @@
       ['book','cabinet','pay','reviews','contacts','fop','terms','custom'].forEach(t => { const el = document.getElementById('ctab-' + t); if (el) el.classList.toggle('hidden', t !== tab); });
       document.querySelectorAll('.ctab-btn').forEach(b => {
         const act = b.dataset.ctab === tab;
-        b.className = `ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1 ${act ? 'bg-amber-500 text-slate-950' : 'text-slate-300 hover:text-white'}`;
+        b.className = `ctab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs backdrop-blur-md transition ${act ? 'bg-amber-500 text-slate-950 border-amber-400 font-extrabold shadow-md' : 'bg-white/10 hover:bg-white/20 border-white/20 text-white font-bold'}`;
       });
       if (tab === 'cabinet') renderCabinet(loggedClientPhone);
       if (tab === 'pay') renderClientInvoices();
@@ -2726,8 +2726,10 @@
         if (document.activeElement === el || el.contains(document.activeElement)) return;
         if (sb.htmlTexts && sb.htmlTexts[k] !== undefined) {
           el.innerHTML = sb.htmlTexts[k];
-        } else if (sb.texts && sb.texts[k] !== undefined && el.children.length === 0) {
-          el.textContent = sb.texts[k];
+        } else if (sb.texts && sb.texts[k] !== undefined) {
+          if (el.children.length === 0 || (el.matches('h1,h2,h3,p,span,a,button') && !el.querySelector('svg,i,div,section,input'))) {
+            el.textContent = sb.texts[k];
+          }
         }
       });
       const heroImg = document.getElementById('hero-bg-img');
@@ -2743,7 +2745,7 @@
       const navWrap = document.getElementById('custom-nav-links');
       if (navWrap) {
         navWrap.innerHTML = sb.pages.filter(p => p.showInNav !== false).map(p =>
-          `<button data-custom-page="${p.id}" class="ctab-btn px-2 sm:px-2.5 py-1.5 rounded-lg text-[11px] sm:text-xs font-semibold flex items-center gap-1 ${clientTab==='custom'&&activeCustomPageId===p.id?'bg-amber-500 text-slate-950':'text-slate-300 hover:text-white'}"><i data-lucide="file-plus" class="w-3.5 h-3.5"></i><span>${p.title}</span></button>`
+          `<button data-custom-page="${p.id}" class="ctab-btn inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs backdrop-blur-md transition ${clientTab==='custom'&&activeCustomPageId===p.id?'bg-amber-500 text-slate-950 border-amber-400 font-extrabold shadow-md':'bg-white/10 hover:bg-white/20 border-white/20 text-white font-bold'}"><i data-lucide="file-plus" class="w-3.5 h-3.5"></i><span>${p.title}</span></button>`
         ).join('');
       }
       const pills = document.getElementById('live-pages-pills');
@@ -2963,7 +2965,17 @@
     document.addEventListener('input', e => {
       if (!siteEditMode) return;
       const el = e.target.closest('[data-edit-key], [data-edit-auto]');
-      if (el && el.children.length === 0) ensureSiteBuilder().texts[el.dataset.editKey || el.dataset.editAuto] = el.textContent;
+      if (!el) return;
+      const sb = ensureSiteBuilder();
+      const k = el.dataset.editKey || el.dataset.editAuto;
+      if (!k) return;
+      if (el.children.length === 0) {
+        sb.texts[k] = el.textContent;
+        if (sb.htmlTexts) delete sb.htmlTexts[k];
+      } else {
+        sb.htmlTexts[k] = el.innerHTML;
+        if (sb.texts) delete sb.texts[k];
+      }
     });
 
     applySiteBuilder();
