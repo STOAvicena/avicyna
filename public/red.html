@@ -193,7 +193,7 @@
         </div>
         <div class="relative max-w-3xl mx-auto px-4 py-10 sm:py-16 space-y-3">
           <span data-edit-key="heroBadge" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-[11px] font-bold text-amber-300 backdrop-blur-md">🎄 Зимовий сервіс 24/7 · Новорічні знижки</span>
-          <h1 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight drop-shadow-sm">
+          <h1 data-edit-key="heroTitle" class="text-2xl sm:text-4xl font-extrabold text-white leading-tight drop-shadow-sm">
             <span id="hero-sto-name">СТО Авіцина</span> — турбота про авто <span class="text-amber-400">в будь-яку погоду</span>
           </h1>
           <p data-edit-key="heroSub" class="text-slate-200 text-xs sm:text-sm max-w-xl">Шиномонтаж, мийка (2 пости) та повний спектр послуг СТО.</p>
@@ -321,7 +321,9 @@
           </div>
         </div>
 
-<div id="client-news-section" class="space-y-2.5">
+<div class="custom-blocks-slot space-y-3" data-block-page="book"></div>
+
+        <div id="client-news-section" class="space-y-2.5">
           <div class="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-400"><i data-lucide="megaphone" class="w-4 h-4"></i> Новини та Акції СТО</div>
           <div id="client-news-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
         </div>
@@ -361,6 +363,7 @@
         </form>
       </div>
       <div id="cabinet-content" class="space-y-4"></div>
+      <div class="custom-blocks-slot space-y-3" data-block-page="cabinet"></div>
     </section>
 
     <!-- CLIENT TAB: ONLINE PAYMENT BY RECEIPT -->
@@ -374,6 +377,7 @@
         <button type="submit" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shrink-0">Знайти чек</button>
       </form>
       <div id="client-invoices-list" class="space-y-3"></div>
+      <div class="custom-blocks-slot space-y-3" data-block-page="pay"></div>
     </section>
 
     <!-- CLIENT TAB: REVIEWS (КНИГА ВІДГУКІВ) -->
@@ -404,11 +408,13 @@
       </form>
 
       <div id="client-reviews-list" class="space-y-3"></div>
+      <div class="custom-blocks-slot space-y-3" data-block-page="reviews"></div>
     </section>
 
     <!-- CLIENT TAB 4: CONTACTS -->
     <section id="ctab-contacts" class="hidden flex-1 max-w-3xl w-full mx-auto px-3 sm:px-5 py-6 pb-24 space-y-5">
       <div id="contacts-card" class="bg-slate-900 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-6"></div>
+      <div class="custom-blocks-slot space-y-3" data-block-page="contacts"></div>
     </section>
 
     <!-- CLIENT TAB 5: FOP INFO -->
@@ -464,6 +470,7 @@
           <div class="text-slate-400 pt-1">Витяг сформовано: 05.01.2021 17:26:26 · Департамент адміністративних послуг та дозвільних процедур Дніпровської міської ради</div>
         </div>
       </div>
+      <div class="custom-blocks-slot space-y-3" data-block-page="fop"></div>
     </section>
 
     <!-- CLIENT TAB 6: TERMS & REFUNDS -->
@@ -503,6 +510,7 @@
           <div class="text-slate-400">Адреса реєстрації: Україна, 53213, Дніпропетровська обл., м. Нікополь, вул. Шевченка, буд. 148, кв. 46</div>
         </div>
       </div>
+      <div class="custom-blocks-slot space-y-3" data-block-page="terms"></div>
     </section>
 
     <!-- CLIENT CUSTOM PAGE VIEW -->
@@ -912,7 +920,8 @@
           <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-950 border border-white/20 text-[11px] font-bold cursor-pointer" title="Колір акценту">🎨<input id="live-accent-color" type="color" value="#f59e0b" class="w-5 h-5 bg-transparent border-0 cursor-pointer" /></label>
           <button type="button" id="btn-live-hero-bg" class="px-2.5 py-1.5 rounded-lg bg-sky-500/20 border border-sky-400/40 text-sky-300 font-bold text-xs">🖼 Фон</button>
           <button type="button" id="btn-live-blocks" class="px-2.5 py-1.5 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-300 font-bold text-xs">👁 Блоки</button>
-          <button type="button" id="btn-live-new-page" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs">+ Нова сторінка</button>
+          <button type="button" id="btn-live-new-block" class="px-2.5 py-1.5 rounded-lg bg-indigo-500 text-white font-extrabold text-xs">+ Блок</button>
+          <button type="button" id="btn-live-new-page" class="px-2.5 py-1.5 rounded-lg bg-emerald-500 text-slate-950 font-extrabold text-xs">+ Сторінка</button>
           <button type="button" id="btn-live-save-all" class="px-3 py-1.5 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs">💾 Зберегти</button>
           <button type="button" id="btn-live-exit" class="px-2.5 py-1.5 rounded-lg bg-rose-500/20 text-rose-300 font-bold text-xs">✖ Вийти</button>
         </div>
@@ -924,8 +933,57 @@
         <label class="flex items-center gap-1.5 cursor-pointer"><input type="checkbox" data-vis-block="chat" checked /> Онлайн-чат справа</label>
       </div>
       <div id="live-pages-pills" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
+      <div id="live-blocks-pills" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
     </div>
   <!-- MODALS -->
+  
+  <div id="modal-custom-block" class="fixed inset-0 z-[99999] hidden bg-slate-950/80 flex items-center justify-center p-3">
+    <div class="bg-white text-slate-900 rounded-3xl w-full max-w-lg p-5 sm:p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 id="cb-modal-title" class="text-lg font-extrabold">Новий блок на сторінку</h3>
+        <button type="button" id="cb-close" class="p-1 rounded-lg hover:bg-slate-100 text-slate-500">✕</button>
+      </div>
+      <form id="form-custom-block" class="space-y-3 text-sm">
+        <input type="hidden" id="cb-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="text-xs font-bold text-slate-600">Сторінка для блоку *</label>
+            <select id="cb-page" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm font-semibold"></select>
+          </div>
+          <div><label class="text-xs font-bold text-slate-600">Колір стилю</label>
+            <select id="cb-style" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm">
+              <option value="amber">Золото / Помаранч</option>
+              <option value="sky">Синій / Неон</option>
+              <option value="emerald">Смарагд / Зелений</option>
+              <option value="rose">Червоний / Акція</option>
+              <option value="slate">Нейтральний темний</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="text-xs font-bold text-slate-600">Заголовок блоку *</label><input id="cb-title" type="text" required placeholder="Наприклад: Безкоштовна діагностика" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+          <div><label class="text-xs font-bold text-slate-600">Бейдж (мітка)</label><input id="cb-badge" type="text" placeholder="АКЦІЯ / НОВИНКА" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        </div>
+        <div><label class="text-xs font-bold text-slate-600">Текст блоку</label><textarea id="cb-body" rows="4" placeholder="Опис, умови або деталі блоку..." class="w-full px-3 py-2 rounded-xl border border-slate-300"></textarea></div>
+        <div><label class="text-xs font-bold text-slate-600">URL зображення (необов'язково)</label><input id="cb-image" type="url" placeholder="https://..." class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div><label class="text-xs font-bold text-slate-600">Текст кнопки</label><input id="cb-btn-text" type="text" placeholder="Записатися" class="w-full px-3 py-2 rounded-xl border border-slate-300" /></div>
+          <div><label class="text-xs font-bold text-slate-600">Дія кнопки</label>
+            <select id="cb-btn-action" class="w-full px-3 py-2 rounded-xl border border-slate-300">
+              <option value="book">Перейти до запису</option>
+              <option value="pay">Оплата онлайн</option>
+              <option value="cabinet">Кабінет клієнта</option>
+              <option value="contacts">Контакти</option>
+            </select>
+          </div>
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="cb-cancel" class="px-4 py-2 rounded-xl bg-slate-200 font-bold text-xs">Скасувати</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-indigo-600 text-white font-extrabold text-xs">Зберегти блок</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="modal-custom-page" class="fixed inset-0 z-50 hidden bg-slate-950/80 flex items-center justify-center p-3">
     <div class="bg-white text-slate-900 rounded-2xl shadow-2xl w-full max-w-lg max-h-[92vh] overflow-y-auto p-5 space-y-4">
       <div class="flex items-center justify-between">
@@ -1252,6 +1310,7 @@
       document.getElementById('hero-sto-name').textContent = st.name;
       document.querySelectorAll('.sto-name-span').forEach(el => el.textContent = st.name);
       document.title = st.name;
+      if (typeof applySiteBuilder === 'function' && !window._inApplySB) { window._inApplySB = true; try { applySiteBuilder(); } finally { window._inApplySB = false; } }
     }
 
     function switchRole(role) {
@@ -2636,13 +2695,14 @@
     function tagAllEditableElements() {
       let idx = 0;
       document.querySelectorAll('#view-client h1, #view-client h2, #view-client h3, #view-client p, #view-client span, #view-client button, #view-client a').forEach(el => {
-        if (el.closest('#live-editor-bar') || el.closest('#red-login-box') || el.closest('#floating-chat-wrap') || el.closest('#custom-nav-links')) return;
+        if (el.closest('#live-editor-bar') || el.closest('#red-login-box') || el.closest('#floating-chat-wrap') || el.closest('#custom-nav-links') || el.closest('.custom-blocks-slot')) return;
+        if (el.closest('[data-edit-key="heroTitle"]') && el !== el.closest('[data-edit-key="heroTitle"]')) return;
         if (el.dataset.editKey) return;
-        const hasBlockKids = el.querySelector('div, section, form, input, select, textarea, ul, ol, h1, h2, h3, p, button');
+        const hasBlockKids = el.querySelector('div, section, form, input, select, textarea, ul, ol, h1, h2, h3, p, button, svg, i');
         if (hasBlockKids) return;
         const txt = (el.textContent || '').trim();
         if (!txt || txt.length < 2) return;
-        if (el.children.length > 0 && !el.matches('h1,h2,h3,p,button,a')) return;
+        if (el.children.length > 0 && !el.matches('h1,h2,h3,p')) return;
         idx++;
         if (!el.dataset.editAuto) el.dataset.editAuto = 'auto_' + idx;
       });
@@ -2662,9 +2722,13 @@
 
       document.querySelectorAll('[data-edit-key], [data-edit-auto]').forEach(el => {
         const k = el.dataset.editKey || el.dataset.editAuto;
-        if (!k || sb.texts[k] === undefined) return;
-        if (document.activeElement === el) return;
-        if (el.children.length === 0) el.textContent = sb.texts[k];
+        if (!k) return;
+        if (document.activeElement === el || el.contains(document.activeElement)) return;
+        if (sb.htmlTexts && sb.htmlTexts[k] !== undefined) {
+          el.innerHTML = sb.htmlTexts[k];
+        } else if (sb.texts && sb.texts[k] !== undefined && el.children.length === 0) {
+          el.textContent = sb.texts[k];
+        }
       });
       const heroImg = document.getElementById('hero-bg-img');
       if (heroImg && sb.heroBg) heroImg.src = sb.heroBg;
@@ -2686,6 +2750,38 @@
       if (pills) {
         pills.innerHTML = `<span class="text-slate-400">Сторінки (${sb.pages.length}):</span>` + sb.pages.map(p =>
           `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-800 border border-white/15"><button type="button" data-open-cp="${p.id}" class="font-bold text-amber-300 hover:underline">${p.title}</button><button type="button" data-edit-cp="${p.id}" class="text-sky-300">✎</button><button type="button" data-del-cp="${p.id}" class="text-rose-400">✕</button></span>`
+        ).join('');
+      }
+      const blockStyles = {
+        amber: 'bg-slate-900/90 border-amber-500/35 text-white',
+        sky: 'bg-slate-900/90 border-sky-500/35 text-white',
+        emerald: 'bg-slate-900/90 border-emerald-500/35 text-white',
+        rose: 'bg-slate-900/90 border-rose-500/35 text-white',
+        slate: 'bg-slate-900/90 border-white/15 text-white'
+      };
+      const renderBlockHtml = b => {
+        const st = blockStyles[b.style] || blockStyles.amber;
+        const paras = (b.body || '').split(/\n+/).filter(Boolean).map(l => `<p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${l}</p>`).join('');
+        return `<div class="border rounded-2xl p-4 sm:p-5 space-y-2.5 shadow-lg ${st}">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-base sm:text-lg font-extrabold text-white">${b.title}</h3>
+            ${b.badge ? `<span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase">${b.badge}</span>` : ''}
+          </div>
+          ${b.image ? `<img src="${b.image}" alt="${b.title}" class="w-full max-h-60 object-cover rounded-xl border border-white/10" />` : ''}
+          <div class="space-y-1.5">${paras}</div>
+          ${b.btnText ? `<div class="pt-1"><button type="button" onclick="switchClientTab('${b.btnAction || 'book'}')" class="px-4 py-2 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-xs">${b.btnText}</button></div>` : ''}
+        </div>`;
+      };
+      document.querySelectorAll('.custom-blocks-slot').forEach(slot => {
+        const pg = slot.dataset.blockPage;
+        const list = (sb.blocks || []).filter(b => b.page === pg);
+        slot.innerHTML = list.map(renderBlockHtml).join('');
+        slot.classList.toggle('hidden', list.length === 0);
+      });
+      const bPills = document.getElementById('live-blocks-pills');
+      if (bPills) {
+        bPills.innerHTML = `<span class="text-slate-400">Блоки (${(sb.blocks || []).length}):</span>` + (sb.blocks || []).map(b =>
+          `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-slate-800 border border-indigo-400/30"><span class="font-bold text-indigo-300">${b.title}</span><button type="button" data-edit-cb="${b.id}" class="text-sky-300">✎</button><button type="button" data-del-cb="${b.id}" class="text-rose-400">✕</button></span>`
         ).join('');
       }
       if (clientTab === 'custom' && activeCustomPageId) renderCustomPage(activeCustomPageId);
@@ -2712,6 +2808,7 @@
         ${p.image ? `<img src="${p.image}" alt="${p.title}" class="w-full max-h-72 object-cover rounded-2xl border border-white/10" />` : ''}
         <div class="space-y-3">${paras}</div>
         ${p.btnText ? `<div class="pt-2"><button type="button" onclick="switchClientTab('${p.btnAction || 'book'}')" class="px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-extrabold text-sm">${p.btnText}</button></div>` : ''}
+        <div class="custom-blocks-slot space-y-3 pt-2" data-block-page="custom:${p.id}">${(sb.blocks || []).filter(b => b.page === 'custom:' + p.id).map(b => `<div class='bg-slate-950/70 border border-white/10 rounded-2xl p-4 space-y-2'><div class='flex items-center justify-between gap-2'><h4 class='font-extrabold text-white text-base'>${b.title}</h4>${b.badge ? `<span class='px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold'>${b.badge}</span>` : ''}</div>${b.image ? `<img src='${b.image}' class='w-full max-h-56 object-cover rounded-xl' />` : ''}<p class='text-xs text-slate-300 whitespace-pre-line'>${b.body || ''}</p></div>`).join('')}</div>
       `;
     }
     function setSiteEditMode(on) {
@@ -2835,13 +2932,23 @@
       saveState(); applySiteBuilder(); showToastMsg('Фон банера оновлено!');
     });
     document.getElementById('btn-live-new-page')?.addEventListener('click', () => openCustomPageModal(''));
-    document.getElementById('btn-live-save-all')?.addEventListener('click', async () => {
+    function captureAllEditableTexts() {
       const sb = ensureSiteBuilder();
       tagAllEditableElements();
       document.querySelectorAll('[data-edit-key], [data-edit-auto]').forEach(el => {
         const k = el.dataset.editKey || el.dataset.editAuto;
-        if (k && el.children.length === 0) sb.texts[k] = el.textContent.trim();
+        if (!k) return;
+        if (el.children.length === 0) {
+          sb.texts[k] = el.textContent.trim();
+          if (sb.htmlTexts) delete sb.htmlTexts[k];
+        } else {
+          sb.htmlTexts[k] = el.innerHTML;
+          if (sb.texts) delete sb.texts[k];
+        }
       });
+    }
+    document.getElementById('btn-live-save-all')?.addEventListener('click', async () => {
+      captureAllEditableTexts();
       const res = await saveState();
       applySiteBuilder();
       if (res && res.ok) showToastMsg('✅ Усі зміни збережено на сервері!');
