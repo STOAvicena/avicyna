@@ -594,6 +594,7 @@
         <button data-admintab="reviews" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="star" class="w-4 h-4"></i> Відгуки</button>
           <button data-admintab="staff" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="user-cog" class="w-4 h-4"></i> Персонал</button>
           <button data-admintab="reports" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="bar-chart-3" class="w-4 h-4"></i> Звіти / Зарплата</button>
+          <button data-admintab="rro" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="receipt" class="w-4 h-4"></i> РРО</button>
           <button data-admintab="contacts" class="admin-tab-btn shrink-0 px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5"><i data-lucide="map-pin" class="w-4 h-4"></i> Контакти</button>
         </div>
       </div>
@@ -615,6 +616,15 @@
 
       <!-- ADMIN TAB: INVOICES / CREATE PAYMENT RECEIPT -->
       <div id="admintab-invoices" class="hidden space-y-5 max-w-4xl">
+        
+        <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div class="text-sm font-extrabold text-slate-900">Режим прийому платежів</div>
+            <div id="inv-rro-mode-desc" class="text-xs text-slate-500">Зараз платежі приймаються без автоматичної фіскалізації</div>
+          </div>
+          <button id="btn-toggle-no-fisc" type="button" class="px-4 py-2.5 rounded-xl font-extrabold text-xs flex items-center gap-2 transition border shadow-xs"></button>
+        </div>
+
         <form id="form-inv-pay-settings" class="bg-white rounded-2xl border border-emerald-200 p-4 sm:p-5 shadow-xs space-y-3">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div>
@@ -772,6 +782,57 @@
           <div id="rep-kpi-row" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
         </div>
         <div id="rep-staff-list" class="space-y-3"></div>
+      </div>
+
+      
+      <div id="admintab-rro" class="hidden space-y-5 max-w-4xl">
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+            <div>
+              <h2 class="text-base sm:text-lg font-extrabold text-slate-900">ПРРО LiqPay (ПриватБанк)</h2>
+              <p class="text-xs text-slate-500">Автоматична фіскалізація онлайн-оплат у ДПС через кабінет LiqPay</p>
+            </div>
+            <span id="rro-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-slate-100 text-slate-600">Вимкнено</span>
+          </div>
+          <form id="form-rro-settings" class="space-y-3 text-sm">
+            <label class="flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 cursor-pointer">
+              <input id="rro-enabled" type="checkbox" class="w-4 h-4 accent-emerald-600" />
+              <span class="text-xs sm:text-sm font-bold text-emerald-950">Увімкнути автоматичну фіскалізацію чеків через LiqPay ПРРО</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3 rounded-xl bg-sky-50 border border-sky-200 cursor-pointer">
+              <input id="rro-hold-mode" type="checkbox" class="w-4 h-4 accent-sky-600" />
+              <span class="text-xs sm:text-sm font-bold text-sky-950">Режим заморозки (Hold): не фіскалізувати одразу при оплаті, а пробивати чек кнопкою «Фіскалізувати» в адмінці</span>
+            </label>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="text-xs font-bold text-slate-600">LiqPay Public Key</label><input id="rro-liqpay-pub" type="text" placeholder="i00000000000" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono" /></div>
+              <div><label class="text-xs font-bold text-slate-600">LiqPay Private Key</label><input id="rro-liqpay-priv" type="password" placeholder="••••••••" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono" /></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div><label class="text-xs font-bold text-slate-600">ID товару за замовчуванням (з довідника LiqPay) *</label><input id="rro-default-item-id" type="number" placeholder="Наприклад: 123456" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs font-mono" /></div>
+              <div><label class="text-xs font-bold text-slate-600">Email для копії фіскального чека</label><input id="rro-default-email" type="email" placeholder="oe.35.oe@gmail.com" class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs" /></div>
+            </div>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-xs">Зберегти налаштування РРО</button>
+          </form>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Довідник товарів / послуг РРО</h3>
+            <p class="text-xs text-slate-500">Додайте позиції з вашого кабінету LiqPay (РРО → Товари), щоб кожна послуга прив'язувалась до свого ID</p>
+          </div>
+          <form id="form-rro-item" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 text-sm">
+            <input type="hidden" id="rro-item-edit-id" />
+            <input id="rro-item-name" type="text" required placeholder="Назва послуги (напр. Шиномонтаж)" class="sm:col-span-4 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            <input id="rro-item-liqpay-id" type="number" required placeholder="ID у LiqPay *" class="sm:col-span-3 px-3 py-2 text-xs font-mono border border-slate-200 rounded-xl" />
+            <input id="rro-item-price" type="number" min="0" placeholder="Ціна (грн)" class="sm:col-span-2 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            <input id="rro-item-tax" type="text" placeholder="Без ПДВ" value="Без ПДВ" class="sm:col-span-3 px-3 py-2 text-xs border border-slate-200 rounded-xl" />
+            <div class="sm:col-span-12 flex flex-wrap gap-2">
+              <button id="btn-rro-item-submit" type="submit" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs">+ Додати позицію РРО</button>
+              <button id="btn-rro-item-cancel" type="button" class="hidden px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs">Скасувати</button>
+            </div>
+          </form>
+          <div id="admin-rro-items-list" class="space-y-2"></div>
+        </div>
       </div>
 
       <div id="admintab-contacts" class="hidden space-y-5 max-w-3xl">
@@ -1826,12 +1887,142 @@
     });
     document.getElementById('rep-ref-date')?.addEventListener('change', renderAdminReports);
 
+    
+    function renderAdminRroTab() {
+      const s = state.settings || {};
+      const en = document.getElementById('rro-enabled');
+      if (en) en.checked = !!s.rroEnabled;
+      const hm = document.getElementById('rro-hold-mode'); if (hm) hm.checked = !!s.rroHoldMode;
+      const pub = document.getElementById('rro-liqpay-pub'); if (pub) pub.value = s.liqpayPub || '';
+      const priv = document.getElementById('rro-liqpay-priv'); if (priv) priv.value = s.liqpayPriv || '';
+      const defId = document.getElementById('rro-default-item-id'); if (defId) defId.value = s.rroDefaultItemId || '';
+      const defEm = document.getElementById('rro-default-email'); if (defEm) defEm.value = s.rroDefaultEmail || '';
+      const badge = document.getElementById('rro-status-badge');
+      if (badge) {
+        const ready = !!s.rroEnabled && !!s.liqpayPub && !!s.liqpayPriv && (!!s.rroDefaultItemId || (s.rroItems && s.rroItems.length > 0));
+        badge.textContent = ready ? 'Активний (ПРРО LiqPay)' : (s.rroEnabled ? 'Потрібні ключі / ID' : 'Вимкнено');
+        badge.className = `px-3 py-1 rounded-full text-xs font-bold ${ready ? 'bg-emerald-100 text-emerald-800' : (s.rroEnabled ? 'bg-amber-100 text-amber-800' : 'bg-slate-100 text-slate-600')}`;
+      }
+      const listEl = document.getElementById('admin-rro-items-list');
+      if (listEl) {
+        const items = s.rroItems || [];
+        listEl.innerHTML = items.length ? items.map(it => `
+          <div class="flex flex-wrap items-center justify-between gap-2 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs">
+            <div>
+              <strong class="text-slate-900">${it.name}</strong>
+              <span class="ml-2 px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-mono font-bold">ID: ${it.liqpayItemId}</span>
+              ${it.price ? `<span class="ml-2 text-slate-600">${it.price} грн</span>` : ''}
+              ${it.tax ? `<span class="ml-2 text-slate-500">(${it.tax})</span>` : ''}
+            </div>
+            <div class="flex gap-1.5">
+              <button type="button" data-edit-rro="${it.id}" class="px-2.5 py-1 rounded-lg bg-sky-100 text-sky-800 font-bold">✎ Редагувати</button>
+              <button type="button" data-del-rro="${it.id}" class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold">✕ Видалити</button>
+            </div>
+          </div>
+        `).join('') : '<div class="text-xs text-slate-400 py-2">Довідник РРО порожній — додайте першу послугу вище або вкажіть ID за замовчуванням.</div>';
+      }
+    }
+    document.getElementById('form-rro-settings')?.addEventListener('submit', e => {
+      e.preventDefault();
+      state.settings = state.settings || {};
+      state.settings.rroEnabled = !!document.getElementById('rro-enabled')?.checked;
+      state.settings.rroHoldMode = !!document.getElementById('rro-hold-mode')?.checked;
+      state.settings.liqpayPub = (document.getElementById('rro-liqpay-pub')?.value || '').trim();
+      state.settings.liqpayPriv = (document.getElementById('rro-liqpay-priv')?.value || '').trim();
+      state.settings.rroDefaultItemId = (document.getElementById('rro-default-item-id')?.value || '').trim();
+      state.settings.rroDefaultEmail = (document.getElementById('rro-default-email')?.value || '').trim();
+      saveState();
+      renderAdminRroTab();
+      showToastMsg('✅ Налаштування ПРРО LiqPay збережено!');
+    });
+    document.getElementById('form-rro-item')?.addEventListener('submit', e => {
+      e.preventDefault();
+      state.settings = state.settings || {};
+      state.settings.rroItems = state.settings.rroItems || [];
+      const editId = document.getElementById('rro-item-edit-id').value;
+      const obj = {
+        id: editId || ('rro_' + Date.now()),
+        name: document.getElementById('rro-item-name').value.trim(),
+        liqpayItemId: document.getElementById('rro-item-liqpay-id').value.trim(),
+        price: Number(document.getElementById('rro-item-price').value) || 0,
+        tax: document.getElementById('rro-item-tax').value.trim() || 'Без ПДВ'
+      };
+      const idx = state.settings.rroItems.findIndex(x => x.id === editId);
+      if (idx >= 0) state.settings.rroItems[idx] = obj;
+      else state.settings.rroItems.push(obj);
+      document.getElementById('form-rro-item').reset();
+      document.getElementById('rro-item-edit-id').value = '';
+      document.getElementById('rro-item-tax').value = 'Без ПДВ';
+      document.getElementById('btn-rro-item-submit').textContent = '+ Додати позицію РРО';
+      document.getElementById('btn-rro-item-cancel').classList.add('hidden');
+      saveState();
+      renderAdminRroTab();
+      showToastMsg('✅ Позицію РРО збережено!');
+    });
+    document.getElementById('btn-rro-item-cancel')?.addEventListener('click', () => {
+      document.getElementById('form-rro-item').reset();
+      document.getElementById('rro-item-edit-id').value = '';
+      document.getElementById('rro-item-tax').value = 'Без ПДВ';
+      document.getElementById('btn-rro-item-submit').textContent = '+ Додати позицію РРО';
+      document.getElementById('btn-rro-item-cancel').classList.add('hidden');
+    });
+    document.addEventListener('click', e => {
+      
+      const fBtn = e.target.closest('[data-fiscalize-inv]');
+      if (fBtn) {
+        const invId = fBtn.dataset.fiscalizeInv;
+        fBtn.disabled = true;
+        const origTxt = fBtn.textContent;
+        fBtn.textContent = '⏳ Фіскалізація...';
+        fetch('/api/pay/fiscalize', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ invoiceId: invId })
+        }).then(r => r.json()).then(d => {
+          if (d && d.ok && d.invoice) {
+            const idx = (state.invoices || []).findIndex(x => x.id === invId);
+            if (idx >= 0) state.invoices[idx] = d.invoice;
+            renderAdminInvoicesTab();
+            showToastMsg('✅ Чек успішно фіскалізовано в LiqPay ПРРО!');
+          } else {
+            fBtn.disabled = false;
+            fBtn.textContent = origTxt;
+            showToastMsg('⚠️ ' + ((d && d.error) || 'Не вдалося фіскалізувати'));
+          }
+        }).catch(() => {
+          fBtn.disabled = false;
+          fBtn.textContent = origTxt;
+          showToastMsg('⚠️ Помилка з\'єднання з сервером');
+        });
+        return;
+      }
+      const ed = e.target.closest('[data-edit-rro]');
+      if (ed) {
+        const it = (state.settings?.rroItems || []).find(x => x.id === ed.dataset.editRro);
+        if (!it) return;
+        document.getElementById('rro-item-edit-id').value = it.id;
+        document.getElementById('rro-item-name').value = it.name;
+        document.getElementById('rro-item-liqpay-id').value = it.liqpayItemId;
+        document.getElementById('rro-item-price').value = it.price || '';
+        document.getElementById('rro-item-tax').value = it.tax || 'Без ПДВ';
+        document.getElementById('btn-rro-item-submit').textContent = 'Зберегти зміни';
+        document.getElementById('btn-rro-item-cancel').classList.remove('hidden');
+      }
+      const dl = e.target.closest('[data-del-rro]');
+      if (dl) {
+        state.settings.rroItems = (state.settings?.rroItems || []).filter(x => x.id !== dl.dataset.delRro);
+        saveState();
+        renderAdminRroTab();
+        showToastMsg('Позицію РРО видалено');
+      }
+    });
+
     function renderAdmin() {
       document.querySelectorAll('.admin-tab-btn').forEach(b => {
         const act = b.dataset.admintab === adminTab;
         b.className = `admin-tab-btn px-3.5 py-2 rounded-xl text-xs font-bold inline-flex items-center gap-1.5 border transition ${act ? 'bg-slate-900 text-white border-slate-900 shadow-sm' : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-200'}`;
       });
-      ['bookings','invoices','chat','slots','clients','prices','news','reviews','staff','reports','contacts'].forEach(t => { const el = document.getElementById('admintab-' + t); if (el) el.classList.toggle('hidden', adminTab !== t); });
+      ['bookings','invoices','chat','slots','clients','prices','news','reviews','staff','reports','rro','contacts'].forEach(t => { const el = document.getElementById('admintab-' + t); if (el) el.classList.toggle('hidden', adminTab !== t); });
       document.getElementById('sound-label').textContent = state.soundEnabled ? 'Звук: Увімк.' : 'Звук: Вимк.';
 
       if (adminTab === 'bookings') renderAdminBookingsTab();
@@ -1971,7 +2162,32 @@
       ).join('');
     }
 
+    
+    function updateNoFiscToggleUI() {
+      const btn = document.getElementById('btn-toggle-no-fisc');
+      const desc = document.getElementById('inv-rro-mode-desc');
+      const on = !!(state.settings && state.settings.rroEnabled);
+      if (btn) {
+        btn.textContent = on ? '🧾 ПРРО увімкнено (з фіскалізацією) — Вимкнути' : '💳 Оплата БЕЗ фіскалізації (ПРРО вимкнено) — Увімкнути';
+        btn.className = `px-4 py-2.5 rounded-xl font-extrabold text-xs flex items-center gap-2 transition border shadow-xs ${on ? 'bg-emerald-600 hover:bg-emerald-700 text-white border-emerald-700' : 'bg-amber-500 hover:bg-amber-400 text-slate-950 border-amber-500'}`;
+      }
+      if (desc) {
+        desc.textContent = on
+          ? 'Увімкнено ПРРО LiqPay — онлайн-платежі передаються в податкову (натисніть кнопку, щоб приймати без фіскалізації).'
+          : 'Платежі приймаються БЕЗ фіскалізації в ДПС (натисніть кнопку, щоб увімкнути ПРРО).';
+      }
+    }
+    document.getElementById('btn-toggle-no-fisc')?.addEventListener('click', () => {
+      state.settings = state.settings || {};
+      state.settings.rroEnabled = !state.settings.rroEnabled;
+      saveState();
+      updateNoFiscToggleUI();
+      if (typeof renderAdminRroTab === 'function') renderAdminRroTab();
+      showToastMsg(state.settings.rroEnabled ? '🧾 ПРРО увімкнено (з фіскалізацією)' : '💳 Увімкнено прийом платежів БЕЗ фіскалізації');
+    });
+
     function renderAdminInvoicesTab() {
+      updateNoFiscToggleUI();
       const s = state.settings || {};
       if (document.getElementById('inv-set-pay-url')) {
         document.getElementById('inv-set-pay-url').value = s.payUrl || '';
@@ -1999,6 +2215,7 @@
           ${inv.paidMethod ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-bold text-[11px]">💳 Спосіб оплати: ${inv.paidMethod}${inv.clientPaidAt ? ' · ' + inv.clientPaidAt : ''}</div>` : ''}
           <div class="flex flex-wrap gap-1.5 pt-1">
             ${inv.status !== 'paid' ? `<button data-mark-inv-paid="${inv.id}" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">Підтвердити оплату</button>` : ''}
+            ${!inv.fiscalized ? `<button data-fiscalize-inv="${inv.id}" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold">🧾 Фіскалізувати</button>` : `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">✅ Фіскалізовано${inv.fiscalizedAt ? ' (' + inv.fiscalizedAt + ')' : ''}</span>`}
             <button data-copy-inv-link="${inv.ticket}" class="px-3 py-1 rounded-lg bg-slate-900 text-white font-bold">Копіювати посилання</button>
             <button data-viber-inv="${inv.id}" class="px-3 py-1 rounded-lg bg-[#7360f2] text-white font-bold">💬 У Viber (за номером)</button>
             <button data-sms-inv="${inv.id}" class="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold">📩 SMS</button>

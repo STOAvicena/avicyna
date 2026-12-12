@@ -275,22 +275,160 @@ const server = http.createServer((req, res) => {
           mReq.write(payload); mReq.end();
           return;
         }
+        const buildRroInfo = (stObj, invObj, amt) => {
+          const rawItems = (invObj.items && invObj.items.length) ? invObj.items : [{ name: `Оплата чеку ${invObj.ticket}`, price: amt }];
+          const rawSum = rawItems.reduce((sum, x) => sum + (Number(x.price) || 0), 0) || amt;
+          const rroItems = [];
+          let accCost = 0;
+          rawItems.forEach((it, idx) => {
+            const mapped = (stObj.rroItems || []).find(r => r.name && it.name && it.name.toLowerCase().includes(r.name.toLowerCase()));
+            const itemId = Number((mapped && mapped.liqpayItemId) || stObj.rroDefaultItemId || 0);
+            if (!itemId) return;
+            const origP = Number(it.price) || amt;
+            let cost = idx === rawItems.length - 1 ? Math.max(1, amt - accCost) : Math.max(1, Math.round(amt * (origP / rawSum)));
+            accCost += cost;
+            rroItems.push({ amount: 1, price: cost, cost, id: itemId });
+          });
+          if (!rroItems.length) return null;
+          const info = { items: rroItems };
+          if (stObj.rroDefaultEmail) info.delivery_emails = [stObj.rroDefaultEmail];
+          return info;
+        };
+
         if (s.liqpayPub && s.liqpayPriv) {
-          const lpData = Buffer.from(JSON.stringify({
-            public_key: s.liqpayPub, version: '3', action: 'pay', paytypes: 'gpay,apay,card,privat24',
+          const useHold = !!s.rroEnabled && !!s.rroHoldMode;
+          const lpPayload = {
+            public_key: s.liqpayPub, version: '3', action: useHold ? 'hold' : 'pay', paytypes: 'gpay,apay,card,privat24',
             amount: onlineAmount, currency: 'UAH',
             description: purpose,
             order_id: inv.id,
-            result_url: `https://${req.headers.host}/?pay=${encodeURIComponent(inv.ticket)}`
-          })).toString('base64');
+            result_url: `https://${req.headers.host}/?pay=${encodeURIComponent(inv.ticket)}`,
+            server_url: `https://${req.headers.host}/api/pay/liqpay-callback`
+          };
+          if (s.rroEnabled && !useHold) {
+            const rroInfo = buildRroInfo(s, inv, onlineAmount);
+            if (rroInfo) lpPayload.rro_info = rroInfo;
+          }
+          const lpData = Buffer.from(JSON.stringify(lpPayload)).toString('base64');
           const sig = crypto.createHash('sha1').update(s.liqpayPriv + lpData + s.liqpayPriv).digest('base64');
           const lpUrl = `https://www.liqpay.ua/api/3/checkout?data=${encodeURIComponent(lpData)}&signature=${encodeURIComponent(sig)}`;
           res.writeHead(200, { 'Content-Type': 'application/json' });
-          return res.end(JSON.stringify({ url: lpUrl, onlineAmount, purpose }));
+          return res.end(JSON.stringify({ url: lpUrl, onlineAmount, purpose, holdMode: useHold }));
         }
         res.writeHead(200, { 'Content-Type': 'application/json' });
         return res.end(JSON.stringify({ url: s.payUrl || '', onlineAmount, purpose }));
       }
+      
+      if (req.method === 'POST' && url === '/api/pay/fiscalize') {
+        const { invoiceId } = JSON.parse(body || '{}');
+        const db = readDB();
+        const s = db.settings || {};
+        const inv = (db.invoices || []).find(x => x.id === invoiceId);
+        if (!inv) { res.writeHead(404, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: false, error: 'Чек не знайдено' })); }
+        if (!s.liqpayPub || !s.liqpayPriv) { res.writeHead(400, { 'Content-Type': 'application/json' }); return res.end(JSON.stringify({ ok: false, error: 'Заповніть LiqPay Public і Private Key у розділі РРО' })); }
+
+        const baseTotal = Number(inv.total || 0);
+        const rawPct = s.onlineDiscountPct !== undefined ? Number(s.onlineDiscountPct) : 10;
+        const discPct = Number.isFinite(rawPct) ? Math.min(90, Math.max(0, rawPct)) : 10;
+        const onlineAmount = Number(inv.onlinePaidAmount) || (baseTotal > 0 ? (discPct > 0 ? Math.max(1, Math.round(baseTotal * (100 - discPct) / 100)) : baseTotal) : 0);
+
+        const rawItems = (inv.items && inv.items.length) ? inv.items : [{ name: `Оплата чеку ${inv.ticket}`, price: onlineAmount }];
+        const rawSum = rawItems.reduce((sum, x) => sum + (Number(x.price) || 0), 0) || onlineAmount;
+        const rroItems = [];
+        let accCost = 0;
+        rawItems.forEach((it, idx) => {
+          const mapped = (s.rroItems || []).find(r => r.name && it.name && it.name.toLowerCase().includes(r.name.toLowerCase()));
+          const itemId = Number((mapped && mapped.liqpayItemId) || s.rroDefaultItemId || 0);
+          if (!itemId) return;
+          const origP = Number(it.price) || onlineAmount;
+          let cost = idx === rawItems.length - 1 ? Math.max(1, onlineAmount - accCost) : Math.max(1, Math.round(onlineAmount * (origP / rawSum)));
+          accCost += cost;
+          rroItems.push({ amount: 1, price: cost, cost, id: itemId });
+        });
+        if (!rroItems.length) {
+          res.writeHead(400, { 'Content-Type': 'application/json' });
+          return res.end(JSON.stringify({ ok: false, error: 'Вкажіть ID товару у розділі РРО' }));
+        }
+        const lpPayload = {
+          public_key: s.liqpayPub,
+          version: '3',
+          action: 'hold_completion',
+          order_id: inv.id,
+          amount: onlineAmount,
+          rro_info: { items: rroItems, ...(s.rroDefaultEmail ? { delivery_emails: [s.rroDefaultEmail] } : {}) }
+        };
+        const lpData = Buffer.from(JSON.stringify(lpPayload)).toString('base64');
+        const sig = crypto.createHash('sha1').update(s.liqpayPriv + lpData + s.liqpayPriv).digest('base64');
+        const postBody = `data=${encodeURIComponent(lpData)}&signature=${encodeURIComponent(sig)}`;
+
+        const lpReq = https.request({
+          hostname: 'www.liqpay.ua',
+          path: '/api/request',
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded', 'Content-Length': Buffer.byteLength(postBody) }
+        }, lpRes => {
+          let raw = ''; lpRes.on('data', c => raw += c);
+          lpRes.on('end', async () => {
+            try {
+              const j = JSON.parse(raw);
+              if (j.result === 'ok' || j.status === 'success') {
+                inv.status = 'paid';
+                inv.fiscalized = true;
+                inv.fiscalId = j.payment_id || j.liqpay_order_id || inv.ticket;
+                inv.fiscalizedAt = new Date().toLocaleString('uk-UA');
+                inv.paidMethod = inv.paidMethod || 'Картка онлайн (LiqPay ПРРО)';
+                await writeDB(db);
+                broadcast('sync', db);
+                res.writeHead(200, { 'Content-Type': 'application/json' });
+                return res.end(JSON.stringify({ ok: true, invoice: inv, liqpay: j }));
+              }
+              res.writeHead(400, { 'Content-Type': 'application/json' });
+              return res.end(JSON.stringify({ ok: false, error: j.err_description || j.err_code || j.status || 'LiqPay не підтвердив фіскалізацію', liqpay: j }));
+            } catch {
+              res.writeHead(500, { 'Content-Type': 'application/json' });
+              return res.end(JSON.stringify({ ok: false, error: 'Некоректна відповідь LiqPay' }));
+            }
+          });
+        });
+        lpReq.on('error', err => {
+          res.writeHead(502, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ ok: false, error: err.message }));
+        });
+        lpReq.write(postBody); lpReq.end();
+        return;
+      }
+
+      if (req.method === 'POST' && url === '/api/pay/liqpay-callback') {
+        const params = new URLSearchParams(body);
+        const lpData = params.get('data') || '';
+        const lpSig = params.get('signature') || '';
+        const db = readDB();
+        const s = db.settings || {};
+        if (s.liqpayPriv && lpData && lpSig) {
+          const expected = crypto.createHash('sha1').update(s.liqpayPriv + lpData + s.liqpayPriv).digest('base64');
+          if (expected === lpSig) {
+            const parsed = JSON.parse(Buffer.from(lpData, 'base64').toString('utf8'));
+            const inv = (db.invoices || []).find(x => x.id === parsed.order_id);
+            if (inv) {
+              if (parsed.status === 'hold_wait') {
+                inv.status = 'hold';
+                inv.onlinePaidAmount = Number(parsed.amount) || inv.total;
+                inv.paidMethod = 'Заморожено (LiqPay Hold)';
+              } else if (parsed.status === 'success') {
+                inv.status = 'paid';
+                if (s.rroEnabled && !s.rroHoldMode) {
+                  inv.fiscalized = true;
+                  inv.fiscalizedAt = new Date().toLocaleString('uk-UA');
+                }
+              }
+              await writeDB(db);
+              broadcast('sync', db);
+            }
+          }
+        }
+        res.writeHead(200); return res.end('ok');
+      }
+
       if (req.method === 'POST' && url === '/api/broadcast-tg') {
         const { chatIds, text } = JSON.parse(body);
         const db = readDB();
