@@ -2598,14 +2598,22 @@
       if (navigator.clipboard) navigator.clipboard.writeText(txt).catch(()=>{});
       showToastMsg('Реквізити скопійовано!');
     });
-    document.getElementById('btn-confirm-client-paid').addEventListener('click', () => {
-      const inv = (state.invoices || []).find(x => x.id === activePayInvoiceId); if (!inv) return;
-      inv.status = 'checking';
-      state.notifications.unshift({ id: 'npay_' + Date.now(), text: `💳 Клієнт підтвердив переказ за чеком ${inv.ticket} (${inv.total} грн)`, read: false });
-      saveState(); updateUnreadBadge(); playLoudAlert();
-      document.getElementById('modal-online-pay').classList.add('hidden');
-      renderClientInvoices();
-      showToastMsg('Оплату переказом надіслано на перевірку адміністратору!');
+    document.getElementById('btn-confirm-client-paid')?.addEventListener('click', () => {
+      const tkt = (document.getElementById('op-ticket')?.textContent || '').trim();
+      const inv = (state.invoices || []).find(x => x.id === activePayInvoiceId) || (state.invoices || []).find(x => x.ticket === tkt);
+      if (inv) {
+        inv.status = 'checking';
+        state.notifications = state.notifications || [];
+        state.notifications.unshift({ id: 'npay_' + Date.now(), text: `💳 Клієнт підтвердив переказ за чеком ${inv.ticket} (${inv.total} грн)`, read: false });
+        try { saveState(); } catch(ex){}
+        try { updateUnreadBadge(); } catch(ex){}
+        try { playLoudAlert(); } catch(ex){}
+      }
+      document.getElementById('modal-online-pay')?.classList.add('hidden');
+      const payBtn = document.getElementById('btn-succ-pay-now');
+      if (payBtn && inv) { payBtn.textContent = '⏳ На перевірці адміна'; payBtn.disabled = true; payBtn.classList.add('opacity-70'); }
+      try { renderClientInvoices(); } catch(ex){}
+      showToastMsg('✅ Оплату переказом надіслано на перевірку адміністратору!');
     });
 
     document.getElementById('btn-inv-add-item').addEventListener('click', () => {
