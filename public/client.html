@@ -292,7 +292,7 @@
           </div>
 
           <div class="bg-slate-900/85 border border-white/10 rounded-2xl p-4 sm:p-5 space-y-3">
-            <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs flex items-center justify-center">3</span><h2 class="text-base font-bold text-white">Ваші дані та авто</h2></div>
+            <div class="flex flex-wrap items-center justify-between gap-2"><div class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs flex items-center justify-center">3</span><h2 class="text-base font-bold text-white">Ваші дані та авто</h2></div><span id="bk-autofill-badge" class="hidden text-[11px] font-bold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2.5 py-0.5 rounded-full">✓ Підтягнуто з кабінету</span></div>
             <form id="booking-form" class="space-y-3">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <input id="bk-name" type="text" required placeholder="Ваше ім'я *" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-white/10 text-sm text-white" />
@@ -1438,6 +1438,28 @@
       const titleEl = document.getElementById('wizard-dir-title');
       if (titleEl) titleEl.textContent = activeBookingDirLabel;
     }
+    function prefillBookingFromCabinet(force) {
+      const badge = document.getElementById('bk-autofill-badge');
+      const key = normPhone(loggedClientPhone);
+      if (!key || !loggedClientPhone) {
+        if (badge) badge.classList.add('hidden');
+        return;
+      }
+      const book = (state.clientBooks && state.clientBooks[key]) || {};
+      const lastB = (state.bookings || []).find(b => normPhone(b.clientPhone) === key);
+      const nameVal = book.name || (lastB && lastB.clientName) || '';
+      const phoneVal = book.phone || loggedClientPhone || '';
+      const carVal = book.car || (lastB && lastB.carModel) || '';
+      const elN = document.getElementById('bk-name');
+      const elP = document.getElementById('bk-phone');
+      const elC = document.getElementById('bk-car');
+      if (elN && nameVal && (force || !elN.value.trim())) elN.value = nameVal;
+      if (elP && phoneVal && (force || !elP.value.trim())) elP.value = phoneVal;
+      if (elC && carVal && (force || !elC.value.trim())) elC.value = carVal;
+      if (badge) badge.classList.toggle('hidden', !(nameVal || phoneVal || carVal));
+      if (typeof updateClientSummary === 'function') updateClientSummary();
+    }
+
     function openBookingDirection(dir) {
       const labels = { tire: 'Запис: Шиномонтаж', alignment: 'Запис: Розвал-сходження', wash: 'Запис: Мийка', sto: 'Запис: СТО' };
       activeBookingDirLabel = labels[dir] || 'Запис на сервіс';
@@ -1452,6 +1474,7 @@
       }
       selectedTime = '';
       setBookingWizardOpen(true);
+      prefillBookingFromCabinet(true);
       renderClientAll();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1464,7 +1487,7 @@
     });
 
     function renderClientAll() {
-      applyBranding(); switchClientTab(clientTab); renderClientNews(); renderClientChat();
+      applyBranding(); switchClientTab(clientTab); renderClientNews(); renderClientChat(); prefillBookingFromCabinet(false);
       document.getElementById('category-cards').innerHTML = Object.values(state.categories).map(cat => {
         const act = selectedCategory === cat.id;
         return `<button type="button" data-cat="${cat.id}" class="cat-card p-3 rounded-xl border text-center sm:text-left ${act ? 'bg-amber-500/15 border-amber-500' : 'bg-slate-950/60 border-white/10'}">

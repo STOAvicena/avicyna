@@ -1315,7 +1315,7 @@
     function getClientDiscountByPhone(phone) { const k = normPhone(phone); return (k && state.clientBooks[k] && Number(state.clientBooks[k].discount)) || 0; }
 
     function renderClientAll() {
-      applyBranding(); switchClientTab(clientTab); renderClientNews(); renderClientChat();
+      applyBranding(); switchClientTab(clientTab); renderClientNews(); renderClientChat(); prefillBookingFromCabinet(false);
       document.getElementById('category-cards').innerHTML = Object.values(state.categories).map(cat => {
         const act = selectedCategory === cat.id;
         return `<button type="button" data-cat="${cat.id}" class="cat-card p-3 rounded-xl border text-center sm:text-left ${act ? 'bg-amber-500/15 border-amber-500' : 'bg-slate-950/60 border-white/10'}">
