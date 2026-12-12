@@ -1824,6 +1824,7 @@
             </div>
           </div>
           <div class="text-slate-600">${(inv.items||[]).map(it=>`${it.name} (${it.price} грн)`).join(', ')}</div>
+          ${inv.paidMethod ? `<div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-200 text-amber-900 font-bold text-[11px]">💳 Спосіб оплати: ${inv.paidMethod}${inv.clientPaidAt ? ' · ' + inv.clientPaidAt : ''}</div>` : ''}
           <div class="flex flex-wrap gap-1.5 pt-1">
             ${inv.status !== 'paid' ? `<button data-mark-inv-paid="${inv.id}" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">Підтвердити оплату</button>` : ''}
             <button data-copy-inv-link="${inv.ticket}" class="px-3 py-1 rounded-lg bg-slate-900 text-white font-bold">Копіювати посилання</button>
@@ -2436,7 +2437,7 @@
       const targetUrl = (ext && !ext.classList.contains('hidden') && ext.href && ext.href !== '#') ? ext.href : (s.payUrl || '');
       if (targetUrl && targetUrl.startsWith('http')) {
         const inv = (state.invoices || []).find(x => x.id === activePayInvoiceId);
-        if (inv && inv.status === 'pending') { inv.status = 'checking'; saveState(); }
+        if (inv) { inv.paidMethod = 'Картка онлайн / G Pay'; inv.clientPaidAt = new Date().toLocaleString('uk-UA'); if (inv.status === 'pending') inv.status = 'checking'; state.notifications = state.notifications || []; state.notifications.unshift({ id: 'npay_' + Date.now(), text: `💳 Клієнт оплачує (${inv.paidMethod}) чек ${inv.ticket}`, read: false }); saveState(); }
         window.open(targetUrl, '_blank', 'noopener');
         showToastMsg('Перехід на сторінку оплати банку (G Pay / Картка)...');
       } else {
@@ -2454,8 +2455,10 @@
       const inv = (state.invoices || []).find(x => x.id === activePayInvoiceId) || (state.invoices || []).find(x => x.ticket === tkt);
       if (inv) {
         inv.status = 'checking';
+        inv.paidMethod = 'Переказ на картку / IBAN';
+        inv.clientPaidAt = new Date().toLocaleString('uk-UA');
         state.notifications = state.notifications || [];
-        state.notifications.unshift({ id: 'npay_' + Date.now(), text: `💳 Клієнт підтвердив переказ за чеком ${inv.ticket} (${inv.total} грн)`, read: false });
+        state.notifications.unshift({ id: 'npay_' + Date.now(), text: `💳 Клієнт оплатив (${inv.paidMethod}) за чеком ${inv.ticket} (${inv.total} грн)`, read: false });
         try { saveState(); } catch(ex){}
         try { updateUnreadBadge(); } catch(ex){}
         try { playLoudAlert(); } catch(ex){}
