@@ -275,14 +275,26 @@ const server = http.createServer((req, res) => {
           mReq.write(payload); mReq.end();
           return;
         }
+        function resolveRroItemId(dbObj, stObj, it) {
+  if (it && Number(it.rroItemId)) return Number(it.rroItemId);
+  const nameLow = String((it && it.name) || '').trim().toLowerCase();
+  for (const cat of Object.values((dbObj && dbObj.categories) || {})) {
+    const srv = (cat.services || []).find(x => (it && it.id && x.id === it.id) || (nameLow && x.name && x.name.trim().toLowerCase() === nameLow));
+    if (srv) {
+      const id = Number(srv.rroItemId || cat.rroItemId || 0);
+      if (id) return id;
+    }
+  }
+  const mapped = (stObj.rroItems || []).find(r => r.name && nameLow && nameLow.includes(r.name.toLowerCase()));
+  return Number((mapped && mapped.liqpayItemId) || stObj.rroDefaultItemId || 0);
+}
         const buildRroInfo = (stObj, invObj, amt) => {
           const rawItems = (invObj.items && invObj.items.length) ? invObj.items : [{ name: `Оплата чеку ${invObj.ticket}`, price: amt }];
           const rawSum = rawItems.reduce((sum, x) => sum + (Number(x.price) || 0), 0) || amt;
           const rroItems = [];
           let accCost = 0;
           rawItems.forEach((it, idx) => {
-            const mapped = (stObj.rroItems || []).find(r => r.name && it.name && it.name.toLowerCase().includes(r.name.toLowerCase()));
-            const itemId = Number((mapped && mapped.liqpayItemId) || stObj.rroDefaultItemId || 0);
+            const itemId = resolveRroItemId(db, stObj, it);
             if (!itemId) return;
             const origP = Number(it.price) || amt;
             let cost = idx === rawItems.length - 1 ? Math.max(1, amt - accCost) : Math.max(1, Math.round(amt * (origP / rawSum)));
@@ -337,8 +349,7 @@ const server = http.createServer((req, res) => {
         const rroItems = [];
         let accCost = 0;
         rawItems.forEach((it, idx) => {
-          const mapped = (s.rroItems || []).find(r => r.name && it.name && it.name.toLowerCase().includes(r.name.toLowerCase()));
-          const itemId = Number((mapped && mapped.liqpayItemId) || s.rroDefaultItemId || 0);
+          const itemId = resolveRroItemId(db, s, it);
           if (!itemId) return;
           const origP = Number(it.price) || onlineAmount;
           let cost = idx === rawItems.length - 1 ? Math.max(1, onlineAmount - accCost) : Math.max(1, Math.round(onlineAmount * (origP / rawSum)));
