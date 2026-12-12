@@ -273,7 +273,7 @@
                 <div class="text-[11px] text-slate-400 truncate" id="summary-meta">Оберіть час · 0 послуг</div>
                 <div class="text-lg sm:text-xl font-extrabold text-amber-400" id="summary-total">0 грн</div>
               </div>
-              <button type="submit" form="booking-form" class="px-5 sm:px-7 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-sm shrink-0">Записатися</button>
+              <button id="btn-submit-booking" type="button" class="px-5 sm:px-7 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-sm shrink-0 cursor-pointer">Записатися</button>
             </div>
           </div>
         </div>
@@ -1029,7 +1029,7 @@
     </div>
   </div>
 
-  <div id="live-push-toast" class="fixed top-16 right-3 left-3 sm:left-auto sm:w-96 z-50 hidden bg-slate-900 text-white border-2 border-amber-400 rounded-2xl p-4 shadow-2xl flex items-start gap-3 no-print">
+  <div id="live-push-toast" class="fixed top-16 right-3 left-3 sm:left-auto sm:w-96 z-[99999] hidden bg-slate-900 text-white border-2 border-amber-400 rounded-2xl p-4 shadow-2xl flex items-start gap-3 no-print">
     <div class="relative shrink-0 mt-0.5"><span class="absolute inset-0 rounded-full bg-amber-400 animate-ring"></span><div class="relative w-9 h-9 rounded-full bg-amber-500 text-slate-950 flex items-center justify-center"><i data-lucide="bell-ring" class="w-5 h-5"></i></div></div>
     <div class="flex-1 min-w-0"><div class="flex justify-between"><span class="text-xs font-extrabold text-amber-400 uppercase">Увага!</span><button id="close-push-toast" class="text-slate-400"><i data-lucide="x" class="w-4 h-4"></i></button></div><p id="push-toast-body" class="text-xs text-white font-medium mt-1"></p></div>
   </div>
@@ -2104,21 +2104,41 @@
     document.getElementById('time-slots-grid').addEventListener('click', e => { const b = e.target.closest('.time-btn'); if (b) { selectedTime = b.dataset.time; renderClientAll(); }});
     document.getElementById('bk-phone').addEventListener('input', updateClientSummary);
 
-    document.getElementById('booking-form').addEventListener('invalid', e => { const err = document.getElementById('booking-error'); if(err){ err.textContent='Заповніть обов\'язкові поля: Ім\'я, Телефон та Авто.'; err.classList.remove('hidden'); } showToastMsg('Заповніть Ім\'я, Телефон та Авто'); e.target.scrollIntoView({behavior:'smooth',block:'center'}); }, true);
-    document.getElementById('booking-form').addEventListener('submit', e => {
-      e.preventDefault(); const err = document.getElementById('booking-error'); err.classList.add('hidden');
-      const cat = state.categories[selectedCategory], chosen = cat.services.filter(s => selectedServiceIds.includes(s.id));
-      if (!chosen.length) { err.textContent='Оберіть хоча б одну роботу.'; err.classList.remove('hidden'); err.scrollIntoView({behavior:'smooth',block:'center'}); showToastMsg(err.textContent); return; }
-      if (!selectedTime) { err.textContent='Оберіть вільний час.'; err.classList.remove('hidden'); err.scrollIntoView({behavior:'smooth',block:'center'}); showToastMsg(err.textContent); return; }
+    function submitBookingForm() {
+      const err = document.getElementById('booking-error');
+      if (err) err.classList.add('hidden');
+      const cat = state.categories[selectedCategory];
+      const chosen = (cat && cat.services ? cat.services : []).filter(s => selectedServiceIds.includes(s.id));
+      if (!chosen.length) {
+        if (err) { err.textContent='Оберіть хоча б одну роботу.'; err.classList.remove('hidden'); err.scrollIntoView({behavior:'smooth',block:'center'}); }
+        showToastMsg('Оберіть хоча б одну роботу.');
+        return;
+      }
+      if (!selectedTime) {
+        if (err) { err.textContent='Оберіть вільний час у кроці 2.'; err.classList.remove('hidden'); }
+        document.getElementById('time-slots-grid')?.scrollIntoView({behavior:'smooth',block:'center'});
+        showToastMsg('Оберіть вільний час!');
+        return;
+      }
+      const nameVal = (document.getElementById('bk-name')?.value || '').trim();
+      const phoneVal = (document.getElementById('bk-phone')?.value || '').trim();
+      const carVal = (document.getElementById('bk-car')?.value || '').trim();
+      if (!nameVal || !phoneVal || !carVal) {
+        if (err) { err.textContent='Заповніть обов\'язкові поля: Ім\'я, Телефон та Авто.'; err.classList.remove('hidden'); err.scrollIntoView({behavior:'smooth',block:'center'}); }
+        showToastMsg('Заповніть Ім\'я, Телефон та Авто!');
+        return;
+      }
       const totalMins = chosen.reduce((s, x) => s + (Number(x.duration)||60), 0);
       const slotsNeeded = Math.max(1, Math.ceil(totalMins / 60));
       if (getFreePostsForWindow(selectedCategory, selectedDate, selectedTime, slotsNeeded) === 0) {
-        err.textContent='Обраний час зайнятий або роботи не встигають завершитись до 16:00.'; err.classList.remove('hidden'); err.scrollIntoView({behavior:'smooth',block:'center'}); showToastMsg(err.textContent); return;
+        if (err) { err.textContent='Обраний час зайнятий або роботи не встигають завершитись до 16:00.'; err.classList.remove('hidden'); err.scrollIntoView({behavior:'smooth',block:'center'}); }
+        showToastMsg('Обраний час зайнятий!');
+        return;
       }
-      const phoneVal = document.getElementById('bk-phone').value.trim(), disc = getClientDiscountByPhone(phoneVal), pk = normPhone(phoneVal);
-      const booking = { id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: selectedCategory, date: selectedDate, time: selectedTime, durationSlots: slotsNeeded, durationMinutes: totalMins, clientName: document.getElementById('bk-name').value.trim(), clientPhone: phoneVal, carModel: document.getElementById('bk-car').value.trim(), carPlate: (document.getElementById('bk-plate')?.value || '').trim().toUpperCase(), notes: document.getElementById('bk-notes').value.trim(), discountApplied: disc, status: 'new', services: chosen.map(s => ({ name: s.name, price: s.price, duration: s.duration || 60 })) };
+      const disc = getClientDiscountByPhone(phoneVal), pk = normPhone(phoneVal);
+      const carPlate = (document.getElementById('bk-plate')?.value || '').trim().toUpperCase();
+      const booking = { id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: selectedCategory, date: selectedDate, time: selectedTime, durationSlots: slotsNeeded, durationMinutes: totalMins, clientName: nameVal, clientPhone: phoneVal, carModel: carVal, carPlate, notes: (document.getElementById('bk-notes')?.value || '').trim(), discountApplied: disc, status: 'new', services: chosen.map(s => ({ name: s.name, price: s.price, duration: s.duration || 60 })) };
       state.bookings.unshift(booking);
-
       state.invoices = state.invoices || [];
       const bkInv = {
         id: 'inv_' + Date.now(),
@@ -2136,13 +2156,20 @@
       lastBookedInvoiceId = bkInv.id;
       if (pk && !state.clientBooks[pk]) state.clientBooks[pk] = { name: booking.clientName, phone: phoneVal, car: booking.carModel, plate: booking.carPlate, discount: 0, tgChatId: '', extraWorks: [] };
       state.notifications.unshift({ id: 'n_' + Date.now(), text: `Новий запис ${booking.ticket}: ${booking.clientName} (${cat.name}) ${booking.date} ${booking.time}`, read: false });
-      saveState(); updateUnreadBadge(); playLoudAlert(); showToastMsg(`Запис ${booking.ticket} оформлено!`);
+      try { saveState(); } catch(ex){}
+      try { updateUnreadBadge(); } catch(ex){}
+      try { playLoudAlert(); } catch(ex){}
+      showToastMsg(`Запис ${booking.ticket} оформлено!`);
       document.getElementById('succ-name').textContent = booking.clientName;
       document.getElementById('succ-ticket').innerHTML = `<div>Талон: <strong class="text-amber-400">${booking.ticket}</strong></div><div>${cat.name} · ${booking.date} о ${booking.time}</div><div>Сума: <strong>${bookingTotal(booking)} грн</strong></div>`;
       const botName = (state.settings && state.settings.tgBotName) || 'Avitsyna_sto_bot';
       document.getElementById('succ-tg-link').href = `https://t.me/${botName}?start=${pk}`;
-      document.getElementById('client-wizard-form').classList.add('hidden'); document.getElementById('client-success-screen').classList.remove('hidden'); window.scrollTo({top:0,behavior:'smooth'});
-    });
+      document.getElementById('client-wizard-form').classList.add('hidden');
+      document.getElementById('client-success-screen').classList.remove('hidden');
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+    document.getElementById('btn-submit-booking')?.addEventListener('click', submitBookingForm);
+    document.getElementById('booking-form')?.addEventListener('submit', e => { e.preventDefault(); submitBookingForm(); });
 
     document.getElementById('btn-succ-pay-now')?.addEventListener('click', () => { if (lastBookedInvoiceId) openOnlinePayModal(lastBookedInvoiceId); });
     document.getElementById('btn-book-another').addEventListener('click', () => { document.getElementById('booking-form').reset(); selectedTime = ''; document.getElementById('client-success-screen').classList.add('hidden'); document.getElementById('client-wizard-form').classList.remove('hidden'); renderClientAll(); });
