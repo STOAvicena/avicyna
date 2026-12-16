@@ -1387,8 +1387,31 @@
     let activeRole = 'client', clientTab = 'book', adminTab = 'bookings';
     let loggedClientPhone = ''; try { loggedClientPhone = localStorage.getItem('sto_avitsyna_client_phone') || ''; } catch(e){}
     let cabSubTab = 'profile';
-    let adminUnlocked = false, directorUnlocked = false;
-    let loggedStaff = { sto: '', tire: '', wash: '' };
+    const AUTH_SESSION_KEY = 'sto_av_auth_session_v1';
+    const AUTH_SESSION_TTL = 12 * 60 * 60 * 1000;
+    function loadAuthSession() {
+      try {
+        const raw = localStorage.getItem(AUTH_SESSION_KEY);
+        if (!raw) return {};
+        const d = JSON.parse(raw);
+        if (!d || typeof d !== 'object') return {};
+        const now = Date.now();
+        if (d.adminExp && d.adminExp < now) delete d.adminExp;
+        if (d.directorExp && d.directorExp < now) delete d.directorExp;
+        if (d.redExp && d.redExp < now) delete d.redExp;
+        if (d.staffExp && d.staffExp < now) { delete d.staffExp; delete d.staff; }
+        return d;
+      } catch(e) { return {}; }
+    }
+    function saveAuthSession(patch) {
+      try {
+        const next = { ...loadAuthSession(), ...patch };
+        localStorage.setItem(AUTH_SESSION_KEY, JSON.stringify(next));
+      } catch(e) {}
+    }
+    const _initAuth = loadAuthSession();
+    let adminUnlocked = !!_initAuth.adminExp, directorUnlocked = !!_initAuth.directorExp;
+    let loggedStaff = (_initAuth.staffExp && _initAuth.staff) ? { sto: _initAuth.staff.sto || '', tire: _initAuth.staff.tire || '', wash: _initAuth.staff.wash || '' } : { sto: '', tire: '', wash: '' };
     let staffFilter = 'all';
     let selectedCategory = 'sto', selectedStoGroup = '__pick__', selectedServiceIds = [], selectedServiceQty = {};
     function isPerWheelService(srv, catId) {
@@ -3016,9 +3039,9 @@
       e.preventDefault(); const nm = document.getElementById('staff-select-name').value, pin = document.getElementById('staff-pin-inp').value.trim();
       const found = (state.staff || []).find(m => m.role === activeRole && m.name === nm && m.pin === pin);
       if (!found) { document.getElementById('staff-login-err').textContent='Невірний пароль'; document.getElementById('staff-login-err').classList.remove('hidden'); return; }
-      loggedStaff[activeRole] = found.name; document.getElementById('staff-login-err').classList.add('hidden'); renderStaffWorkspace(activeRole);
+      loggedStaff[activeRole] = found.name; saveAuthSession({ staff: loggedStaff, staffExp: Date.now() + AUTH_SESSION_TTL }); document.getElementById('staff-login-err').classList.add('hidden'); renderStaffWorkspace(activeRole);
     });
-    document.getElementById('btn-staff-logout').addEventListener('click', () => { loggedStaff[activeRole] = ''; renderStaffWorkspace(activeRole); });
+    document.getElementById('btn-staff-logout').addEventListener('click', () => { loggedStaff[activeRole] = ''; saveAuthSession({ staff: loggedStaff }); renderStaffWorkspace(activeRole); });
     document.querySelectorAll('.sfilter-btn').forEach(b => b.addEventListener('click', () => { staffFilter = b.dataset.sfilter; renderStaffWorkspace(activeRole); }));
     document.getElementById('staff-orders-list').addEventListener('change', e => {
       const inp = e.target.closest('.m-price-inp'), sel = e.target.closest('.staff-status-sel');
@@ -3035,10 +3058,10 @@
     // Admin
     document.getElementById('admin-login-form').addEventListener('submit', e => {
       e.preventDefault();
-      if (document.getElementById('admin-pass-input').value.trim() === (state.adminPassword || '14011953')) { adminUnlocked = true; document.getElementById('admin-login-err').classList.add('hidden'); renderAdminGate(); }
+      if (document.getElementById('admin-pass-input').value.trim() === (state.adminPassword || '14011953')) { adminUnlocked = true; saveAuthSession({ adminExp: Date.now() + AUTH_SESSION_TTL }); document.getElementById('admin-login-err').classList.add('hidden'); renderAdminGate(); }
       else { document.getElementById('admin-login-err').classList.remove('hidden'); }
     });
-    document.getElementById('btn-admin-logout').addEventListener('click', () => { adminUnlocked = false; renderAdminGate(); });
+    document.getElementById('btn-admin-logout').addEventListener('click', () => { adminUnlocked = false; saveAuthSession({ adminExp: 0 }); renderAdminGate(); });
     document.querySelectorAll('.admin-tab-btn').forEach(b => b.addEventListener('click', () => { adminTab = b.dataset.admintab; renderAdmin(); }));
     document.getElementById('btn-admin-quick-chat')?.addEventListener('click', () => { adminTab = 'chat'; renderAdmin(); });
     document.getElementById('btn-toggle-sound').addEventListener('click', () => { state.soundEnabled=!state.soundEnabled; saveState(); renderAdmin(); if(state.soundEnabled) playLoudAlert(); });
@@ -3517,8 +3540,8 @@
       e.target.value = '';
     });
 
-    document.getElementById('director-login-form').addEventListener('submit', e => { e.preventDefault(); if (document.getElementById('director-pass-input').value.trim() === (state.directorPassword || '7777')) { directorUnlocked = true; document.getElementById('director-login-err').classList.add('hidden'); renderDirectorGate(); } else { document.getElementById('director-login-err').classList.remove('hidden'); } });
-    document.getElementById('btn-director-logout').addEventListener('click', () => { directorUnlocked = false; renderDirectorGate(); });
+    document.getElementById('director-login-form').addEventListener('submit', e => { e.preventDefault(); if (document.getElementById('director-pass-input').value.trim() === (state.directorPassword || '7777')) { directorUnlocked = true; saveAuthSession({ directorExp: Date.now() + AUTH_SESSION_TTL }); document.getElementById('director-login-err').classList.add('hidden'); renderDirectorGate(); } else { document.getElementById('director-login-err').classList.remove('hidden'); } });
+    document.getElementById('btn-director-logout').addEventListener('click', () => { directorUnlocked = false; saveAuthSession({ directorExp: 0 }); renderDirectorGate(); });
     document.getElementById('dir-worker-filter').addEventListener('change', e => { dirWorkerFilter = e.target.value; renderDirector(); });
 
     document.getElementById('confirm-cancel').addEventListener('click', () => { deleteTargetId=null; document.getElementById('modal-confirm').classList.add('hidden'); });
@@ -3528,11 +3551,12 @@
 
     // ---- VISUAL SITE BUILDER & THEMES ----
 
-    let redUnlocked = false;
+    let redUnlocked = !!loadAuthSession().redExp;
     document.getElementById('red-login-form')?.addEventListener('submit', e => {
       e.preventDefault();
       if (document.getElementById('red-pass-input').value.trim() === '14011953') {
         redUnlocked = true;
+        saveAuthSession({ redExp: Date.now() + AUTH_SESSION_TTL });
         document.getElementById('red-login-err').classList.add('hidden');
         const _rlb = document.getElementById('red-login-box'); if(_rlb){ _rlb.classList.add('hidden'); _rlb.style.display='none'; }
         setSiteEditMode(true);
