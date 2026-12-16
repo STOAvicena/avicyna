@@ -2426,6 +2426,7 @@
           <div class="flex flex-wrap gap-1.5 pt-1">
             ${inv.status !== 'paid' ? `<button data-mark-inv-paid="${inv.id}" class="px-3 py-1 rounded-lg bg-emerald-600 text-white font-bold">Підтвердити оплату</button>` : ''}
             ${!inv.fiscalized ? `<button data-fiscalize-inv="${inv.id}" class="px-3 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold">🧾 Фіскалізувати</button>` : `<span class="px-2.5 py-1 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 font-bold">✅ Фіскалізовано${inv.fiscalizedAt ? ' (' + inv.fiscalizedAt + ')' : ''}</span>`}
+            <button data-print-inv="${inv.id}" class="px-3 py-1 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-bold inline-flex items-center gap-1"><i data-lucide="printer" class="w-3.5 h-3.5"></i> Друкувати чек</button>
             <button data-copy-inv-link="${inv.ticket}" class="px-3 py-1 rounded-lg bg-slate-900 text-white font-bold">Копіювати посилання</button>
             <button data-viber-inv="${inv.id}" class="px-3 py-1 rounded-lg bg-[#7360f2] text-white font-bold">💬 У Viber (за номером)</button>
             <button data-sms-inv="${inv.id}" class="px-3 py-1 rounded-lg bg-amber-100 text-amber-900 font-bold">📩 SMS</button>
@@ -2693,13 +2694,32 @@
       document.getElementById('notif-list').innerHTML = state.notifications.length ? state.notifications.slice(0,15).map(n => `<div class="p-3 text-xs ${n.read?'bg-white text-slate-600':'bg-amber-50 text-slate-900 font-semibold'}">${n.text}</div>`).join('') : '<div class="p-4 text-center text-xs text-slate-400">Оповіщень немає</div>';
     }
 
+    let activeReceiptInvoiceId = null;
     function renderReceiptModal() {
-      const b = state.bookings.find(x => x.id === activeReceiptOrderId); if (!b) return;
+      let b = activeReceiptOrderId ? state.bookings.find(x => x.id === activeReceiptOrderId) : null;
+      const invDirect = (!b && activeReceiptInvoiceId) ? (state.invoices || []).find(i => i.id === activeReceiptInvoiceId) : null;
+      if (!b && invDirect) {
+        b = {
+          id: invDirect.id,
+          ticket: invDirect.ticket,
+          date: invDirect.clientPaidAt || invDirect.createdAt || new Date().toLocaleDateString('uk-UA'),
+          time: '',
+          clientName: invDirect.clientName || 'Клієнт',
+          clientPhone: invDirect.clientPhone || '',
+          carModel: invDirect.carModel || '—',
+          carPlate: '',
+          masterName: 'Адміністратор',
+          services: invDirect.items || [],
+          _isInvoiceOnly: true,
+          _invoiceTotal: Number(invDirect.total || 0)
+        };
+      }
+      if (!b) return;
       const items = b.services || [];
       const subtotal = items.reduce((s, x) => s + Number(x.price || 0), 0);
-      const total = bookingTotal(b);
+      const total = b._isInvoiceOnly ? b._invoiceTotal : bookingTotal(b);
       const discAmt = Math.max(0, subtotal - total);
-      const inv = (state.invoices || []).find(i => i.bookingId === b.id || i.ticket === b.ticket);
+      const inv = invDirect || (state.invoices || []).find(i => i.bookingId === b.id || i.ticket === b.ticket);
       const payMethod = inv && inv.status === 'paid' ? (inv.paidMethod || 'Безготівкова (Картка/Онлайн)') : 'Готівка / Очікує оплати';
       const fiscalId = '3000' + String(b.ticket || '100').replace(/\D/g, '').padStart(6, '0');
       document.getElementById('print-receipt-area').innerHTML = `
@@ -3230,6 +3250,23 @@
       saveState(); renderAdminInvoicesTab(); showToastMsg(`Чек ${inv.ticket} створено!`);
     });
     document.getElementById('admin-invoices-list').addEventListener('click', e => {
+      const prn = e.target.closest('[data-print-inv]');
+      if (prn) {
+        const inv = (state.invoices || []).find(x => x.id === prn.dataset.printInv);
+        if (!inv) return;
+        const linkedBooking = inv.bookingId ? state.bookings.find(b => b.id === inv.bookingId) : null;
+        if (linkedBooking) {
+          activeReceiptInvoiceId = null;
+          activeReceiptOrderId = linkedBooking.id;
+        } else {
+          activeReceiptOrderId = null;
+          activeReceiptInvoiceId = inv.id;
+        }
+        renderReceiptModal();
+        document.getElementById('modal-receipt').classList.remove('hidden');
+        lucide.createIcons();
+        return;
+      }
       const paid = e.target.closest('[data-mark-inv-paid]'), cpy = e.target.closest('[data-copy-inv-link]'), vb = e.target.closest('[data-viber-inv]'), del = e.target.closest('[data-del-inv]');
       if (paid) { const inv = state.invoices.find(x=>x.id===paid.dataset.markInvPaid); if(inv){ inv.status='paid'; saveState(); renderAdminInvoicesTab(); showToastMsg('Оплату підтверджено!'); } }
       if (cpy) { const url = `${window.location.origin}/?pay=${encodeURIComponent(cpy.dataset.copyInvLink)}`; if(navigator.clipboard) navigator.clipboard.writeText(url).catch(()=>{}); showToastMsg(`Посилання скопійовано (${cpy.dataset.copyInvLink})`); }
