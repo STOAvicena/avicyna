@@ -277,15 +277,18 @@ const server = http.createServer((req, res) => {
         }
         function resolveRroItemId(dbObj, stObj, it) {
   if (it && Number(it.rroItemId)) return Number(it.rroItemId);
-  const nameLow = String((it && it.name) || '').trim().toLowerCase();
+  const rawName = String((it && it.name) || '').trim();
+  const baseName = rawName.replace(/\s*\(\d+\s*(?:шт\.|кол\.)\)\s*$/i, '').trim().toLowerCase();
+  const nameLow = rawName.toLowerCase();
   for (const cat of Object.values((dbObj && dbObj.categories) || {})) {
-    const srv = (cat.services || []).find(x => (it && it.id && x.id === it.id) || (nameLow && x.name && x.name.trim().toLowerCase() === nameLow));
+    const srv = (cat.services || []).find(x => (it && it.id && x.id === it.id) || (x.name && (x.name.trim().toLowerCase() === nameLow || x.name.trim().toLowerCase() === baseName)));
     if (srv) {
-      const id = Number(srv.rroItemId || cat.rroItemId || 0);
+      const subId = cat.subcatRro && srv.group ? cat.subcatRro[srv.group] : 0;
+      const id = Number(srv.rroItemId || subId || cat.rroItemId || 0);
       if (id) return id;
     }
   }
-  const mapped = (stObj.rroItems || []).find(r => r.name && nameLow && nameLow.includes(r.name.toLowerCase()));
+  const mapped = (stObj.rroItems || []).find(r => r.name && nameLow && (nameLow.includes(r.name.toLowerCase()) || baseName.includes(r.name.toLowerCase())));
   return Number((mapped && mapped.liqpayItemId) || stObj.rroDefaultItemId || 0);
 }
         const buildRroInfo = (stObj, invObj, amt) => {

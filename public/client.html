@@ -270,6 +270,7 @@
               <div class="pt-1 text-sm font-extrabold flex items-center gap-1.5" style="color:#f97316;">Записатися на СТО <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></div>
             </button>
           </div>
+          <div id="home-custom-cats-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 empty:hidden"></div>
         </div>
 
         <div id="client-wizard-form" class="hidden space-y-5">
@@ -280,6 +281,11 @@
             <div class="flex items-center justify-between">
               <div class="flex items-center gap-2"><span class="w-6 h-6 rounded-lg bg-amber-500 text-slate-950 font-extrabold text-xs flex items-center justify-center">1</span><h2 class="text-base font-bold text-white">Оберіть роботи</h2></div>
               <span class="text-[11px] text-amber-400">Можна декілька</span>
+            </div>
+            <div id="client-subcat-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+            <div id="client-subcat-bar" class="hidden flex flex-wrap items-center justify-between gap-2 pb-1">
+              <button type="button" id="btn-back-to-subcats" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg bg-slate-950 border border-white/15 hover:border-amber-400 text-[11px] font-bold text-slate-200"><i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> Підкатегорії</button>
+              <span id="client-chosen-badge" class="hidden text-[11px] font-bold text-emerald-400"></span>
             </div>
             <div id="sto-subfilter" class="hidden flex gap-1.5 overflow-x-auto pb-1"></div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="client-services-grid"></div>
@@ -718,10 +724,24 @@
 
       <div id="admintab-prices" class="hidden space-y-4">
         <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-wrap items-center justify-between gap-3">
-          <div><h2 class="text-base font-bold text-slate-900">Редактор послуг та цін</h2></div>
-          <button id="btn-add-price-item" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i> Додати послугу</button>
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="text-base font-bold text-slate-900 mr-2">Послуги й категорії</h2>
+            <button type="button" id="btn-prices-sub-services" class="px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold">Послуги й ціни</button>
+            <button type="button" id="btn-prices-sub-cats" class="px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold">Категорії та підкатегорії</button>
+          </div>
+          <button id="btn-add-price-item" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-extrabold flex items-center gap-1.5"><i data-lucide="plus" class="w-4 h-4"></i> Додати послугу</button>
         </div>
-        <div id="admin-prices-container" class="space-y-4"></div>
+        <div id="admin-prices-services-view" class="space-y-4">
+          <div id="admin-prices-container" class="space-y-4"></div>
+        </div>
+        <div id="admin-prices-cats-view" class="hidden space-y-4">
+          <form id="form-add-category" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-xs flex flex-wrap items-center gap-2.5">
+            <input id="new-cat-name" type="text" required placeholder="Назва нової категорії (напр. Детейлінг) *" class="flex-1 min-w-[200px] px-3 py-2 text-xs font-semibold border border-slate-200 rounded-xl" />
+            <select id="new-cat-rro" class="px-3 py-2 text-xs border border-slate-200 rounded-xl bg-white"><option value="">РРО: за замовчуванням</option></select>
+            <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold">+ Створити категорію</button>
+          </form>
+          <div id="admin-cats-subcats-container" class="space-y-4"></div>
+        </div>
       </div>
 
       <div id="admintab-news" class="hidden space-y-4">
@@ -832,6 +852,14 @@
             </div>
           </form>
           <div id="admin-rro-items-list" class="space-y-2"></div>
+        </div>
+
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-xs space-y-3">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900">Категорії, підкатегорії та прив'язка до РРО</h3>
+            <p class="text-xs text-slate-500">Редагуйте назви категорій/підкатегорій та призначайте їм товари з довідника РРО</p>
+          </div>
+          <div id="admin-rro-hierarchy-list" class="space-y-3"></div>
         </div>
       </div>
 
@@ -1194,7 +1222,22 @@
   <div id="modal-new-service" class="fixed inset-0 z-50 hidden bg-slate-950/70 flex items-center justify-center p-4">
     <div class="bg-white text-slate-900 rounded-2xl shadow-xl w-full max-w-md p-5 space-y-4">
       <div class="flex items-center justify-between"><h3 class="font-bold text-base">Нова послуга</h3><button id="close-new-srv" class="text-slate-400"><i data-lucide="x" class="w-5 h-5"></i></button></div>
-      <form id="form-new-service" class="space-y-3"><select id="ns-cat" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"><option value="tire">Шиномонтаж</option><option value="wash">Мийка</option><option value="sto">СТО</option></select><select id="ns-rro-item" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"><option value="">РРО: як у категорії / авто</option></select><input id="ns-group" type="text" placeholder="Підгрупа" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><input id="ns-name" type="text" required placeholder="Назва послуги *" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><div class="grid grid-cols-3 gap-2"><input id="ns-price" type="number" min="0" required placeholder="Ціна (грн) *" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" /><div class="flex items-center gap-1"><input id="ns-dur-h" type="number" min="0" max="24" value="1" required class="w-full px-2.5 py-2 text-sm border border-slate-200 rounded-xl text-center" /><span class="text-xs text-slate-500">год</span></div><div class="flex items-center gap-1"><input id="ns-dur-m" type="number" min="0" max="59" step="5" value="0" required class="w-full px-2.5 py-2 text-sm border border-slate-200 rounded-xl text-center" /><span class="text-xs text-slate-500">хв</span></div></div><button type="submit" class="w-full py-2.5 rounded-xl bg-slate-900 text-white font-bold text-sm">Зберегти</button></form>
+      <form id="form-new-service" class="space-y-3">
+        <div><label class="text-[11px] font-bold text-slate-500">Категорія *</label><select id="ns-cat" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"></select></div>
+        <div><label class="text-[11px] font-bold text-slate-500">Підкатегорія (зі списку) *</label><select id="ns-group" required class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"></select></div>
+        <div><label class="text-[11px] font-bold text-slate-500">Позиція РРО</label><select id="ns-rro-item" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl bg-white"><option value="">РРО: як у підкатегорії / категорії</option></select></div>
+        <input id="ns-name" type="text" required placeholder="Назва послуги *" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+        <div class="grid grid-cols-3 gap-2">
+          <input id="ns-price" type="number" min="0" required placeholder="Ціна (грн) *" class="w-full px-3 py-2 text-sm border border-slate-200 rounded-xl" />
+          <div class="flex items-center gap-1"><input id="ns-dur-h" type="number" min="0" max="24" value="1" required class="w-full px-2.5 py-2 text-sm border border-slate-200 rounded-xl text-center" /><span class="text-xs text-slate-500">год</span></div>
+          <div class="flex items-center gap-1"><input id="ns-dur-m" type="number" min="0" max="59" step="5" value="0" required class="w-full px-2.5 py-2 text-sm border border-slate-200 rounded-xl text-center" /><span class="text-xs text-slate-500">хв</span></div>
+        </div>
+        <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer p-2 rounded-xl bg-slate-50 border border-slate-200">
+          <input id="ns-per-wheel" type="checkbox" class="w-4 h-4 accent-amber-500" />
+          <span>Ціна за 1 колесо / одиницю (клієнт обирає кількість)</span>
+        </label>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-sm">Додати послугу</button>
+      </form>
     </div>
   </div>
 
@@ -1288,17 +1331,22 @@
           payCard: '5168 7400 0000 0000', payReceiver: 'ФОП Авіцина', payUrl: '', onlineDiscountPct: 10, onlineDiscountLabel: 'Акційна знижка за онлайн-оплату'
         },
         categories: {
-          tire: { id: 'tire', name: 'Шиномонтаж', icon: 'disc', capacity: 1, services: [
+          tire: { id: 'tire', name: 'Шиномонтаж', icon: 'disc', capacity: 1, subcategories: ['Шини'], services: [
+            { id: 't3', group: 'Шини', name: 'Балансування (за 1 колесо)', duration: 10, price: 125, perWheel: true },
+            { id: 't4', group: 'Шини', name: 'Ремонт проколу (за 1 колесо)', duration: 20, price: 350, perWheel: true },
             { id: 't1', group: 'Шини', name: 'Перевзувка 4 коліс (R14–R17)', duration: 40, price: 900 },
-            { id: 't2', group: 'Шини', name: 'Перевзувка 4 коліс (R18–R22)', duration: 50, price: 1300 },
-            { id: 't3', group: 'Шини', name: 'Балансування 4 коліс', duration: 25, price: 500 },
-            { id: 't4', group: 'Шини', name: 'Ремонт проколу', duration: 25, price: 350 }
+            { id: 't2', group: 'Шини', name: 'Перевзувка 4 коліс (R18–R22)', duration: 50, price: 1300 }
           ]},
-          wash: { id: 'wash', name: 'Мийка', icon: 'sparkles', capacity: 2, services: [
-            { id: 'w1', group: 'Мийка', name: 'Комплексна мийка (Кузов + Салон)', duration: 60, price: 750 },
+          wash: { id: 'wash', name: 'Мийка', icon: 'sparkles', capacity: 2, subcategories: ['Мийка', 'Детейлінг', 'Додаткові послуги'], services: [
             { id: 'w2', group: 'Мийка', name: 'Експрес-мийка кузова', duration: 30, price: 350 },
+            { id: 'w1', group: 'Мийка', name: 'Комплексна мийка (Кузов + Салон)', duration: 60, price: 750 },
             { id: 'w3', group: 'Детейлінг', name: 'Твердий віск', duration: 45, price: 850 },
-            { id: 'w4', group: 'Детейлінг', name: 'Хімчистка салону', duration: 120, price: 2400 }
+            { id: 'w4', group: 'Детейлінг', name: 'Хімчистка салону', duration: 120, price: 2400 },
+            { id: 'w_add2', group: 'Додаткові послуги', name: 'Натерти резинки / чорніння гуми', duration: 10, price: 120 },
+            { id: 'w_add1', group: 'Додаткові послуги', name: 'Натерти панель (поліроль салону)', duration: 15, price: 150 },
+            { id: 'w_add3', group: 'Додаткові послуги', name: 'Обробка ущільнювачів силіконом', duration: 15, price: 150 },
+            { id: 'w_add5', group: 'Додаткові послуги', name: 'Очищення кузова від бітуму / комах', duration: 25, price: 250 },
+            { id: 'w_add4', group: 'Додаткові послуги', name: 'Антидощ на лобове скло', duration: 20, price: 300 }
           ]},
           sto: { id: 'sto', name: 'СТО', icon: 'wrench', capacity: 1, services: [
             { id: 's1', group: 'ТО', name: 'Заміна оливи та фільтрів', duration: 60, price: 850 },
@@ -1342,7 +1390,53 @@
     let adminUnlocked = false, directorUnlocked = false;
     let loggedStaff = { sto: '', tire: '', wash: '' };
     let staffFilter = 'all';
-    let selectedCategory = 'sto', selectedStoGroup = 'Усі', selectedServiceIds = ['s1'];
+    let selectedCategory = 'sto', selectedStoGroup = '__pick__', selectedServiceIds = [], selectedServiceQty = {};
+    function getServiceQty(srv) {
+      if (!srv || !srv.perWheel) return 1;
+      const q = Number(selectedServiceQty[srv.id]);
+      if (q >= 1) return q;
+      return /прокол|латка|камер/i.test(srv.name || '') ? 1 : 4;
+    }
+    function sortServicesCheapestFirst(list, catId) {
+      return [...(list || [])].sort((a, b) => {
+        if (catId === 'wash') {
+          const aAdd = (a.group === 'Додаткові послуги') ? 1 : 0;
+          const bAdd = (b.group === 'Додаткові послуги') ? 1 : 0;
+          if (aAdd !== bAdd) return aAdd - bAdd;
+        }
+        const pa = Number(a.price) || 0, pb = Number(b.price) || 0;
+        if (pa === 0 && pb > 0) return 1;
+        if (pb === 0 && pa > 0) return -1;
+        return pa - pb;
+      });
+    }
+    function getCatSubcategories(cat) {
+      if (!cat) return ['Загальне'];
+      const base = Array.isArray(cat.subcategories) ? [...cat.subcategories] : [];
+      (cat.services || []).forEach(s => { const g = s.group || 'Загальне'; if (!base.includes(g)) base.push(g); });
+      if (!base.length) base.push('Загальне');
+      if (cat.id === 'wash') {
+        const idx = base.indexOf('Додаткові послуги');
+        if (idx !== -1) { base.splice(idx, 1); base.push('Додаткові послуги'); }
+      }
+      return base;
+    }
+    function ensureServiceData() {
+      if (!state || !state.categories) return;
+      const wash = state.categories.wash;
+      if (wash && Array.isArray(wash.services) && !wash.services.some(s => s.group === 'Додаткові послуги')) {
+        wash.services.push(
+          { id: 'w_add2', group: 'Додаткові послуги', name: 'Натерти резинки / чорніння гуми', duration: 10, price: 120 },
+          { id: 'w_add1', group: 'Додаткові послуги', name: 'Натерти панель (поліроль салону)', duration: 15, price: 150 },
+          { id: 'w_add3', group: 'Додаткові послуги', name: 'Обробка ущільнювачів силіконом', duration: 15, price: 150 },
+          { id: 'w_add5', group: 'Додаткові послуги', name: 'Очищення кузова від бітуму / комах', duration: 25, price: 250 },
+          { id: 'w_add4', group: 'Додаткові послуги', name: 'Антидощ на лобове скло', duration: 20, price: 300 }
+        );
+      }
+      Object.values(state.categories).forEach(cat => {
+        cat.subcategories = getCatSubcategories(cat);
+      });
+    }
     const upcomingDates = getUpcomingDates(7);
     let selectedDate = upcomingDates[0].iso, selectedTime = '', adminCatFilter = 'all';
     let shopCatFilter = 'Усі', cart = [], activeAdminChatKey = '675123344', viberPopupKey = '', dirWorkerFilter = 'all';
@@ -1522,17 +1616,21 @@
     }
 
     function openBookingDirection(dir) {
+      ensureServiceData();
       const labels = { tire: 'Запис: Шиномонтаж', alignment: 'Запис: Розвал-сходження', wash: 'Запис: Мийка', sto: 'Запис: СТО' };
-      activeBookingDirLabel = labels[dir] || 'Запис на сервіс';
+      const catObj = state.categories[dir];
+      activeBookingDirLabel = labels[dir] || (catObj ? 'Запис: ' + catObj.name : 'Запис на сервіс');
       if (dir === 'alignment') {
         selectedCategory = 'sto';
         selectedStoGroup = 'Ходова';
         selectedServiceIds = state.categories.sto?.services?.some(s => s.id === 's5') ? ['s5'] : [];
       } else {
         selectedCategory = dir;
-        selectedStoGroup = 'Усі';
+        const subs = getCatSubcategories(catObj);
+        selectedStoGroup = subs.length === 1 ? subs[0] : '__pick__';
         selectedServiceIds = [];
       }
+      selectedServiceQty = {};
       selectedTime = '';
       setBookingWizardOpen(true);
       prefillBookingFromCabinet(true);
@@ -1548,7 +1646,15 @@
     });
 
     function renderClientAll() {
+      ensureServiceData();
       applyBranding(); switchClientTab(clientTab); renderClientNews(); renderClientChat(); prefillBookingFromCabinet(false);
+      const customCatsEl = document.getElementById('home-custom-cats-grid');
+      if (customCatsEl) {
+        const coreIds = new Set(['tire', 'wash', 'sto']);
+        const customCats = Object.values(state.categories || {}).filter(c => !coreIds.has(c.id));
+        customCatsEl.innerHTML = customCats.map(c => `<button type="button" data-home-dir="${c.id}" class="home-dir-card group text-left bg-slate-900/90 hover:bg-slate-800/95 border border-amber-500/30 hover:border-amber-400 rounded-2xl p-5 transition space-y-2 shadow-lg"><div class="flex items-center justify-between gap-2"><span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[10px] font-bold uppercase tracking-wider">Сервіс</span><div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center"><i data-lucide="${c.icon || 'wrench'}" class="w-5 h-5"></i></div></div><div class="text-2xl sm:text-3xl font-extrabold tracking-tight" style="color:#fb923c;">${c.name}</div><div class="text-xs text-slate-400">${(c.services || []).length} послуг · Натисніть для запису</div></button>`).join('');
+        customCatsEl.querySelectorAll('[data-home-dir]').forEach(b => b.addEventListener('click', () => openBookingDirection(b.dataset.homeDir)));
+      }
       document.getElementById('category-cards').innerHTML = Object.values(state.categories).map(cat => {
         const act = selectedCategory === cat.id;
         return `<button type="button" data-cat="${cat.id}" class="cat-card p-3 rounded-xl border text-center sm:text-left ${act ? 'bg-amber-500/15 border-amber-500' : 'bg-slate-950/60 border-white/10'}">
@@ -1558,20 +1664,83 @@
       }).join('');
 
       const cat = state.categories[selectedCategory], subWrap = document.getElementById('sto-subfilter');
-      const groups = ['Усі', ...new Set(cat.services.map(s => s.group || 'Загальне'))];
-      if (groups.length > 2) {
-        subWrap.classList.remove('hidden'); if (!groups.includes(selectedStoGroup)) selectedStoGroup = 'Усі';
-        subWrap.innerHTML = groups.map(g => `<button type="button" data-sgroup="${g}" class="sgroup-btn shrink-0 px-3 py-1 rounded-lg text-xs font-semibold border ${selectedStoGroup===g?'bg-amber-500 text-slate-950 border-amber-500':'bg-slate-950 text-slate-300 border-white/10'}">${g}</button>`).join('');
-      } else { subWrap.classList.add('hidden'); selectedStoGroup = 'Усі'; }
-
-      const list = cat.services.filter(s => selectedStoGroup === 'Усі' || (s.group || 'Загальне') === selectedStoGroup);
-      document.getElementById('client-services-grid').innerHTML = list.map(srv => {
-        const chk = selectedServiceIds.includes(srv.id);
-        return `<button type="button" data-srv="${srv.id}" class="srv-card text-left p-3 rounded-xl border flex items-start justify-between gap-2 ${chk ? 'bg-amber-500/10 border-amber-500' : 'bg-slate-950/60 border-white/10'}">
-          <div><div class="text-xs sm:text-sm font-semibold text-white">${srv.name}</div><div class="text-[11px] text-slate-400 mt-0.5">${formatHours(srv.duration)} · <span class="font-bold text-amber-400">${srv.price} грн</span></div></div>
-          <div class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${chk ? 'bg-amber-500 border-amber-500 text-slate-950' : 'border-white/25'}">${chk ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}</div>
-        </button>`;
-      }).join('');
+      const subGridEl = document.getElementById('client-subcat-grid');
+      const subBarEl = document.getElementById('client-subcat-bar');
+      const srvGridEl = document.getElementById('client-services-grid');
+      const chosenBadgeEl = document.getElementById('client-chosen-badge');
+      const subs = getCatSubcategories(cat);
+      const validGroups = ['Усі', ...subs];
+      if (selectedStoGroup !== '__pick__' && !validGroups.includes(selectedStoGroup)) {
+        selectedStoGroup = subs.length === 1 ? subs[0] : '__pick__';
+      }
+      if (chosenBadgeEl) {
+        if (selectedServiceIds.length > 0) {
+          chosenBadgeEl.textContent = `Обрано послуг: ${selectedServiceIds.length}`;
+          chosenBadgeEl.classList.remove('hidden');
+        } else {
+          chosenBadgeEl.classList.add('hidden');
+        }
+      }
+      if (selectedStoGroup === '__pick__') {
+        if (subGridEl) {
+          subGridEl.classList.remove('hidden');
+          subGridEl.innerHTML = subs.map(g => {
+            const subSrvs = sortServicesCheapestFirst((cat.services || []).filter(s => (s.group || 'Загальне') === g), cat.id);
+            const priced = subSrvs.map(x => Number(x.price) || 0).filter(p => p > 0);
+            const minP = priced.length ? Math.min(...priced) : 0;
+            const selInSub = subSrvs.filter(x => selectedServiceIds.includes(x.id)).length;
+            return `<button type="button" data-pick-subcat="${g.replace(/"/g,'&quot;')}" class="text-left p-4 rounded-xl border ${selInSub ? 'bg-amber-500/15 border-amber-500' : 'bg-slate-950/70 border-white/10 hover:border-amber-400/60'} flex items-center justify-between gap-3 transition">
+              <div>
+                <div class="text-sm sm:text-base font-extrabold text-white">${g}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${subSrvs.length} послуг${minP ? ` · від <span class="text-amber-400 font-bold">${minP} грн</span>` : ''}</div>
+              </div>
+              <div class="flex items-center gap-2 shrink-0">
+                ${selInSub ? `<span class="px-2 py-0.5 rounded-full bg-amber-500 text-slate-950 text-[10px] font-extrabold">${selInSub}</span>` : ''}
+                <i data-lucide="chevron-right" class="w-4 h-4 text-amber-400"></i>
+              </div>
+            </button>`;
+          }).join('') + `<button type="button" data-pick-subcat="Усі" class="sm:col-span-2 text-center p-2.5 rounded-xl border border-white/10 bg-slate-950/40 hover:border-amber-400/40 text-xs font-bold text-slate-300">Показати всі послуги категорії разом</button>`;
+        }
+        if (subBarEl) subBarEl.classList.add('hidden');
+        if (subWrap) subWrap.classList.add('hidden');
+        if (srvGridEl) { srvGridEl.classList.add('hidden'); srvGridEl.innerHTML = ''; }
+      } else {
+        if (subGridEl) subGridEl.classList.add('hidden');
+        if (subBarEl) subBarEl.classList.toggle('hidden', subs.length <= 1);
+        if (subs.length > 1 && subWrap) {
+          subWrap.classList.remove('hidden');
+          subWrap.innerHTML = validGroups.map(g => `<button type="button" data-sgroup="${g}" class="sgroup-btn shrink-0 px-3 py-1 rounded-lg text-xs font-semibold border ${selectedStoGroup===g?'bg-amber-500 text-slate-950 border-amber-500':'bg-slate-950 text-slate-300 border-white/10'}">${g}</button>`).join('');
+        } else if (subWrap) {
+          subWrap.classList.add('hidden');
+        }
+        if (srvGridEl) srvGridEl.classList.remove('hidden');
+        const list = sortServicesCheapestFirst(
+          (cat.services || []).filter(s => selectedStoGroup === 'Усі' || (s.group || 'Загальне') === selectedStoGroup),
+          cat.id
+        );
+        srvGridEl.innerHTML = list.length ? list.map(srv => {
+          const chk = selectedServiceIds.includes(srv.id);
+          const qty = getServiceQty(srv);
+          const linePrice = (Number(srv.price) || 0) * qty;
+          return `<div role="button" tabindex="0" data-srv="${srv.id}" class="srv-card cursor-pointer text-left p-3 rounded-xl border flex flex-col gap-2 ${chk ? 'bg-amber-500/10 border-amber-500' : 'bg-slate-950/60 border-white/10'}">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <div class="text-xs sm:text-sm font-semibold text-white">${srv.name}</div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${formatHours(srv.duration)} · <span class="font-bold text-amber-400">${srv.price > 0 ? (srv.perWheel ? `${srv.price} грн/шт.` + (chk && qty > 1 ? ` (${linePrice} грн)` : '') : `${srv.price} грн`) : 'За домовленістю'}</span></div>
+              </div>
+              <div class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${chk ? 'bg-amber-500 border-amber-500 text-slate-950' : 'border-white/25'}">${chk ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}</div>
+            </div>
+            ${srv.perWheel && chk ? `<div class="flex items-center justify-between pt-1.5 border-t border-white/10" onclick="event.stopPropagation()">
+              <span class="text-[11px] font-bold text-slate-300">Кількість коліс / шт.:</span>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-qty-dec="${srv.id}" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm flex items-center justify-center">−</button>
+                <span class="min-w-[28px] text-center text-xs font-extrabold text-amber-400">${qty}</span>
+                <button type="button" data-qty-inc="${srv.id}" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm flex items-center justify-center">+</button>
+              </div>
+            </div>` : ''}
+          </div>`;
+        }).join('') : '<div class="sm:col-span-2 text-xs text-slate-400 py-4 text-center">У цій підкатегорії поки немає послуг</div>';
+      }
 
       document.getElementById('date-picker-row').innerHTML = upcomingDates.map(d =>
         `<button type="button" data-date="${d.iso}" class="date-btn shrink-0 px-3.5 py-2 rounded-xl border text-center ${selectedDate===d.iso?'bg-amber-500 border-amber-500 text-slate-950 font-bold':'bg-slate-950/60 border-white/10 text-slate-300'}"><div class="text-[10px]">${d.label}</div><div class="text-xs font-bold">${d.shortDate}</div></button>`
@@ -1595,7 +1764,7 @@
 
     function updateClientSummary() {
       const cat = state.categories[selectedCategory], chosen = cat.services.filter(s => selectedServiceIds.includes(s.id));
-      const rawTotal = chosen.reduce((s, x) => s + Number(x.price||0), 0);
+      const rawTotal = chosen.reduce((s, x) => s + (Number(x.price||0) * getServiceQty(x)), 0);
       const totalMins = chosen.reduce((s, x) => s + (Number(x.duration)||60), 0);
       const disc = getClientDiscountByPhone(document.getElementById('bk-phone').value);
       const finalTotal = disc > 0 ? Math.round(rawTotal * (1 - disc / 100)) : rawTotal;
@@ -1921,6 +2090,38 @@
           </div>
         `).join('') : '<div class="text-xs text-slate-400 py-2">Довідник РРО порожній — додайте першу послугу вище або вкажіть ID за замовчуванням.</div>';
       }
+      renderAdminRroHierarchy();
+    }
+    function renderAdminRroHierarchy() {
+      ensureServiceData();
+      const box = document.getElementById('admin-rro-hierarchy-list');
+      if (!box) return;
+      const cats = Object.values(state.categories || {});
+      box.innerHTML = cats.map(cat => {
+        const subs = getCatSubcategories(cat);
+        return `<div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 flex-1 min-w-[180px]">
+              <input type="text" value="${cat.name.replace(/"/g,'&quot;')}" data-rro-cat-rename="${cat.id}" class="px-2.5 py-1.5 text-xs font-extrabold text-slate-900 bg-white border border-slate-200 rounded-lg w-44" />
+              <span class="text-[11px] text-slate-500">${(cat.services||[]).length} послуг</span>
+            </div>
+            <select data-rro-cat-bind="${cat.id}" class="px-2.5 py-1.5 text-xs font-semibold bg-white border border-slate-200 rounded-lg max-w-xs">${getRroOptionsHtml(cat.rroItemId, 'РРО категорії: за замовчуванням')}</select>
+          </div>
+          <div class="pl-3 border-l-2 border-slate-200 space-y-1.5">
+            ${subs.map(sub => {
+              const subRroId = cat.subcatRro && cat.subcatRro[sub];
+              const cnt = (cat.services || []).filter(x => (x.group || 'Загальне') === sub).length;
+              return `<div class="flex flex-wrap items-center justify-between gap-2 bg-white p-2 rounded-lg border border-slate-200">
+                <div class="flex items-center gap-2">
+                  <input type="text" value="${sub.replace(/"/g,'&quot;')}" data-rro-sub-rename="${cat.id}::${sub.replace(/"/g,'&quot;')}" class="px-2 py-1 text-xs font-semibold border border-slate-200 rounded-lg w-44" />
+                  <span class="text-[10px] text-slate-400">${cnt} шт.</span>
+                </div>
+                <select data-rro-sub-bind="${cat.id}::${sub.replace(/"/g,'&quot;')}" class="px-2 py-1 text-[11px] font-semibold bg-slate-50 border border-slate-200 rounded-lg max-w-[220px]">${getRroOptionsHtml(subRroId, 'РРО підкатегорії: як у категорії')}</select>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+      }).join('');
     }
     document.getElementById('form-rro-settings')?.addEventListener('submit', e => {
       e.preventDefault();
@@ -2286,15 +2487,105 @@
       }).join('');
     }
 
+    let adminPricesSubTab = 'services';
     function getRroOptionsHtml(selectedId, defaultLabel) {
       const items = (state.settings && state.settings.rroItems) || [];
       return `<option value="">${defaultLabel}</option>` + items.map(r => `<option value="${r.liqpayItemId}" ${String(selectedId || '') === String(r.liqpayItemId) ? 'selected' : ''}>${r.name} (ID: ${r.liqpayItemId})</option>`).join('');
     }
+    function switchAdminPricesSubTab(tab) {
+      adminPricesSubTab = tab === 'cats' ? 'cats' : 'services';
+      const sView = document.getElementById('admin-prices-services-view');
+      const cView = document.getElementById('admin-prices-cats-view');
+      const bSrv = document.getElementById('btn-prices-sub-services');
+      const bCat = document.getElementById('btn-prices-sub-cats');
+      if (sView) sView.classList.toggle('hidden', adminPricesSubTab !== 'services');
+      if (cView) cView.classList.toggle('hidden', adminPricesSubTab !== 'cats');
+      if (bSrv) bSrv.className = adminPricesSubTab === 'services' ? 'px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold' : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold';
+      if (bCat) bCat.className = adminPricesSubTab === 'cats' ? 'px-3 py-1.5 rounded-xl bg-slate-900 text-white text-xs font-bold' : 'px-3 py-1.5 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-bold';
+    }
+    function populateNewServiceCatAndSubcat(catIdOverride, subcatOverride) {
+      ensureServiceData();
+      const catSel = document.getElementById('ns-cat');
+      const grpSel = document.getElementById('ns-group');
+      if (!catSel || !grpSel) return;
+      const cats = Object.values(state.categories || {});
+      catSel.innerHTML = cats.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+      if (catIdOverride && state.categories[catIdOverride]) catSel.value = catIdOverride;
+      const chosenCat = state.categories[catSel.value] || cats[0];
+      const subs = getCatSubcategories(chosenCat);
+      grpSel.innerHTML = subs.map(g => `<option value="${g.replace(/"/g,'&quot;')}">${g}</option>`).join('');
+      if (subcatOverride && subs.includes(subcatOverride)) grpSel.value = subcatOverride;
+    }
     function renderAdminPricesTab() {
-      document.getElementById('admin-prices-container').innerHTML = Object.values(state.categories).map(cat => `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2"><h3 class="font-extrabold text-sm text-slate-900">${cat.name}</h3><select data-edit-cat-rro="${cat.id}" title="Позиція РРО для всієї категорії" class="px-2.5 py-1 text-[11px] font-semibold border border-slate-200 rounded-lg bg-slate-50 text-slate-700 max-w-xs">${getRroOptionsHtml(cat.rroItemId, 'РРО категорії: авто / за замовчуванням')}</select></div>${cat.services.map(srv => {
-        const tot = Math.max(5, Number(srv.duration) || 60), hh = Math.floor(tot / 60), mm = tot % 60;
-        return `<div class="py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-50 last:border-0"><input type="text" value="${srv.name.replace(/"/g,'&quot;')}" data-edit-srvname="${cat.id}:${srv.id}" class="srvname-inp flex-1 px-2.5 py-1.5 text-xs font-semibold border border-slate-200 rounded-lg" /><div class="flex flex-wrap items-center gap-1.5 shrink-0"><select data-edit-srv-rro="${cat.id}:${srv.id}" title="Позиція РРО для послуги" class="px-2 py-1.5 text-[11px] font-semibold border border-slate-200 rounded-lg bg-white text-slate-700 max-w-[170px]">${getRroOptionsHtml(srv.rroItemId, 'РРО: як у категорії')}</select><input type="number" min="0" max="24" value="${hh}" data-edit-durh="${cat.id}:${srv.id}" class="dur-h-input w-12 px-1.5 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">год</span><input type="number" min="0" max="59" step="5" value="${mm}" data-edit-durm="${cat.id}:${srv.id}" class="dur-m-input w-12 px-1.5 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">хв</span><input type="number" min="0" value="${srv.price}" data-edit-price="${cat.id}:${srv.id}" class="price-input w-20 px-2 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">грн</span><button data-del-price="${cat.id}:${srv.id}" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button></div></div>`;
-      }).join('')}</div>`).join('');
+      ensureServiceData();
+      switchAdminPricesSubTab(adminPricesSubTab);
+      const newCatRro = document.getElementById('new-cat-rro');
+      if (newCatRro) newCatRro.innerHTML = getRroOptionsHtml('', 'РРО: за замовчуванням');
+      document.getElementById('admin-prices-container').innerHTML = Object.values(state.categories).map(cat => {
+        const subs = getCatSubcategories(cat);
+        const sortedSrvs = sortServicesCheapestFirst(cat.services || [], cat.id);
+        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2"><h3 class="font-extrabold text-sm text-slate-900">${cat.name}</h3><select data-edit-cat-rro="${cat.id}" title="Позиція РРО для всієї категорії" class="px-2.5 py-1 text-[11px] font-semibold border border-slate-200 rounded-lg bg-slate-50 text-slate-700 max-w-xs">${getRroOptionsHtml(cat.rroItemId, 'РРО категорії: авто / за замовчуванням')}</select></div>${sortedSrvs.map(srv => {
+          const tot = Math.max(5, Number(srv.duration) || 60), hh = Math.floor(tot / 60), mm = tot % 60;
+          return `<div class="py-2 flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-slate-50 last:border-0">
+            <div class="flex flex-1 items-center gap-1.5 min-w-0">
+              <input type="text" value="${srv.name.replace(/"/g,'&quot;')}" data-edit-srvname="${cat.id}:${srv.id}" class="srvname-inp flex-1 min-w-[140px] px-2.5 py-1.5 text-xs font-semibold border border-slate-200 rounded-lg" />
+              <select data-edit-srvgroup="${cat.id}:${srv.id}" title="Підкатегорія" class="px-2 py-1.5 text-[11px] font-semibold border border-slate-200 rounded-lg bg-slate-50 text-slate-700 max-w-[140px]">${subs.map(g => `<option value="${g.replace(/"/g,'&quot;')}" ${(srv.group||'Загальне')===g?'selected':''}>${g}</option>`).join('')}</select>
+            </div>
+            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+              <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[10px] font-bold text-slate-600 cursor-pointer" title="Клієнт обирає кількість коліс / шт.">
+                <input type="checkbox" data-edit-perwheel="${cat.id}:${srv.id}" ${srv.perWheel ? 'checked' : ''} class="w-3.5 h-3.5 accent-amber-500" />
+                <span>×Кільк.</span>
+              </label>
+              <select data-edit-srv-rro="${cat.id}:${srv.id}" title="Позиція РРО для послуги" class="px-2 py-1.5 text-[11px] font-semibold border border-slate-200 rounded-lg bg-white text-slate-700 max-w-[160px]">${getRroOptionsHtml(srv.rroItemId, 'РРО: як у категорії')}</select>
+              <input type="number" min="0" max="24" value="${hh}" data-edit-durh="${cat.id}:${srv.id}" class="dur-h-input w-11 px-1 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">г</span>
+              <input type="number" min="0" max="59" step="5" value="${mm}" data-edit-durm="${cat.id}:${srv.id}" class="dur-m-input w-11 px-1 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">хв</span>
+              <input type="number" min="0" value="${srv.price}" data-edit-price="${cat.id}:${srv.id}" class="price-input w-18 px-2 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">грн</span>
+              <button data-del-price="${cat.id}:${srv.id}" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </div>
+          </div>`;
+        }).join('')}</div>`;
+      }).join('');
+
+      const catsBox = document.getElementById('admin-cats-subcats-container');
+      if (catsBox) {
+        const coreIds = new Set(['tire', 'wash', 'sto']);
+        catsBox.innerHTML = Object.values(state.categories).map(cat => {
+          const subs = getCatSubcategories(cat);
+          return `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+              <div class="flex items-center gap-2 flex-1 min-w-[180px]">
+                <input type="text" value="${cat.name.replace(/"/g,'&quot;')}" data-cat-rename="${cat.id}" class="px-3 py-1.5 text-sm font-extrabold text-slate-900 border border-slate-200 rounded-xl w-52" />
+                <span class="text-[11px] text-slate-400">${(cat.services||[]).length} послуг</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <select data-edit-cat-rro="${cat.id}" class="px-2.5 py-1.5 text-xs font-semibold border border-slate-200 rounded-xl bg-slate-50">${getRroOptionsHtml(cat.rroItemId, 'РРО категорії: за замовчуванням')}</select>
+                ${!coreIds.has(cat.id) ? `<button type="button" data-cat-del="${cat.id}" class="px-2.5 py-1.5 rounded-xl bg-rose-100 text-rose-700 text-xs font-bold">Видалити</button>` : ''}
+              </div>
+            </div>
+            <div class="space-y-2">
+              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Підкатегорії:</div>
+              ${subs.map(sub => {
+                const subRroId = cat.subcatRro && cat.subcatRro[sub];
+                const cnt = (cat.services || []).filter(x => (x.group || 'Загальне') === sub).length;
+                return `<div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
+                  <div class="flex items-center gap-2">
+                    <input type="text" value="${sub.replace(/"/g,'&quot;')}" data-subcat-rename="${cat.id}::${sub.replace(/"/g,'&quot;')}" class="px-2.5 py-1 text-xs font-bold border border-slate-200 rounded-lg bg-white w-48" />
+                    <span class="text-[11px] text-slate-500">${cnt} послуг</span>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <select data-edit-subcat-rro="${cat.id}::${sub.replace(/"/g,'&quot;')}" class="px-2 py-1 text-[11px] font-semibold border border-slate-200 rounded-lg bg-white">${getRroOptionsHtml(subRroId, 'РРО: як у категорії')}</select>
+                    <button type="button" data-subcat-del="${cat.id}::${sub.replace(/"/g,'&quot;')}" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-[11px] font-bold">✕</button>
+                  </div>
+                </div>`;
+              }).join('')}
+              <div class="flex gap-2 pt-1">
+                <input type="text" data-subcat-new-input="${cat.id}" placeholder="Нова підкатегорія..." class="flex-1 px-3 py-1.5 text-xs border border-slate-200 rounded-xl" />
+                <button type="button" data-subcat-add="${cat.id}" class="px-3.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">+ Додати підкатегорію</button>
+              </div>
+            </div>
+          </div>`;
+        }).join('');
+      }
     }
 
     function renderClientReviews() {
@@ -2493,7 +2784,41 @@
 
     document.getElementById('category-cards').addEventListener('click', e => { const c = e.target.closest('.cat-card'); if (!c) return; selectedCategory = c.dataset.cat; selectedStoGroup = 'Усі'; const first = state.categories[selectedCategory].services[0]; selectedServiceIds = first ? [first.id] : []; renderClientAll(); });
     document.getElementById('sto-subfilter').addEventListener('click', e => { const b = e.target.closest('.sgroup-btn'); if (b) { selectedStoGroup = b.dataset.sgroup; renderClientAll(); }});
-    document.getElementById('client-services-grid').addEventListener('click', e => { const b = e.target.closest('.srv-card'); if (!b) return; const id = b.dataset.srv; selectedServiceIds = selectedServiceIds.includes(id) ? selectedServiceIds.filter(x=>x!==id) : [...selectedServiceIds, id]; renderClientAll(); });
+    document.getElementById('client-subcat-grid')?.addEventListener('click', e => { const b = e.target.closest('[data-pick-subcat]'); if (!b) return; selectedStoGroup = b.dataset.pickSubcat; renderClientAll(); });
+    document.getElementById('btn-back-to-subcats')?.addEventListener('click', () => { selectedStoGroup = '__pick__'; renderClientAll(); });
+    document.getElementById('client-services-grid').addEventListener('click', e => {
+      const dec = e.target.closest('[data-qty-dec]');
+      if (dec) {
+        e.stopPropagation();
+        const sid = dec.dataset.qtyDec;
+        const srv = (state.categories[selectedCategory]?.services || []).find(x => x.id === sid);
+        const cur = getServiceQty(srv);
+        selectedServiceQty[sid] = Math.max(1, cur - 1);
+        renderClientAll();
+        return;
+      }
+      const inc = e.target.closest('[data-qty-inc]');
+      if (inc) {
+        e.stopPropagation();
+        const sid = inc.dataset.qtyInc;
+        const srv = (state.categories[selectedCategory]?.services || []).find(x => x.id === sid);
+        const cur = getServiceQty(srv);
+        selectedServiceQty[sid] = Math.min(20, cur + 1);
+        renderClientAll();
+        return;
+      }
+      const b = e.target.closest('.srv-card');
+      if (!b) return;
+      const id = b.dataset.srv;
+      if (selectedServiceIds.includes(id)) {
+        selectedServiceIds = selectedServiceIds.filter(x => x !== id);
+      } else {
+        selectedServiceIds = [...selectedServiceIds, id];
+        const srv = (state.categories[selectedCategory]?.services || []).find(x => x.id === id);
+        if (srv && srv.perWheel && !selectedServiceQty[id]) selectedServiceQty[id] = getServiceQty(srv);
+      }
+      renderClientAll();
+    });
     document.getElementById('date-picker-row').addEventListener('click', e => { const b = e.target.closest('.date-btn'); if (b) { selectedDate = b.dataset.date; renderClientAll(); }});
     document.getElementById('time-slots-grid').addEventListener('click', e => { const b = e.target.closest('.time-btn'); if (b) { selectedTime = b.dataset.time; renderClientAll(); }});
     document.getElementById('bk-phone').addEventListener('input', updateClientSummary);
@@ -2531,7 +2856,7 @@
       }
       const disc = getClientDiscountByPhone(phoneVal), pk = normPhone(phoneVal);
       const carPlate = (document.getElementById('bk-plate')?.value || '').trim().toUpperCase();
-      const booking = { id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: selectedCategory, date: selectedDate, time: selectedTime, durationSlots: slotsNeeded, durationMinutes: totalMins, clientName: nameVal, clientPhone: phoneVal, carModel: carVal, carPlate, notes: (document.getElementById('bk-notes')?.value || '').trim(), discountApplied: disc, status: 'new', services: chosen.map(s => ({ name: s.name, price: s.price, duration: s.duration || 60 })) };
+      const booking = { id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: selectedCategory, date: selectedDate, time: selectedTime, durationSlots: slotsNeeded, durationMinutes: totalMins, clientName: nameVal, clientPhone: phoneVal, carModel: carVal, carPlate, notes: (document.getElementById('bk-notes')?.value || '').trim(), discountApplied: disc, status: 'new', services: chosen.map(s => { const q = getServiceQty(s); return { id: s.id, name: q > 1 ? `${s.name} (${q} шт.)` : s.name, price: (Number(s.price)||0) * q, unitPrice: Number(s.price)||0, qty: q, duration: s.duration || 60, ...(s.rroItemId ? { rroItemId: s.rroItemId } : {}) }; }) };
       state.bookings.unshift(booking);
       state.invoices = state.invoices || [];
       const bkInv = {
@@ -2981,11 +3306,112 @@
     document.getElementById('form-client-book').addEventListener('submit', e => { e.preventDefault(); const key = document.getElementById('cb-phone-key').value; state.clientBooks[key] = { ...(state.clientBooks[key]||{}), discount:Math.min(90,Math.max(0,Number(document.getElementById('cb-discount').value)||0)), tgChatId:document.getElementById('cb-tg-id').value.trim(), password:document.getElementById('cb-password').value.trim(), oil:document.getElementById('cb-oil').value.trim(), oilDate:document.getElementById('cb-oil-date').value, mileage:Number(document.getElementById('cb-mileage').value)||0, nextTo:document.getElementById('cb-next-to').value.trim() }; saveState(); document.getElementById('modal-client-book').classList.add('hidden'); renderAdminClientsTab(); showToastMsg('Збережено!'); });
     document.getElementById('close-cb-modal').addEventListener('click', () => document.getElementById('modal-client-book').classList.add('hidden'));
 
-    document.getElementById('admin-prices-container').addEventListener('change', e => { const p = e.target.closest('.price-input'), n = e.target.closest('.srvname-inp'), dh = e.target.closest('.dur-h-input'), dm = e.target.closest('.dur-m-input'); if (p) { const [c,s] = p.dataset.editPrice.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.price=Math.max(0,Number(p.value)||0); saveState(); } } if (n) { const [c,s] = n.dataset.editSrvname.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.name=n.value.trim(); saveState(); } } if (dh || dm) { const key = (dh ? dh.dataset.editDurh : dm.dataset.editDurm), [c,s] = key.split(':'), srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ const hEl = document.querySelector(`[data-edit-durh="${key}"]`), mEl = document.querySelector(`[data-edit-durm="${key}"]`), mins = Math.max(5, (Number(hEl?.value)||0)*60 + (Number(mEl?.value)||0)); srv.duration = mins; saveState(); showToastMsg('Тривалість оновлено'); } } const catRro = e.target.closest('[data-edit-cat-rro]'); if (catRro) { const cat = state.categories[catRro.dataset.editCatRro]; if (cat) { cat.rroItemId = catRro.value ? Number(catRro.value) : ''; saveState(); showToastMsg('РРО категорії оновлено'); } } const srvRro = e.target.closest('[data-edit-srv-rro]'); if (srvRro) { const [c,s] = srvRro.dataset.editSrvRro.split(':'), srv = state.categories[c]?.services.find(x=>x.id===s); if (srv) { srv.rroItemId = srvRro.value ? Number(srvRro.value) : ''; saveState(); showToastMsg('РРО послуги оновлено'); } } });
+    document.getElementById('admin-prices-container').addEventListener('change', e => { const p = e.target.closest('.price-input'), n = e.target.closest('.srvname-inp'), dh = e.target.closest('.dur-h-input'), dm = e.target.closest('.dur-m-input'); if (p) { const [c,s] = p.dataset.editPrice.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.price=Math.max(0,Number(p.value)||0); saveState(); } } if (n) { const [c,s] = n.dataset.editSrvname.split(':'); const srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ srv.name=n.value.trim(); saveState(); } } if (dh || dm) { const key = (dh ? dh.dataset.editDurh : dm.dataset.editDurm), [c,s] = key.split(':'), srv = state.categories[c]?.services.find(x=>x.id===s); if(srv){ const hEl = document.querySelector(`[data-edit-durh="${key}"]`), mEl = document.querySelector(`[data-edit-durm="${key}"]`), mins = Math.max(5, (Number(hEl?.value)||0)*60 + (Number(mEl?.value)||0)); srv.duration = mins; saveState(); showToastMsg('Тривалість оновлено'); } } const catRro = e.target.closest('[data-edit-cat-rro]'); if (catRro) { const cat = state.categories[catRro.dataset.editCatRro]; if (cat) { cat.rroItemId = catRro.value ? Number(catRro.value) : ''; saveState(); showToastMsg('РРО категорії оновлено'); } } const srvRro = e.target.closest('[data-edit-srv-rro]'); if (srvRro) { const [c,s] = srvRro.dataset.editSrvRro.split(':'), srv = state.categories[c]?.services.find(x=>x.id===s); if (srv) { srv.rroItemId = srvRro.value ? Number(srvRro.value) : ''; saveState(); showToastMsg('РРО послуги оновлено'); } } const srvGrp = e.target.closest('[data-edit-srvgroup]'); if (srvGrp) { const [c,s] = srvGrp.dataset.editSrvgroup.split(':'), srv = state.categories[c]?.services.find(x=>x.id===s); if (srv) { srv.group = srvGrp.value; saveState(); showToastMsg('Підкатегорію оновлено'); } } const pw = e.target.closest('[data-edit-perwheel]'); if (pw) { const [c,s] = pw.dataset.editPerwheel.split(':'), srv = state.categories[c]?.services.find(x=>x.id===s); if (srv) { srv.perWheel = !!pw.checked; saveState(); showToastMsg(srv.perWheel ? 'Увімкнено вибір кількості коліс/шт.' : 'Вимкнено вибір кількості'); } } });
+    document.getElementById('btn-prices-sub-services')?.addEventListener('click', () => switchAdminPricesSubTab('services'));
+    document.getElementById('btn-prices-sub-cats')?.addEventListener('click', () => switchAdminPricesSubTab('cats'));
+    document.getElementById('ns-cat')?.addEventListener('change', () => populateNewServiceCatAndSubcat(document.getElementById('ns-cat').value));
+    document.getElementById('form-add-category')?.addEventListener('submit', e => {
+      e.preventDefault();
+      const name = (document.getElementById('new-cat-name')?.value || '').trim();
+      if (!name) return;
+      const rroId = document.getElementById('new-cat-rro')?.value;
+      const id = 'cat_' + Date.now();
+      state.categories[id] = { id, name, icon: 'wrench', capacity: 1, subcategories: ['Загальне'], services: [], ...(rroId ? { rroItemId: Number(rroId) } : {}) };
+      saveState(); e.target.reset(); renderAdmin(); showToastMsg('Категорію створено!');
+    });
+    document.getElementById('admin-cats-subcats-container')?.addEventListener('change', e => {
+      const cr = e.target.closest('[data-cat-rename]');
+      if (cr) { const cat = state.categories[cr.dataset.catRename]; const nv = cr.value.trim(); if (cat && nv) { cat.name = nv; saveState(); renderAdmin(); showToastMsg('Назву категорії оновлено'); } return; }
+      const crro = e.target.closest('[data-edit-cat-rro]');
+      if (crro) { const cat = state.categories[crro.dataset.editCatRro]; if (cat) { cat.rroItemId = crro.value ? Number(crro.value) : ''; saveState(); showToastMsg('РРО категорії оновлено'); } return; }
+      const sr = e.target.closest('[data-subcat-rename]');
+      if (sr) {
+        const [cid, oldSub] = sr.dataset.subcatRename.split('::');
+        const nv = sr.value.trim(), cat = state.categories[cid];
+        if (cat && nv && nv !== oldSub) {
+          cat.subcategories = getCatSubcategories(cat).map(x => x === oldSub ? nv : x);
+          (cat.services || []).forEach(s => { if ((s.group || 'Загальне') === oldSub) s.group = nv; });
+          if (cat.subcatRro && cat.subcatRro[oldSub]) { cat.subcatRro[nv] = cat.subcatRro[oldSub]; delete cat.subcatRro[oldSub]; }
+          saveState(); renderAdmin(); showToastMsg('Підкатегорію перейменовано');
+        }
+        return;
+      }
+      const srro = e.target.closest('[data-edit-subcat-rro]');
+      if (srro) {
+        const [cid, sub] = srro.dataset.editSubcatRro.split('::');
+        const cat = state.categories[cid];
+        if (cat) {
+          cat.subcatRro = cat.subcatRro || {};
+          if (srro.value) cat.subcatRro[sub] = Number(srro.value); else delete cat.subcatRro[sub];
+          saveState(); showToastMsg('РРО підкатегорії оновлено');
+        }
+      }
+    });
+    document.getElementById('admin-cats-subcats-container')?.addEventListener('click', e => {
+      const cdel = e.target.closest('[data-cat-del]');
+      if (cdel) {
+        const cid = cdel.dataset.catDel;
+        if (confirm('Видалити категорію та всі її послуги?')) { delete state.categories[cid]; saveState(); renderAdmin(); }
+        return;
+      }
+      const sadd = e.target.closest('[data-subcat-add]');
+      if (sadd) {
+        const cid = sadd.dataset.subcatAdd;
+        const inp = document.querySelector(`[data-subcat-new-input="${cid}"]`);
+        const val = (inp?.value || '').trim();
+        const cat = state.categories[cid];
+        if (cat && val) {
+          cat.subcategories = getCatSubcategories(cat);
+          if (!cat.subcategories.includes(val)) cat.subcategories.push(val);
+          saveState(); renderAdmin(); showToastMsg('Підкатегорію додано');
+        }
+        return;
+      }
+      const sdel = e.target.closest('[data-subcat-del]');
+      if (sdel) {
+        const [cid, sub] = sdel.dataset.subcatDel.split('::');
+        const cat = state.categories[cid];
+        if (!cat) return;
+        const cnt = (cat.services || []).filter(x => (x.group || 'Загальне') === sub).length;
+        if (cnt > 0 && !confirm(`У підкатегорії "${sub}" є ${cnt} послуг. Видалити її (послуги перейдуть у Загальне)?`)) return;
+        cat.subcategories = getCatSubcategories(cat).filter(x => x !== sub);
+        (cat.services || []).forEach(s => { if ((s.group || 'Загальне') === sub) s.group = cat.subcategories[0] || 'Загальне'; });
+        if (!cat.subcategories.length) cat.subcategories = ['Загальне'];
+        saveState(); renderAdmin();
+      }
+    });
+    document.getElementById('admin-rro-hierarchy-list')?.addEventListener('change', e => {
+      const cr = e.target.closest('[data-rro-cat-rename]');
+      if (cr) { const cat = state.categories[cr.dataset.rroCatRename]; const nv = cr.value.trim(); if (cat && nv) { cat.name = nv; saveState(); renderAdmin(); showToastMsg('Категорію оновлено'); } return; }
+      const cb = e.target.closest('[data-rro-cat-bind]');
+      if (cb) { const cat = state.categories[cb.dataset.rroCatBind]; if (cat) { cat.rroItemId = cb.value ? Number(cb.value) : ''; saveState(); showToastMsg('РРО категорії оновлено'); } return; }
+      const sr = e.target.closest('[data-rro-sub-rename]');
+      if (sr) {
+        const [cid, oldSub] = sr.dataset.rroSubRename.split('::');
+        const nv = sr.value.trim(), cat = state.categories[cid];
+        if (cat && nv && nv !== oldSub) {
+          cat.subcategories = getCatSubcategories(cat).map(x => x === oldSub ? nv : x);
+          (cat.services || []).forEach(s => { if ((s.group || 'Загальне') === oldSub) s.group = nv; });
+          if (cat.subcatRro && cat.subcatRro[oldSub]) { cat.subcatRro[nv] = cat.subcatRro[oldSub]; delete cat.subcatRro[oldSub]; }
+          saveState(); renderAdmin(); showToastMsg('Підкатегорію оновлено');
+        }
+        return;
+      }
+      const sb = e.target.closest('[data-rro-sub-bind]');
+      if (sb) {
+        const [cid, sub] = sb.dataset.rroSubBind.split('::');
+        const cat = state.categories[cid];
+        if (cat) {
+          cat.subcatRro = cat.subcatRro || {};
+          if (sb.value) cat.subcatRro[sub] = Number(sb.value); else delete cat.subcatRro[sub];
+          saveState(); showToastMsg('РРО підкатегорії оновлено');
+        }
+      }
+    });
     document.getElementById('admin-prices-container').addEventListener('click', e => { const d = e.target.closest('[data-del-price]'); if (!d) return; const [c,s] = d.dataset.delPrice.split(':'); state.categories[c].services = state.categories[c].services.filter(x=>x.id!==s); saveState(); renderAdmin(); });
-    document.getElementById('btn-add-price-item').addEventListener('click', () => { document.getElementById('form-new-service').reset(); const rroSel = document.getElementById('ns-rro-item'); if (rroSel) rroSel.innerHTML = getRroOptionsHtml('', 'РРО: як у категорії / авто'); document.getElementById('modal-new-service').classList.remove('hidden'); });
+    document.getElementById('btn-add-price-item').addEventListener('click', () => { document.getElementById('form-new-service').reset(); populateNewServiceCatAndSubcat(); const rroSel = document.getElementById('ns-rro-item'); if (rroSel) rroSel.innerHTML = getRroOptionsHtml('', 'РРО: як у підкатегорії / категорії'); document.getElementById('modal-new-service').classList.remove('hidden'); });
     document.getElementById('close-new-srv').addEventListener('click', () => document.getElementById('modal-new-service').classList.add('hidden'));
-    document.getElementById('form-new-service').addEventListener('submit', e => { e.preventDefault(); const c = document.getElementById('ns-cat').value; const nsRro = document.getElementById('ns-rro-item')?.value; state.categories[c].services.push({ id:'srv_'+Date.now(), group:document.getElementById('ns-group').value.trim()||state.categories[c].name, name:document.getElementById('ns-name').value.trim(), price:Number(document.getElementById('ns-price').value)||0, duration:Math.max(5, (Number(document.getElementById('ns-dur-h').value)||0)*60 + (Number(document.getElementById('ns-dur-m').value)||0)), ...(nsRro ? { rroItemId: Number(nsRro) } : {}) }); saveState(); document.getElementById('modal-new-service').classList.add('hidden'); renderAdmin(); });
+    document.getElementById('form-new-service').addEventListener('submit', e => { e.preventDefault(); const c = document.getElementById('ns-cat').value; const nsRro = document.getElementById('ns-rro-item')?.value; const nsPw = !!document.getElementById('ns-per-wheel')?.checked; state.categories[c].services.push({ id:'srv_'+Date.now(), group:document.getElementById('ns-group').value||state.categories[c].name, name:document.getElementById('ns-name').value.trim(), price:Number(document.getElementById('ns-price').value)||0, duration:Math.max(5, (Number(document.getElementById('ns-dur-h').value)||0)*60 + (Number(document.getElementById('ns-dur-m').value)||0)), ...(nsPw ? { perWheel: true } : {}), ...(nsRro ? { rroItemId: Number(nsRro) } : {}) }); saveState(); document.getElementById('modal-new-service').classList.add('hidden'); renderAdmin(); showToastMsg('Послугу додано!'); });
     document.getElementById('form-add-news').addEventListener('submit', e => { e.preventDefault(); state.news = state.news || []; const title = document.getElementById('news-title').value.trim(), body = document.getElementById('news-body').value.trim(), sendTg = document.getElementById('news-send-tg').checked; state.news.unshift({ id:'nw_'+Date.now(), type:document.getElementById('news-type').value, title, body, date:upcomingDates[0].iso }); saveState(); if (sendTg) { const chatIds = Object.values(state.clientBooks || {}).map(c => c.tgChatId).filter(Boolean); if (chatIds.length && window.sendTgBroadcast) window.sendTgBroadcast(chatIds, `🔥 ${title}\n${body}`); } e.target.reset(); renderAdminNewsTab(); showToastMsg('Опубліковано!'); });
     document.getElementById('admin-news-list').addEventListener('click', e => { const d = e.target.closest('[data-del-news]'); if (!d) return; state.news = state.news.filter(x=>x.id!==d.dataset.delNews); saveState(); renderAdminNewsTab(); });
 
