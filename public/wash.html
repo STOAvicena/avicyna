@@ -1283,11 +1283,19 @@
     let loggedStaff = { sto: '', tire: '', wash: '' };
     let staffFilter = 'all';
     let selectedCategory = 'sto', selectedStoGroup = '__pick__', selectedServiceIds = [], selectedServiceQty = {};
-    function getServiceQty(srv) {
-      if (!srv || !srv.perWheel) return 1;
+    function isPerWheelService(srv, catId) {
+      if (!srv) return false;
+      if (srv.perWheel === false) return false;
+      if (srv.perWheel === true) return true;
+      if (/\b1\s*(од|шт|кол)|за\s*(1\s*)?(колесо|одиницю|од\.?|шт\.?)/i.test(srv.name || '')) return true;
+      if (catId === 'tire' && !/4\s*кол|комплект/i.test(srv.name || '')) return true;
+      return false;
+    }
+    function getServiceQty(srv, catId) {
+      if (!isPerWheelService(srv, catId || selectedCategory)) return 1;
       const q = Number(selectedServiceQty[srv.id]);
       if (q >= 1) return q;
-      return /прокол|латка|камер/i.test(srv.name || '') ? 1 : 4;
+      return /прокол|латка|камер|борт|шнур|гриб|1\s*од|1\s*шт|ремонт/i.test(srv.name || '') ? 1 : 4;
     }
     function sortServicesCheapestFirst(list, catId) {
       return [...(list || [])].sort((a, b) => {
@@ -1495,7 +1503,7 @@
       const subs = getCatSubcategories(cat);
       const validGroups = ['Усі', ...subs];
       if (selectedStoGroup !== '__pick__' && !validGroups.includes(selectedStoGroup)) {
-        selectedStoGroup = subs.length === 1 ? subs[0] : '__pick__';
+        selectedStoGroup = subs.length === 0 ? 'Усі' : '__pick__';
       }
       if (chosenBadgeEl) {
         if (selectedServiceIds.length > 0) {
@@ -1544,17 +1552,18 @@
         );
         srvGridEl.innerHTML = list.length ? list.map(srv => {
           const chk = selectedServiceIds.includes(srv.id);
-          const qty = getServiceQty(srv);
+          const pw = isPerWheelService(srv, selectedCategory);
+          const qty = getServiceQty(srv, selectedCategory);
           const linePrice = (Number(srv.price) || 0) * qty;
           return `<div role="button" tabindex="0" data-srv="${srv.id}" class="srv-card cursor-pointer text-left p-3 rounded-xl border flex flex-col gap-2 ${chk ? 'bg-amber-500/10 border-amber-500' : 'bg-slate-950/60 border-white/10'}">
             <div class="flex items-start justify-between gap-2">
               <div>
                 <div class="text-xs sm:text-sm font-semibold text-white">${srv.name}</div>
-                <div class="text-[11px] text-slate-400 mt-0.5">${formatHours(srv.duration)} · <span class="font-bold text-amber-400">${srv.price > 0 ? (srv.perWheel ? `${srv.price} грн/шт.` + (chk && qty > 1 ? ` (${linePrice} грн)` : '') : `${srv.price} грн`) : 'За домовленістю'}</span></div>
+                <div class="text-[11px] text-slate-400 mt-0.5">${formatHours(srv.duration)} · <span class="font-bold text-amber-400">${srv.price > 0 ? (pw ? `${srv.price} грн/шт.` + (chk && qty > 1 ? ` (${linePrice} грн)` : '') : `${srv.price} грн`) : 'За домовленістю'}</span></div>
               </div>
               <div class="w-5 h-5 rounded-md border flex items-center justify-center shrink-0 ${chk ? 'bg-amber-500 border-amber-500 text-slate-950' : 'border-white/25'}">${chk ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}</div>
             </div>
-            ${srv.perWheel && chk ? `<div class="flex items-center justify-between pt-1.5 border-t border-white/10" onclick="event.stopPropagation()">
+            ${pw && chk ? `<div class="flex items-center justify-between pt-1.5 border-t border-white/10" onclick="event.stopPropagation()">
               <span class="text-[11px] font-bold text-slate-300">Кількість коліс / шт.:</span>
               <div class="flex items-center gap-1.5">
                 <button type="button" data-qty-dec="${srv.id}" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-sm flex items-center justify-center">−</button>
@@ -1588,7 +1597,7 @@
 
     function updateClientSummary() {
       const cat = state.categories[selectedCategory], chosen = cat.services.filter(s => selectedServiceIds.includes(s.id));
-      const rawTotal = chosen.reduce((s, x) => s + (Number(x.price||0) * getServiceQty(x)), 0);
+      const rawTotal = chosen.reduce((s, x) => s + (Number(x.price||0) * getServiceQty(x, selectedCategory)), 0);
       const totalMins = chosen.reduce((s, x) => s + (Number(x.duration)||60), 0);
       const disc = getClientDiscountByPhone(document.getElementById('bk-phone').value);
       const finalTotal = disc > 0 ? Math.round(rawTotal * (1 - disc / 100)) : rawTotal;
@@ -2357,7 +2366,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-1.5 shrink-0">
               <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[10px] font-bold text-slate-600 cursor-pointer" title="Клієнт обирає кількість коліс / шт.">
-                <input type="checkbox" data-edit-perwheel="${cat.id}:${srv.id}" ${srv.perWheel ? 'checked' : ''} class="w-3.5 h-3.5 accent-amber-500" />
+                <input type="checkbox" data-edit-perwheel="${cat.id}:${srv.id}" ${isPerWheelService(srv, cat.id) ? 'checked' : ''} class="w-3.5 h-3.5 accent-amber-500" />
                 <span>×Кільк.</span>
               </label>
               <select data-edit-srv-rro="${cat.id}:${srv.id}" title="Позиція РРО для послуги" class="px-2 py-1.5 text-[11px] font-semibold border border-slate-200 rounded-lg bg-white text-slate-700 max-w-[160px]">${getRroOptionsHtml(srv.rroItemId, 'РРО: як у категорії')}</select>
@@ -2606,7 +2615,7 @@
       showToastMsg('Відповідь надіслано клієнту!');
     });
 
-    document.getElementById('category-cards').addEventListener('click', e => { const c = e.target.closest('.cat-card'); if (!c) return; selectedCategory = c.dataset.cat; selectedStoGroup = 'Усі'; const first = state.categories[selectedCategory].services[0]; selectedServiceIds = first ? [first.id] : []; renderClientAll(); });
+    document.getElementById('category-cards').addEventListener('click', e => { const c = e.target.closest('.cat-card'); if (!c) return; selectedCategory = c.dataset.cat; selectedStoGroup = '__pick__'; selectedServiceIds = []; selectedServiceQty = {}; renderClientAll(); });
     document.getElementById('sto-subfilter').addEventListener('click', e => { const b = e.target.closest('.sgroup-btn'); if (b) { selectedStoGroup = b.dataset.sgroup; renderClientAll(); }});
     document.getElementById('client-subcat-grid')?.addEventListener('click', e => { const b = e.target.closest('[data-pick-subcat]'); if (!b) return; selectedStoGroup = b.dataset.pickSubcat; renderClientAll(); });
     document.getElementById('btn-back-to-subcats')?.addEventListener('click', () => { selectedStoGroup = '__pick__'; renderClientAll(); });
@@ -2616,7 +2625,7 @@
         e.stopPropagation();
         const sid = dec.dataset.qtyDec;
         const srv = (state.categories[selectedCategory]?.services || []).find(x => x.id === sid);
-        const cur = getServiceQty(srv);
+        const cur = getServiceQty(srv, selectedCategory);
         selectedServiceQty[sid] = Math.max(1, cur - 1);
         renderClientAll();
         return;
@@ -2626,7 +2635,7 @@
         e.stopPropagation();
         const sid = inc.dataset.qtyInc;
         const srv = (state.categories[selectedCategory]?.services || []).find(x => x.id === sid);
-        const cur = getServiceQty(srv);
+        const cur = getServiceQty(srv, selectedCategory);
         selectedServiceQty[sid] = Math.min(20, cur + 1);
         renderClientAll();
         return;
@@ -2639,7 +2648,7 @@
       } else {
         selectedServiceIds = [...selectedServiceIds, id];
         const srv = (state.categories[selectedCategory]?.services || []).find(x => x.id === id);
-        if (srv && srv.perWheel && !selectedServiceQty[id]) selectedServiceQty[id] = getServiceQty(srv);
+        if (srv && isPerWheelService(srv, selectedCategory) && !selectedServiceQty[id]) selectedServiceQty[id] = getServiceQty(srv, selectedCategory);
       }
       renderClientAll();
     });
@@ -2680,7 +2689,7 @@
       }
       const disc = getClientDiscountByPhone(phoneVal), pk = normPhone(phoneVal);
       const carPlate = (document.getElementById('bk-plate')?.value || '').trim().toUpperCase();
-      const booking = { id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: selectedCategory, date: selectedDate, time: selectedTime, durationSlots: slotsNeeded, durationMinutes: totalMins, clientName: nameVal, clientPhone: phoneVal, carModel: carVal, carPlate, notes: (document.getElementById('bk-notes')?.value || '').trim(), discountApplied: disc, status: 'new', services: chosen.map(s => { const q = getServiceQty(s); return { id: s.id, name: q > 1 ? `${s.name} (${q} шт.)` : s.name, price: (Number(s.price)||0) * q, unitPrice: Number(s.price)||0, qty: q, duration: s.duration || 60, ...(s.rroItemId ? { rroItemId: s.rroItemId } : {}) }; }) };
+      const booking = { id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: selectedCategory, date: selectedDate, time: selectedTime, durationSlots: slotsNeeded, durationMinutes: totalMins, clientName: nameVal, clientPhone: phoneVal, carModel: carVal, carPlate, notes: (document.getElementById('bk-notes')?.value || '').trim(), discountApplied: disc, status: 'new', services: chosen.map(s => { const q = getServiceQty(s, selectedCategory); return { id: s.id, name: q > 1 ? `${s.name} (${q} шт.)` : s.name, price: (Number(s.price)||0) * q, unitPrice: Number(s.price)||0, qty: q, duration: s.duration || 60, ...(s.rroItemId ? { rroItemId: s.rroItemId } : {}) }; }) };
       state.bookings.unshift(booking);
       state.invoices = state.invoices || [];
       const bkInv = {
