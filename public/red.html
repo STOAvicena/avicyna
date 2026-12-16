@@ -2549,78 +2549,153 @@
       grpSel.innerHTML = subs.map(g => `<option value="${g.replace(/"/g,'&quot;')}">${g}</option>`).join('');
       if (subcatOverride && subs.includes(subcatOverride)) grpSel.value = subcatOverride;
     }
+    let adminPriceCat = '', adminPriceSub = '';
     function renderAdminPricesTab() {
       ensureServiceData();
       switchAdminPricesSubTab(adminPricesSubTab);
       const newCatRro = document.getElementById('new-cat-rro');
       if (newCatRro) newCatRro.innerHTML = getRroOptionsHtml('', 'РРО: за замовчуванням');
-      document.getElementById('admin-prices-container').innerHTML = Object.values(state.categories).map(cat => {
-        const subs = getCatSubcategories(cat);
-        const sortedSrvs = sortServicesCheapestFirst(cat.services || [], cat.id);
-        return `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-2"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2"><h3 class="font-extrabold text-sm text-slate-900">${cat.name}</h3><select data-edit-cat-rro="${cat.id}" title="Позиція РРО для всієї категорії" class="px-2.5 py-1 text-[11px] font-semibold border border-slate-200 rounded-lg bg-slate-50 text-slate-700 max-w-xs">${getRroOptionsHtml(cat.rroItemId, 'РРО категорії: авто / за замовчуванням')}</select></div>${sortedSrvs.map(srv => {
-          const tot = Math.max(5, Number(srv.duration) || 60), hh = Math.floor(tot / 60), mm = tot % 60;
-          return `<div class="py-2 flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-slate-50 last:border-0">
-            <div class="flex flex-1 items-center gap-1.5 min-w-0">
-              <input type="text" value="${srv.name.replace(/"/g,'&quot;')}" data-edit-srvname="${cat.id}:${srv.id}" class="srvname-inp flex-1 min-w-[140px] px-2.5 py-1.5 text-xs font-semibold border border-slate-200 rounded-lg" />
-              <select data-edit-srvgroup="${cat.id}:${srv.id}" title="Підкатегорія" class="px-2 py-1.5 text-[11px] font-semibold border border-slate-200 rounded-lg bg-slate-50 text-slate-700 max-w-[140px]">${subs.map(g => `<option value="${g.replace(/"/g,'&quot;')}" ${(srv.group||'Загальне')===g?'selected':''}>${g}</option>`).join('')}</select>
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5 shrink-0">
-              <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[10px] font-bold text-slate-600 cursor-pointer" title="Клієнт обирає кількість коліс / шт.">
-                <input type="checkbox" data-edit-perwheel="${cat.id}:${srv.id}" ${isPerWheelService(srv, cat.id) ? 'checked' : ''} class="w-3.5 h-3.5 accent-amber-500" />
-                <span>×Кільк.</span>
-              </label>
-              <select data-edit-srv-rro="${cat.id}:${srv.id}" title="Позиція РРО для послуги" class="px-2 py-1.5 text-[11px] font-semibold border border-slate-200 rounded-lg bg-white text-slate-700 max-w-[160px]">${getRroOptionsHtml(srv.rroItemId, 'РРО: як у категорії')}</select>
-              <input type="number" min="0" max="24" value="${hh}" data-edit-durh="${cat.id}:${srv.id}" class="dur-h-input w-11 px-1 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">г</span>
-              <input type="number" min="0" max="59" step="5" value="${mm}" data-edit-durm="${cat.id}:${srv.id}" class="dur-m-input w-11 px-1 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">хв</span>
-              <input type="number" min="0" value="${srv.price}" data-edit-price="${cat.id}:${srv.id}" class="price-input w-18 px-2 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">грн</span>
-              <button data-del-price="${cat.id}:${srv.id}" class="p-1.5 text-slate-400 hover:text-rose-600"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
-            </div>
-          </div>`;
-        }).join('')}</div>`;
-      }).join('');
+      const box = document.getElementById('admin-prices-container');
+      const allCats = Object.values(state.categories || {});
+      if (adminPriceCat && !state.categories[adminPriceCat]) { adminPriceCat = ''; adminPriceSub = ''; }
 
-      const catsBox = document.getElementById('admin-cats-subcats-container');
-      if (catsBox) {
-        const coreIds = new Set(['tire', 'wash', 'sto']);
-        catsBox.innerHTML = Object.values(state.categories).map(cat => {
-          const subs = getCatSubcategories(cat);
-          return `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
-              <div class="flex items-center gap-2 flex-1 min-w-[180px]">
-                <input type="text" value="${cat.name.replace(/"/g,'&quot;')}" data-cat-rename="${cat.id}" class="px-3 py-1.5 text-sm font-extrabold text-slate-900 border border-slate-200 rounded-xl w-52" />
-                <span class="text-[11px] text-slate-400">${(cat.services||[]).length} послуг</span>
-              </div>
-              <div class="flex items-center gap-2">
-                <select data-edit-cat-rro="${cat.id}" class="px-2.5 py-1.5 text-xs font-semibold border border-slate-200 rounded-xl bg-slate-50">${getRroOptionsHtml(cat.rroItemId, 'РРО категорії: за замовчуванням')}</select>
-                ${!coreIds.has(cat.id) ? `<button type="button" data-cat-del="${cat.id}" class="px-2.5 py-1.5 rounded-xl bg-rose-100 text-rose-700 text-xs font-bold">Видалити</button>` : ''}
-              </div>
-            </div>
-            <div class="space-y-2">
-              <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500">Підкатегорії:</div>
-              ${subs.map(sub => {
-                const subRroId = cat.subcatRro && cat.subcatRro[sub];
-                const cnt = (cat.services || []).filter(x => (x.group || 'Загальне') === sub).length;
-                return `<div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50 p-2 rounded-xl border border-slate-200">
-                  <div class="flex items-center gap-2">
-                    <input type="text" value="${sub.replace(/"/g,'&quot;')}" data-subcat-rename="${cat.id}::${sub.replace(/"/g,'&quot;')}" class="px-2.5 py-1 text-xs font-bold border border-slate-200 rounded-lg bg-white w-48" />
-                    <span class="text-[11px] text-slate-500">${cnt} послуг</span>
-                  </div>
-                  <div class="flex items-center gap-1.5">
-                    <select data-edit-subcat-rro="${cat.id}::${sub.replace(/"/g,'&quot;')}" class="px-2 py-1 text-[11px] font-semibold border border-slate-200 rounded-lg bg-white">${getRroOptionsHtml(subRroId, 'РРО: як у категорії')}</select>
-                    <button type="button" data-subcat-del="${cat.id}::${sub.replace(/"/g,'&quot;')}" class="px-2 py-1 rounded-lg bg-rose-100 text-rose-700 text-[11px] font-bold">✕</button>
-                  </div>
-                </div>`;
-              }).join('')}
-              <div class="flex gap-2 pt-1">
-                <input type="text" data-subcat-new-input="${cat.id}" placeholder="Нова підкатегорія..." class="flex-1 px-3 py-1.5 text-xs border border-slate-200 rounded-xl" />
-                <button type="button" data-subcat-add="${cat.id}" class="px-3.5 py-1.5 rounded-xl bg-amber-500 text-slate-950 font-bold text-xs">+ Додати підкатегорію</button>
-              </div>
-            </div>
-          </div>`;
-        }).join('');
+      // Крок 1: Одразу вибір категорій (без довгого списку)
+      if (!adminPriceCat) {
+        box.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="text-xs font-bold text-slate-500">Крок 1. Оберіть категорію послуг:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">${allCats.map(c => {
+            const subs = getCatSubcategories(c);
+            return `<div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50 hover:border-amber-400 hover:bg-amber-50/40 transition flex flex-col gap-2">
+              <button type="button" data-admin-price-cat="${c.id}" class="text-left flex items-center justify-between gap-2 w-full">
+                <div>
+                  <div class="font-extrabold text-sm text-slate-900">${c.name}</div>
+                  <div class="text-[11px] text-slate-500 mt-0.5">${subs.length} підкатегорій · ${(c.services||[]).length} послуг</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white text-[11px] font-bold">Відкрити →</span>
+              </button>
+              <select data-edit-cat-rro="${c.id}" title="Позиція РРО для всієї категорії" class="w-full px-2.5 py-1.5 text-[11px] font-semibold border border-slate-200 rounded-lg bg-white text-slate-700">${getRroOptionsHtml(c.rroItemId, 'РРО категорії: авто / за замовчуванням')}</select>
+            </div>`;
+          }).join('')}</div>
+        </div>`;
+        return;
       }
-    }
 
+      const cat = state.categories[adminPriceCat];
+      const subs = getCatSubcategories(cat);
+      if (adminPriceSub && adminPriceSub !== 'Усі' && !subs.includes(adminPriceSub)) adminPriceSub = '';
+
+      // Крок 2: Вибір підкатегорії обраної категорії
+      if (!adminPriceSub) {
+        box.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+            <div class="flex items-center gap-2">
+              <button type="button" data-admin-price-back="cats" class="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-bold">← Категорії</button>
+              <h3 class="font-extrabold text-sm text-slate-900">${cat.name}</h3>
+            </div>
+            <select data-edit-cat-rro="${cat.id}" title="Позиція РРО для всієї категорії" class="px-2.5 py-1.5 text-[11px] font-semibold border border-slate-200 rounded-lg bg-slate-50 text-slate-700 max-w-xs">${getRroOptionsHtml(cat.rroItemId, 'РРО категорії: авто / за замовчуванням')}</select>
+          </div>
+          <div class="text-xs font-bold text-slate-500">Крок 2. Оберіть підкатегорію:</div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">${subs.map(g => {
+            const cnt = (cat.services || []).filter(s => (s.group || 'Загальне') === g).length;
+            return `<button type="button" data-admin-price-sub="${g.replace(/"/g,'&quot;')}" class="p-3 rounded-xl border border-slate-200 bg-slate-50 hover:border-amber-400 hover:bg-amber-50/40 text-left flex items-center justify-between gap-2 transition">
+              <div>
+                <div class="font-bold text-xs text-slate-900">${g}</div>
+                <div class="text-[11px] text-slate-500">${cnt} послуг</div>
+              </div>
+              <span class="text-xs font-bold text-amber-600">→</span>
+            </button>`;
+          }).join('')}<button type="button" data-admin-price-sub="Усі" class="p-3 rounded-xl border border-dashed border-slate-300 bg-white hover:bg-slate-50 text-left flex items-center justify-between gap-2 transition">
+            <div>
+              <div class="font-bold text-xs text-slate-700">Усі послуги категорії</div>
+              <div class="text-[11px] text-slate-400">${(cat.services||[]).length} послуг</div>
+            </div>
+            <span class="text-xs font-bold text-slate-500">→</span>
+          </button></div>
+        </div>`;
+        return;
+      }
+
+      // Крок 3: Послуги обраної підкатегорії
+      const filteredSrvs = (cat.services || []).filter(s => adminPriceSub === 'Усі' || (s.group || 'Загальне') === adminPriceSub);
+      const sortedSrvs = sortServicesCheapestFirst(filteredSrvs, cat.id);
+      const rowsHtml = sortedSrvs.length ? sortedSrvs.map(srv => {
+        const tot = Math.max(5, Number(srv.duration) || 60), hh = Math.floor(tot / 60), mm = tot % 60;
+        return `<div class="py-2 flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-slate-50 last:border-0">
+          <div class="flex flex-1 items-center gap-1.5 min-w-0">
+            <input type="text" value="${srv.name.replace(/"/g,'&quot;')}" data-edit-srvname="${cat.id}:${srv.id}" class="srvname-inp flex-1 min-w-[140px] px-2.5 py-1.5 text-xs font-semibold border border-slate-200 rounded-lg" />
+            <select data-edit-srvgroup="${cat.id}:${srv.id}" title="Підкатегорія" class="px-2 py-1.5 text-[11px] font-semibold border border-slate-200 rounded-lg bg-slate-50 text-slate-700 max-w-[140px]">${subs.map(g => `<option value="${g.replace(/"/g,'&quot;')}" ${(srv.group||'Загальне')===g?'selected':''}>${g}</option>`).join('')}</select>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[10px] font-bold text-slate-600 cursor-pointer" title="Клієнт обирає кількість коліс / шт.">
+              <input type="checkbox" data-edit-perwheel="${cat.id}:${srv.id}" ${isPerWheelService(srv, cat.id) ? 'checked' : ''} class="w-3.5 h-3.5 accent-amber-500" />
+              <span>×Кільк.</span>
+            </label>
+            <select data-edit-srv-rro="${cat.id}:${srv.id}" title="Позиція РРО для послуги" class="px-2 py-1.5 text-[11px] font-semibold border border-slate-200 rounded-lg bg-white text-slate-700 max-w-[160px]">${getRroOptionsHtml(srv.rroItemId, 'РРО: як у категорії')}</select>
+            <input type="number" min="0" max="24" value="${hh}" data-edit-durh="${cat.id}:${srv.id}" class="dur-h-input w-11 px-1 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">г</span>
+            <input type="number" min="0" max="59" step="5" value="${mm}" data-edit-durm="${cat.id}:${srv.id}" class="dur-m-input w-11 px-1 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">хв</span>
+            <input type="number" min="0" value="${srv.price}" data-edit-price="${cat.id}:${srv.id}" class="price-input w-18 px-2 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">грн</span>
+            <button data-del-price="${cat.id}:${srv.id}" class="p-1.5 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        </div>`;
+      }).join('') : '<div class="py-4 text-center text-xs text-slate-400">У цій підкатегорії ще немає послуг</div>';
+      box.innerHTML = `<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" data-admin-price-back="cats" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold">← Категорії</button>
+            <button type="button" data-admin-price-back="subs" class="px-2.5 py-1.5 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-bold">← Підкатегорії</button>
+            <h3 class="font-extrabold text-sm text-slate-900">${cat.name} → <span class="text-amber-600">${adminPriceSub}</span></h3>
+          </div>
+          <select data-edit-cat-rro="${cat.id}" title="Позиція РРО для всієї категорії" class="px-2.5 py-1 text-[11px] font-semibold border border-slate-200 rounded-lg bg-slate-50 text-slate-700 max-w-xs">${getRroOptionsHtml(cat.rroItemId, 'РРО категорії: авто / за замовчуванням')}</select>
+        </div>
+        <div class="pt-1">${rowsHtml}</div>
+      </div>`;
+    }
+    function renderAdminPricesTab() {
+      ensureServiceData();
+      switchAdminPricesSubTab(adminPricesSubTab);
+      const newCatRro = document.getElementById('new-cat-rro');
+      if (newCatRro) newCatRro.innerHTML = getRroOptionsHtml('', 'РРО: за замовчуванням');
+      const allCats = Object.values(state.categories || {});
+      if (!state.categories[adminPriceCat]) adminPriceCat = allCats[0]?.id || 'sto';
+      const cat = state.categories[adminPriceCat];
+      if (!cat) { document.getElementById('admin-prices-container').innerHTML = ''; return; }
+      const subs = getCatSubcategories(cat);
+      if (adminPriceSub !== 'Усі' && !subs.includes(adminPriceSub)) {
+        adminPriceSub = subs[0] || 'Усі';
+      }
+      const catBar = `<div class="flex flex-wrap gap-1.5 pb-1">${allCats.map(c => {
+        const act = c.id === cat.id;
+        return `<button type="button" data-admin-price-cat="${c.id}" class="px-3.5 py-2 rounded-xl text-xs font-extrabold border transition ${act ? 'bg-slate-900 text-white border-slate-900 shadow-xs' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-100'}">${c.name} <span class="opacity-70">(${(c.services||[]).length})</span></button>`;
+      }).join('')}</div>`;
+      const subBar = `<div class="flex flex-wrap gap-1.5 pt-1">${subs.map(g => {
+        const cnt = (cat.services || []).filter(s => (s.group || 'Загальне') === g).length;
+        const act = adminPriceSub === g;
+        return `<button type="button" data-admin-price-sub="${g.replace(/"/g,'&quot;')}" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${act ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-slate-50 text-slate-700 border-slate-200 hover:bg-slate-100'}">${g} <span class="opacity-70">(${cnt})</span></button>`;
+      }).join('')}<button type="button" data-admin-price-sub="Усі" class="px-3 py-1.5 rounded-lg text-xs font-bold border transition ${adminPriceSub === 'Усі' ? 'bg-amber-500 text-slate-950 border-amber-500' : 'bg-slate-50 text-slate-500 border-slate-200 hover:bg-slate-100'}">Усі (${(cat.services||[]).length})</button></div>`;
+      const filteredSrvs = (cat.services || []).filter(s => adminPriceSub === 'Усі' || (s.group || 'Загальне') === adminPriceSub);
+      const sortedSrvs = sortServicesCheapestFirst(filteredSrvs, cat.id);
+      const rowsHtml = sortedSrvs.length ? sortedSrvs.map(srv => {
+        const tot = Math.max(5, Number(srv.duration) || 60), hh = Math.floor(tot / 60), mm = tot % 60;
+        return `<div class="py-2 flex flex-col lg:flex-row lg:items-center justify-between gap-2 border-b border-slate-50 last:border-0">
+          <div class="flex flex-1 items-center gap-1.5 min-w-0">
+            <input type="text" value="${srv.name.replace(/"/g,'&quot;')}" data-edit-srvname="${cat.id}:${srv.id}" class="srvname-inp flex-1 min-w-[140px] px-2.5 py-1.5 text-xs font-semibold border border-slate-200 rounded-lg" />
+            <select data-edit-srvgroup="${cat.id}:${srv.id}" title="Підкатегорія" class="px-2 py-1.5 text-[11px] font-semibold border border-slate-200 rounded-lg bg-slate-50 text-slate-700 max-w-[140px]">${subs.map(g => `<option value="${g.replace(/"/g,'&quot;')}" ${(srv.group||'Загальне')===g?'selected':''}>${g}</option>`).join('')}</select>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+            <label class="inline-flex items-center gap-1 px-2 py-1 rounded-lg bg-slate-50 border border-slate-200 text-[10px] font-bold text-slate-600 cursor-pointer" title="Клієнт обирає кількість коліс / шт.">
+              <input type="checkbox" data-edit-perwheel="${cat.id}:${srv.id}" ${isPerWheelService(srv, cat.id) ? 'checked' : ''} class="w-3.5 h-3.5 accent-amber-500" />
+              <span>×Кільк.</span>
+            </label>
+            <select data-edit-srv-rro="${cat.id}:${srv.id}" title="Позиція РРО для послуги" class="px-2 py-1.5 text-[11px] font-semibold border border-slate-200 rounded-lg bg-white text-slate-700 max-w-[160px]">${getRroOptionsHtml(srv.rroItemId, 'РРО: як у категорії')}</select>
+            <input type="number" min="0" max="24" value="${hh}" data-edit-durh="${cat.id}:${srv.id}" class="dur-h-input w-11 px-1 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">г</span>
+            <input type="number" min="0" max="59" step="5" value="${mm}" data-edit-durm="${cat.id}:${srv.id}" class="dur-m-input w-11 px-1 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">хв</span>
+            <input type="number" min="0" value="${srv.price}" data-edit-price="${cat.id}:${srv.id}" class="price-input w-18 px-2 py-1.5 text-xs font-bold border border-slate-200 rounded-lg text-right" /><span class="text-[11px] text-slate-500">грн</span>
+            <button data-del-price="${cat.id}:${srv.id}" class="p-1.5 text-rose-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+          </div>
+        </div>`;
+      }).join('') : '<div class="py-4 text-center text-xs text-slate-400">У цій підкатегорії ще немає послуг</div>';
+      document.getElementById('admin-prices-container').innerHTML = `${catBar}<div class="bg-white rounded-2xl border border-slate-200 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2"><h3 class="font-extrabold text-sm text-slate-900">${cat.name}</h3><select data-edit-cat-rro="${cat.id}" title="Позиція РРО для всієї категорії" class="px-2.5 py-1 text-[11px] font-semibold border border-slate-200 rounded-lg bg-slate-50 text-slate-700 max-w-xs">${getRroOptionsHtml(cat.rroItemId, 'РРО категорії: авто / за замовчуванням')}</select></div>${subBar}<div class="pt-1">${rowsHtml}</div></div>`;
+    }
     function renderClientReviews() {
       const revs = state.reviews || [];
       const avg = revs.length ? (revs.reduce((s, r) => s + (Number(r.rating) || 5), 0) / revs.length).toFixed(1) : '5.0';
@@ -3477,7 +3552,23 @@
         }
       }
     });
-    document.getElementById('admin-prices-container').addEventListener('click', e => { const d = e.target.closest('[data-del-price]'); if (!d) return; const [c,s] = d.dataset.delPrice.split(':'); state.categories[c].services = state.categories[c].services.filter(x=>x.id!==s); saveState(); renderAdmin(); });
+    document.getElementById('admin-prices-container').addEventListener('click', e => {
+      const backBtn = e.target.closest('[data-admin-price-back]');
+      if (backBtn) {
+        if (backBtn.dataset.adminPriceBack === 'cats') { adminPriceCat = ''; adminPriceSub = ''; }
+        else { adminPriceSub = ''; }
+        renderAdminPricesTab(); lucide.createIcons(); return;
+      }
+      const catBtn = e.target.closest('[data-admin-price-cat]');
+      if (catBtn) { adminPriceCat = catBtn.dataset.adminPriceCat; adminPriceSub = ''; renderAdminPricesTab(); lucide.createIcons(); return; }
+      const subBtn = e.target.closest('[data-admin-price-sub]');
+      if (subBtn) { adminPriceSub = subBtn.dataset.adminPriceSub; renderAdminPricesTab(); lucide.createIcons(); return; }
+      const d = e.target.closest('[data-del-price]');
+      if (!d) return;
+      const [c,s] = d.dataset.delPrice.split(':');
+      state.categories[c].services = state.categories[c].services.filter(x=>x.id!==s);
+      saveState(); renderAdmin();
+    });
     document.getElementById('btn-add-price-item').addEventListener('click', () => { document.getElementById('form-new-service').reset(); populateNewServiceCatAndSubcat(); const rroSel = document.getElementById('ns-rro-item'); if (rroSel) rroSel.innerHTML = getRroOptionsHtml('', 'РРО: як у підкатегорії / категорії'); document.getElementById('modal-new-service').classList.remove('hidden'); });
     document.getElementById('close-new-srv').addEventListener('click', () => document.getElementById('modal-new-service').classList.add('hidden'));
     document.getElementById('form-new-service').addEventListener('submit', e => { e.preventDefault(); const c = document.getElementById('ns-cat').value; const nsRro = document.getElementById('ns-rro-item')?.value; const nsPw = !!document.getElementById('ns-per-wheel')?.checked; state.categories[c].services.push({ id:'srv_'+Date.now(), group:document.getElementById('ns-group').value||state.categories[c].name, name:document.getElementById('ns-name').value.trim(), price:Number(document.getElementById('ns-price').value)||0, duration:Math.max(5, (Number(document.getElementById('ns-dur-h').value)||0)*60 + (Number(document.getElementById('ns-dur-m').value)||0)), ...(nsPw ? { perWheel: true } : {}), ...(nsRro ? { rroItemId: Number(nsRro) } : {}) }); saveState(); document.getElementById('modal-new-service').classList.add('hidden'); renderAdmin(); showToastMsg('Послугу додано!'); });
