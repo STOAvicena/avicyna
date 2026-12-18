@@ -273,14 +273,25 @@
             </form>
           </div>
 
-          <div class="fixed bottom-0 left-0 right-0 sm:static z-20 bg-slate-900/95 sm:bg-slate-900 border-t sm:border border-white/15 sm:rounded-2xl p-3 sm:p-5 backdrop-blur-md">
-            <div class="max-w-3xl mx-auto flex items-center justify-between gap-3 pr-14 sm:pr-0">
+          <div class="bg-slate-900 border border-white/15 rounded-2xl p-4 sm:p-5 space-y-3 shadow-lg">
+            <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="min-w-0">
-                <div class="text-[11px] text-slate-400 truncate" id="summary-meta">Оберіть час · 0 послуг</div>
-                <div class="text-lg sm:text-xl font-extrabold text-amber-400" id="summary-total">0 грн</div>
+                <div class="text-[11px] text-slate-400" id="summary-meta">Оберіть час · 0 послуг</div>
+                <div class="text-xl sm:text-2xl font-extrabold text-amber-400" id="summary-total">0 грн</div>
               </div>
-              <button id="btn-submit-booking" type="button" class="px-5 sm:px-7 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-sm shrink-0 cursor-pointer">Записатися</button>
+              <div id="summary-online-discount-note" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] sm:text-xs font-bold">🎁 При оплаті онлайн — зі знижкою!</div>
             </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <button id="btn-submit-booking-online" type="button" class="w-full px-4 py-3.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-extrabold text-sm flex flex-col items-center justify-center leading-tight cursor-pointer shadow-md">
+                <span>💳 Оплатити онлайн</span>
+                <span id="btn-online-sub" class="text-[11px] font-bold opacity-90 mt-0.5">зі знижкою</span>
+              </button>
+              <button id="btn-submit-booking-cash" type="button" class="w-full px-4 py-3.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-extrabold text-sm flex flex-col items-center justify-center leading-tight cursor-pointer shadow-md">
+                <span>💵 Оплата готівкою на СТО</span>
+                <span class="text-[11px] font-bold opacity-90 mt-0.5">записатися зараз, оплатити при візиті</span>
+              </button>
+            </div>
+            <button id="btn-submit-booking" type="button" class="hidden">Записатися</button>
           </div>
         </div>
       </div>
@@ -875,6 +886,31 @@
               <button id="btn-rro-item-cancel" type="button" class="hidden px-4 py-2 rounded-xl bg-slate-200 text-slate-700 font-bold text-xs">Скасувати</button>
             </div>
           </form>
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <div class="text-xs font-extrabold text-slate-900">Імпорт / Експорт товарів РРО (LiqPay / Excel CSV / JSON)</div>
+                <div class="text-[11px] text-slate-500">LiqPay не має публічного API для автоматичного вивантаження товарів — використовуйте експорт/імпорт CSV (Excel), JSON або вставку рядків з кабінету LiqPay (РРО → Товари).</div>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button id="btn-rro-export-csv" type="button" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">⬇ Експорт CSV</button>
+                <button id="btn-rro-export-json" type="button" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white font-bold text-xs">⬇ Експорт JSON</button>
+                <label class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs cursor-pointer">
+                  ⬆ Імпорт файлу (CSV/JSON)
+                  <input id="inp-rro-import-file" type="file" accept=".csv,.txt,.json" class="hidden" />
+                </label>
+                <button id="btn-rro-toggle-paste" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 font-bold text-xs">📋 Вставити списком</button>
+              </div>
+            </div>
+            <div id="rro-paste-import-box" class="hidden space-y-2 pt-1">
+              <textarea id="rro-paste-textarea" rows="4" placeholder="Вставте рядки з Excel або LiqPay (по одному в рядку):&#10;Шиномонтаж;123456;500;Без ПДВ&#10;Заміна масла,123457,450,Без ПДВ&#10;Розвал-сходження	123458	500" class="w-full px-3 py-2 text-xs font-mono border border-slate-300 rounded-lg bg-white"></textarea>
+              <div class="flex flex-wrap items-center gap-2">
+                <button id="btn-rro-paste-import" type="button" class="px-3.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs">Імпортувати список</button>
+                <button id="btn-rro-csv-template" type="button" class="px-3 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold text-xs">Завантажити шаблон CSV</button>
+                <span class="text-[10px] text-slate-500">Підтримує роздільники: <code>;</code>, <code>,</code> або Tab</span>
+              </div>
+            </div>
+          </div>
           <div id="admin-rro-items-list" class="space-y-2"></div>
         </div>
 
@@ -1628,6 +1664,22 @@
       if (disc > 0) { hint.textContent = `Ваша персональна знижка: -${disc}%!`; hint.classList.remove('hidden'); } else { hint.classList.add('hidden'); }
       document.getElementById('summary-meta').textContent = `${cat.name} · ${selectedTime || 'Оберіть час'} · ${formatHours(totalMins)} · ${chosen.length} поз.${disc>0?` (-${disc}%)`:''}`;
       document.getElementById('summary-total').textContent = `${finalTotal.toLocaleString('uk-UA')} грн`;
+      const oPct = typeof getOnlineDiscountPct === 'function' ? getOnlineDiscountPct() : 10;
+      const oTotal = typeof calcOnlineDiscountTotal === 'function' ? calcOnlineDiscountTotal(finalTotal) : (oPct > 0 ? Math.round(finalTotal * (1 - oPct / 100)) : finalTotal);
+      const oNote = document.getElementById('summary-online-discount-note');
+      const oSub = document.getElementById('btn-online-sub');
+      if (oPct > 0) {
+        if (oNote) {
+          oNote.innerHTML = finalTotal > 0
+            ? `🎁 Якщо онлайн — зі знижкою <strong>-${oPct}%</strong> (${oTotal.toLocaleString('uk-UA')} грн замість ${finalTotal.toLocaleString('uk-UA')} грн)`
+            : `🎁 Якщо онлайн — тоді зі знижкою <strong>-${oPct}%</strong>`;
+          oNote.classList.remove('hidden');
+        }
+        if (oSub) oSub.textContent = finalTotal > 0 ? `зі знижкою -${oPct}% · ${oTotal.toLocaleString('uk-UA')} грн` : `зі знижкою -${oPct}%`;
+      } else {
+        if (oNote) oNote.classList.add('hidden');
+        if (oSub) oSub.textContent = finalTotal > 0 ? `до сплати ${finalTotal.toLocaleString('uk-UA')} грн` : 'картка / Google Pay / Apple Pay';
+      }
     }
     function renderClientChat() {
       const phone = document.getElementById('chat-c-phone')?.value || '';
@@ -2067,6 +2119,107 @@
       document.getElementById('rro-item-tax').value = 'Без ПДВ';
       document.getElementById('btn-rro-item-submit').textContent = '+ Додати позицію РРО';
       document.getElementById('btn-rro-item-cancel').classList.add('hidden');
+    });
+
+    function csvCell(v) {
+      const s = String(v === undefined || v === null ? '' : v);
+      return /[";,\n\r]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    }
+    function downloadTextFile(filename, content, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click();
+      setTimeout(() => { URL.revokeObjectURL(url); a.remove(); }, 200);
+    }
+    function mergeImportedRroItems(rawList) {
+      state.settings = state.settings || {};
+      state.settings.rroItems = state.settings.rroItems || [];
+      let added = 0, updated = 0;
+      rawList.forEach(it => {
+        const lid = String(it.liqpayItemId || '').replace(/\D/g, '');
+        const nm = String(it.name || '').trim();
+        if (!nm || !lid) return;
+        const price = Number(String(it.price || 0).replace(',', '.')) || 0;
+        const tax = String(it.tax || 'Без ПДВ').trim() || 'Без ПДВ';
+        const existing = state.settings.rroItems.find(x => String(x.liqpayItemId) === lid);
+        if (existing) {
+          existing.name = nm;
+          if (price > 0) existing.price = price;
+          existing.tax = tax;
+          updated++;
+        } else {
+          state.settings.rroItems.push({ id: 'rro_' + Date.now() + '_' + Math.floor(Math.random()*9999), name: nm, liqpayItemId: Number(lid), price, tax });
+          added++;
+        }
+      });
+      saveState();
+      renderAdminRroTab();
+      showToastMsg(`✅ Імпорт РРО: додано ${added}, оновлено ${updated}`);
+    }
+    function parseRroLines(text) {
+      const lines = String(text || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+      const out = [];
+      lines.forEach((line, idx) => {
+        const sep = line.includes('\t') ? '\t' : (line.includes(';') ? ';' : ',');
+        const cols = line.split(sep).map(c => c.trim().replace(/^"|"$/g, '').replace(/""/g, '"'));
+        if (cols.length < 2) return;
+        if (idx === 0 && /назва|name|товар/i.test(cols[0]) && /id|код/i.test(cols[1])) return;
+        let name = cols[0], lid = cols[1], price = cols[2] || 0, tax = cols[3] || 'Без ПДВ';
+        if (/^\d+$/.test(name) && !/^\d+$/.test(lid)) { [name, lid] = [lid, name]; }
+        out.push({ name, liqpayItemId: lid, price, tax });
+      });
+      return out;
+    }
+    document.getElementById('btn-rro-export-csv')?.addEventListener('click', () => {
+      const items = (state.settings && state.settings.rroItems) || [];
+      const rows = [['Назва', 'ID у LiqPay', 'Ціна', 'ПДВ'].join(';')];
+      items.forEach(it => rows.push([csvCell(it.name), csvCell(it.liqpayItemId), csvCell(it.price || 0), csvCell(it.tax || 'Без ПДВ')].join(';')));
+      downloadTextFile('liqpay_rro_goods.csv', '\uFEFF' + rows.join('\r\n'), 'text/csv;charset=utf-8;');
+      showToastMsg(`Експортовано ${items.length} позицій у CSV`);
+    });
+    document.getElementById('btn-rro-export-json')?.addEventListener('click', () => {
+      const items = (state.settings && state.settings.rroItems) || [];
+      downloadTextFile('liqpay_rro_goods.json', JSON.stringify(items, null, 2), 'application/json;charset=utf-8;');
+      showToastMsg(`Експортовано ${items.length} позицій у JSON`);
+    });
+    document.getElementById('btn-rro-csv-template')?.addEventListener('click', () => {
+      const tpl = '\uFEFFНазва;ID у LiqPay;Ціна;ПДВ\r\nШиномонтаж (за 1 колесо);123456;125;Без ПДВ\r\nЗаміна масла;123457;500;Без ПДВ\r\n3D Розвал-сходження;123458;500;Без ПДВ';
+      downloadTextFile('liqpay_rro_template.csv', tpl, 'text/csv;charset=utf-8;');
+    });
+    document.getElementById('btn-rro-toggle-paste')?.addEventListener('click', () => {
+      document.getElementById('rro-paste-import-box')?.classList.toggle('hidden');
+    });
+    document.getElementById('btn-rro-paste-import')?.addEventListener('click', () => {
+      const txt = document.getElementById('rro-paste-textarea')?.value || '';
+      const parsed = parseRroLines(txt);
+      if (!parsed.length) { showToastMsg('Не знайдено рядків формату: Назва;ID;Ціна;ПДВ'); return; }
+      mergeImportedRroItems(parsed);
+      document.getElementById('rro-paste-textarea').value = '';
+    });
+    document.getElementById('inp-rro-import-file')?.addEventListener('change', e => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const content = String(reader.result || '').replace(/^\uFEFF/, '');
+          let items = [];
+          if (file.name.toLowerCase().endsWith('.json') || content.trim().startsWith('[')) {
+            const parsed = JSON.parse(content);
+            if (Array.isArray(parsed)) items = parsed;
+          } else {
+            items = parseRroLines(content);
+          }
+          if (!items.length) { showToastMsg('Файл порожній або невірний формат'); return; }
+          mergeImportedRroItems(items);
+        } catch(err) {
+          showToastMsg('Помилка читання файлу імпорту');
+        }
+        e.target.value = '';
+      };
+      reader.readAsText(file, 'utf-8');
     });
     document.addEventListener('click', e => {
       
@@ -2820,7 +2973,7 @@
     document.getElementById('time-slots-grid').addEventListener('click', e => { const b = e.target.closest('.time-btn'); if (b) { selectedTime = b.dataset.time; renderClientAll(); }});
     document.getElementById('bk-phone').addEventListener('input', updateClientSummary);
 
-    function submitBookingForm() {
+    function submitBookingForm(payMethodChoice = 'cash') {
       const err = document.getElementById('booking-error');
       if (err) err.classList.add('hidden');
       const cat = state.categories[selectedCategory];
@@ -2853,7 +3006,7 @@
       }
       const disc = getClientDiscountByPhone(phoneVal), pk = normPhone(phoneVal);
       const carPlate = (document.getElementById('bk-plate')?.value || '').trim().toUpperCase();
-      const booking = { id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: selectedCategory, date: selectedDate, time: selectedTime, durationSlots: slotsNeeded, durationMinutes: totalMins, clientName: nameVal, clientPhone: phoneVal, carModel: carVal, carPlate, notes: (document.getElementById('bk-notes')?.value || '').trim(), discountApplied: disc, status: 'new', services: chosen.map(s => { const q = getServiceQty(s, selectedCategory); return { id: s.id, name: q > 1 ? `${s.name} (${q} шт.)` : s.name, price: (Number(s.price)||0) * q, unitPrice: Number(s.price)||0, qty: q, duration: s.duration || 60, ...(s.rroItemId ? { rroItemId: s.rroItemId } : {}) }; }) };
+      const booking = { id: 'b_' + Date.now(), ticket: '#АВ-' + state.nextTicket++, category: selectedCategory, date: selectedDate, time: selectedTime, durationSlots: slotsNeeded, durationMinutes: totalMins, clientName: nameVal, clientPhone: phoneVal, carModel: carVal, carPlate, notes: (document.getElementById('bk-notes')?.value || '').trim(), discountApplied: disc, paymentMethod: payMethodChoice === 'online' ? 'Онлайн (зі знижкою)' : 'Готівкою на СТО', status: 'new', services: chosen.map(s => { const q = getServiceQty(s, selectedCategory); return { id: s.id, name: q > 1 ? `${s.name} (${q} шт.)` : s.name, price: (Number(s.price)||0) * q, unitPrice: Number(s.price)||0, qty: q, duration: s.duration || 60, ...(s.rroItemId ? { rroItemId: s.rroItemId } : {}) }; }) };
       state.bookings.unshift(booking);
       state.invoices = state.invoices || [];
       const bkInv = {
@@ -2866,6 +3019,7 @@
         items: booking.services.map(s => ({ name: s.name, price: s.price })),
         total: bookingTotal(booking),
         status: 'pending',
+        paidMethod: payMethodChoice === 'online' ? '' : 'Готівкою на СТО (при візиті)',
         createdAt: new Date().toLocaleString('uk-UA')
       };
       state.invoices.unshift(bkInv);
@@ -2877,15 +3031,34 @@
       try { playLoudAlert(); } catch(ex){}
       showToastMsg(`Запис ${booking.ticket} оформлено!`);
       document.getElementById('succ-name').textContent = booking.clientName;
-      document.getElementById('succ-ticket').innerHTML = `<div>Талон: <strong class="text-amber-400">${booking.ticket}</strong></div><div>${cat.name} · ${booking.date} о ${booking.time}</div><div>Сума: <strong>${bookingTotal(booking)} грн</strong></div>`;
+      const isCash = payMethodChoice !== 'online';
+      const oPctSucc = typeof getOnlineDiscountPct === 'function' ? getOnlineDiscountPct() : 10;
+      const baseSumSucc = bookingTotal(booking);
+      const oSumSucc = typeof calcOnlineDiscountTotal === 'function' ? calcOnlineDiscountTotal(baseSumSucc) : baseSumSucc;
+      const payBadgeHtml = isCash
+        ? `<div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 font-bold text-xs">💵 Спосіб оплати: Готівкою на СТО</div>`
+        : `<div class="mt-2 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 font-bold text-xs">💳 Спосіб оплати: Онлайн${oPctSucc > 0 ? ` (зі знижкою -${oPctSucc}% · ${oSumSucc.toLocaleString('uk-UA')} грн)` : ''}</div>`;
+      document.getElementById('succ-ticket').innerHTML = `<div class="text-emerald-400 font-extrabold mb-1">✅ Запис зроблено успішно!</div><div>Талон: <strong class="text-amber-400">${booking.ticket}</strong></div><div>Послуга: <strong>${cat.name}</strong> · ${booking.date} о ${booking.time}</div><div>Сума: <strong>${baseSumSucc.toLocaleString('uk-UA')} грн</strong></div>${payBadgeHtml}`;
+      const payNowBtn = document.getElementById('btn-succ-pay-now');
+      if (payNowBtn) {
+        payNowBtn.innerHTML = oPctSucc > 0
+          ? `<i data-lucide="credit-card" class="w-4 h-4"></i> Оплатити онлайн (-${oPctSucc}%)`
+          : `<i data-lucide="credit-card" class="w-4 h-4"></i> Оплатити онлайн`;
+      }
       const botName = (state.settings && state.settings.tgBotName) || 'Avitsyna_sto_bot';
       document.getElementById('succ-tg-link').href = `https://t.me/${botName}?start=${pk}`;
       document.getElementById('client-wizard-form').classList.add('hidden');
       document.getElementById('client-success-screen').classList.remove('hidden');
       window.scrollTo({top:0,behavior:'smooth'});
+      if (window.lucide && typeof lucide.createIcons === 'function') lucide.createIcons();
+      if (payMethodChoice === 'online' && lastBookedInvoiceId && typeof openOnlinePayModal === 'function') {
+        openOnlinePayModal(lastBookedInvoiceId);
+      }
     }
-    document.getElementById('btn-submit-booking')?.addEventListener('click', submitBookingForm);
-    document.getElementById('booking-form')?.addEventListener('submit', e => { e.preventDefault(); submitBookingForm(); });
+    document.getElementById('btn-submit-booking')?.addEventListener('click', () => submitBookingForm('cash'));
+    document.getElementById('btn-submit-booking-cash')?.addEventListener('click', () => submitBookingForm('cash'));
+    document.getElementById('btn-submit-booking-online')?.addEventListener('click', () => submitBookingForm('online'));
+    document.getElementById('booking-form')?.addEventListener('submit', e => { e.preventDefault(); submitBookingForm('cash'); });
 
     document.getElementById('btn-succ-pay-now')?.addEventListener('click', () => { if (lastBookedInvoiceId) openOnlinePayModal(lastBookedInvoiceId); });
     document.getElementById('btn-book-another').addEventListener('click', () => { document.getElementById('booking-form').reset(); selectedTime = ''; document.getElementById('client-success-screen').classList.add('hidden'); document.getElementById('client-wizard-form').classList.remove('hidden'); renderClientAll(); });
